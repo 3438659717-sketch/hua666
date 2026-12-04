@@ -353,7 +353,11 @@ export default function App() {
         hookText = "【FOSMET G58】¡El reloj inteligente femenino con pantalla 1.27\" HD, salud de la mujer y doble correa que revoluciona tu estilo!";
       } else if (currentProductId === "i228") {
         hookText =
-          params.language === "de"
+          params.language === "it"
+            ? "【FOSMET I228】Smartwatch donna elegante con schermo 1,27\" 390×390 HD, monitoraggio ciclo e doppio cinturino Milanese + silicone!"
+            : params.language === "fr"
+            ? "【FOSMET I228】La montre connectée femme 1,27\" 390×390 HD avec suivi du cycle et double bracelet milanais + silicone !"
+            : params.language === "de"
             ? "【FOSMET I228】Die elegante Damen-Smartwatch mit 1,27\" HD-Display, Frauengesundheit & Milanese-/Silikon-Doppelband!"
             : "【FOSMET I228】¡El smartwatch femenino con pantalla 1.27\" 390×390 HD, salud de la mujer y doble correa que enamora!";
       } else if (currentProductId === "e09") {
@@ -365,13 +369,36 @@ export default function App() {
       } else if (currentProductId === "e12") {
         hookText = "【未来体験】カメラ内蔵で日常をハンズフリー撮影！FOSMET E12の音声AIと16mm高音質スピーカーが神すぎる";
       } else if (currentProductId === "kt80") {
-        hookText = "【FOSMET KT80】¡La bestia todoterreno con batería de 800 mAh y linterna LED lateral que arrasa en TikTok!";
+        hookText =
+          params.language === "it"
+            ? "【FOSMET KT80】Batteria mostruosa da 800 mAh, torcia LED laterale e 5ATM subacqueo: lo smartwatch outdoor che conquista TikTok!"
+            : params.language === "fr"
+            ? "【FOSMET KT80】Batterie monstre 800 mAh, lampe torche LED latérale et étanche 5ATM : la montre outdoor qui fait sensation !"
+            : params.language === "de"
+            ? "【FOSMET KT80】800 mAh Monsterakku, seitliche LED-Taschenlampe & echte 5ATM: Die Outdoor-Smartwatch für jedes Abenteuer!"
+            : "【FOSMET KT80】¡La bestia todoterreno con batería de 800 mAh y linterna LED lateral que arrasa en TikTok!";
+      } else if (currentProductId === "t40") {
+        hookText =
+          params.language === "it"
+            ? "【FOSMET T40】Videochiamate 4G HD, GPS+LBS+WiFi, tasto SOS e Modalità Scuola: la sicurezza dei bambini sempre al polso!"
+            : params.language === "fr"
+            ? "【FOSMET T40】Appels vidéo 4G HD, GPS+LBS+WiFi, bouton SOS et Mode Classe : la montre connectée qui rassure tous les parents !"
+            : params.language === "de"
+            ? "【FOSMET T40】4G Videoanrufe, GPS+LBS+WiFi, SOS-Notruf & Schulmodus: Sichere Kinder-Smartwatch ohne Smartphone-Risiko!"
+            : "【FOSMET T40】Videollamadas 4G HD, GPS+LBS+WiFi, botón SOS y Modo Clase: tranquilidad total para padres e hijos.";
       } else if (currentProductId === "t20") {
         hookText = "【衝撃】スマホなしで登山ルート全記録！FOSMET T20の独立GNSSとスマート排水が最強すぎる";
       } else if (currentProductId === "qs40") {
         hookText = "【質問】手首にChatGPTついてたら何聞く？FOSMET QS40の音声AIが秒速回答で超便利";
       } else if (currentProductId === "c32pro") {
-        hookText = "【FOSMET C32PRO】GPS multi-satelital, drenaje sónico y brújula táctica: ¡el reloj outdoor definitivo!";
+        hookText =
+          params.language === "it"
+            ? "【FOSMET C32PRO】GNSS multi-satellitare offline, drenaggio sonico dell'acqua e bussola barometrica: lo smartwatch outdoor definitivo!"
+            : params.language === "fr"
+            ? "【FOSMET C32PRO】GNSS multi-satellites autonome, drainage sonique de l'eau et boussole barométrique : la montre outdoor ultime !"
+            : params.language === "de"
+            ? "【FOSMET C32PRO】Multi-GNSS offline, akustischer Wasser-Auswurf & Barometer-Kompass: Deine Outdoor-Sportuhr ohne Grenzen!"
+            : "【FOSMET C32PRO】GPS multi-satelital, drenaje sónico y brújula táctica: ¡el reloj outdoor definitivo!";
       } else if (currentProductId === "v18pro") {
         hookText =
           params.language === "fr"

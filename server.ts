@@ -15,10 +15,14 @@ const QS40_HASHTAGS = "#FOSMET #QS40 #スマートウォッチ #健康管理者 
 const T20_HASHTAGS = "#FOSMET #T20 #スマートウォッチ #屋外 #スポーツ";
 const KT80_SPANISH_HASHTAGS = "#FOSMET #KT80 #reloj inteligente #Relojes para exteriores #herramienta";
 const KT80_GERMAN_HASHTAGS = "#FOSMET #KT80 #Smartwatch #Outdoor Smartwatch #Werkzeug";
+const KT80_FRENCH_HASHTAGS = "#FOSMET #KT80 #montreconnectee #outdoor #survie";
+const KT80_ITALIAN_HASHTAGS = "#FOSMET #KT80 #smartwatch #outdoor #torciaLED";
 const G58_SPANISH_HASHTAGS = "#FOSMET #G58 #reloj inteligente #Atuendo #Salud de la mujer";
 const G58_GERMAN_HASHTAGS = "#FOSMET #G58 #Smartwatch #Outfit #Frauengesundheit";
 const I228_SPANISH_HASHTAGS = "#FOSMET #I228 #Salud de la mujer #Atuendo #reloj inteligente";
 const I228_GERMAN_HASHTAGS = "#FOSMET #I228 #Frauengesundheit #Outfit #Smartwatch";
+const I228_FRENCH_HASHTAGS = "#FOSMET #I228 #santefemme #tenue #montreconnectee";
+const I228_ITALIAN_HASHTAGS = "#FOSMET #I228 #salutedonna #outfit #smartwatch";
 const E12_HASHTAGS = "#FOSMET #E12 #Bluetoothヘッドホン #デイリーレコード #AIイヤホン";
 const E05_HASHTAGS = "#FOSMET #E05 #スマートグラス #服装 #イヤホン";
 const E09_HASHTAGS = "#FOSMET #E09 #スマートグラス #服装 #デイリーレコード";
@@ -31,8 +35,12 @@ const V17MAX_GERMAN_HASHTAGS = "#DyMona #V17MAX #staubsauger #putztipps #haushal
 const V17MAX_SPANISH_HASHTAGS = "#DyMona #V17MAX #aspiradora #hogargrande #limpiezahogar #tiktokshop #mascotas";
 const T40_SPANISH_HASHTAGS = "#FOSMET #T40 #españa #Niños #relojinteligente";
 const T40_GERMAN_HASHTAGS = "#FOSMET #T40 #Kinder #Smartwatch #Kindersicherheit";
+const T40_FRENCH_HASHTAGS = "#FOSMET #T40 #enfants #montreconnectee #securiteenfant";
+const T40_ITALIAN_HASHTAGS = "#FOSMET #T40 #bambini #smartwatch #sicurezzabambini";
 const C32PRO_SPANISH_HASHTAGS = "#FOSMET #C32PRO #smartwatch #outdoor #táctico";
 const C32PRO_GERMAN_HASHTAGS = "#FOSMET #C32PRO #Smartwatch #Outdoor Smartwatch #Werkzeug";
+const C32PRO_FRENCH_HASHTAGS = "#FOSMET #C32PRO #montreconnectee #outdoor #gps";
+const C32PRO_ITALIAN_HASHTAGS = "#FOSMET #C32PRO #smartwatch #outdoor #gps";
 const R21_HASHTAGS = "#FOSMET #R21 #Smart Ring #Health Management #Smart Wearables";
 const E82_HASHTAGS = "#FOSMET #E82 #Headphones #camera #earphone";
 const CS2PRO_SPANISH_HASHTAGS = "#FOSMET #CS2PRO #reloj inteligente #ropa inteligente #Atuendo";
@@ -203,8 +211,8 @@ async function startServer() {
       const isE09 = productId === "e09";
       const isE09B = productId === "e09b";
       const isGerman = (isCs2pro || isKt80 || isG58 || isI228 || isV18pro || isV17max || isT40 || isC32pro) && (language === "de" || (isV17max && language !== "es"));
-      const isFrench = (isV18pro || isCs2pro) && language === "fr";
-      const isItalian = isCs2pro && language === "it";
+      const isFrench = (isV18pro || isCs2pro || isKt80 || isI228 || isT40 || isC32pro) && language === "fr";
+      const isItalian = (isCs2pro || isKt80 || isI228 || isT40 || isC32pro) && language === "it";
 
       const targetBrand = isV18pro || isV17max ? "DyMona" : "FOSMET";
       const targetModel = isCs2pro ? "CS2PRO" : isE82 ? "E82" : isR21 ? "R21" : isT40 ? "T40" : isC32pro ? "C32PRO" : isV18pro ? "V18 PRO" : isV17max ? "V17 MAX" : isFos10 ? "FOS10" : isG2 ? "G2" : isG58 ? "G58" : isI228 ? "I228" : isE09B ? "E09B" : isE09 ? "E09" : isE05 ? "E05" : isE12 ? "E12" : isKt80 ? "KT80" : isT20 ? "T20" : isQs40 ? "QS40" : "REC10";
@@ -223,9 +231,21 @@ async function startServer() {
       } else if (isR21) {
         defaultHashtags = R21_HASHTAGS;
       } else if (isC32pro) {
-        defaultHashtags = isGerman ? C32PRO_GERMAN_HASHTAGS : C32PRO_SPANISH_HASHTAGS;
+        defaultHashtags = isItalian
+          ? C32PRO_ITALIAN_HASHTAGS
+          : isFrench
+          ? C32PRO_FRENCH_HASHTAGS
+          : isGerman
+          ? C32PRO_GERMAN_HASHTAGS
+          : C32PRO_SPANISH_HASHTAGS;
       } else if (isT40) {
-        defaultHashtags = isGerman ? T40_GERMAN_HASHTAGS : T40_SPANISH_HASHTAGS;
+        defaultHashtags = isItalian
+          ? T40_ITALIAN_HASHTAGS
+          : isFrench
+          ? T40_FRENCH_HASHTAGS
+          : isGerman
+          ? T40_GERMAN_HASHTAGS
+          : T40_SPANISH_HASHTAGS;
       } else if (isV18pro) {
         defaultHashtags = isFrench ? V18PRO_FRENCH_HASHTAGS : isGerman ? V18PRO_GERMAN_HASHTAGS : V18PRO_SPANISH_HASHTAGS;
       } else if (isV17max) {
@@ -235,7 +255,13 @@ async function startServer() {
       } else if (isG2) {
         defaultHashtags = G2_HASHTAGS;
       } else if (isI228) {
-        defaultHashtags = isGerman ? I228_GERMAN_HASHTAGS : I228_SPANISH_HASHTAGS;
+        defaultHashtags = isItalian
+          ? I228_ITALIAN_HASHTAGS
+          : isFrench
+          ? I228_FRENCH_HASHTAGS
+          : isGerman
+          ? I228_GERMAN_HASHTAGS
+          : I228_SPANISH_HASHTAGS;
       } else if (isG58) {
         defaultHashtags = isGerman ? G58_GERMAN_HASHTAGS : G58_SPANISH_HASHTAGS;
       } else if (isE09 || isE09B) {
@@ -245,7 +271,13 @@ async function startServer() {
       } else if (isE12) {
         defaultHashtags = E12_HASHTAGS;
       } else if (isKt80) {
-        defaultHashtags = isGerman ? KT80_GERMAN_HASHTAGS : KT80_SPANISH_HASHTAGS;
+        defaultHashtags = isItalian
+          ? KT80_ITALIAN_HASHTAGS
+          : isFrench
+          ? KT80_FRENCH_HASHTAGS
+          : isGerman
+          ? KT80_GERMAN_HASHTAGS
+          : KT80_SPANISH_HASHTAGS;
       } else if (isT20) {
         defaultHashtags = T20_HASHTAGS;
       } else if (isQs40) {
@@ -378,7 +410,79 @@ ${customKeyword ? `※ Required keyword to weave naturally into hooks: "${custom
 Tone: ${tone}
 Task: Generate ${count} high-converting American English TikTok titles for FOSMET R21 ending with: ${targetHashtags}`;
       } else if (isT40) {
-        if (isGerman) {
+        if (isItalian) {
+          categoryPromptMap = {
+            all_mixed: "Videochiamate 4G HD e chat vocale bidirezionale, tripla localizzazione GPS+LBS+WiFi in tempo reale per un tragitto casa-scuola sicuro, Modalità Scuola senza distrazioni, Premi d'Amore per compiti e buone abitudini, tasto SOS, fotocamera e impermeabilità IP68",
+            pain_point: "【Ansia dei Genitori & Zero Smartphone】Preoccupato sul tragitto casa-scuola ma non vuoi dargli uno smartphone con social media? FOSMET T40 protegge tuo figlio senza distrazioni",
+            efficiency: "【Videochiamate 4G & Tasto SOS】Videochiamate 4G nitide faccia a faccia, rubrica whitelist sicura contro sconosciuti e pulsante SOS istantaneo",
+            gadget: "【Triplo GPS+LBS+WiFi & IP68】Posizione precisa in tempo reale sullo smartphone dei genitori e resistenza all'acqua IP68 per giochi, pioggia e lavaggio mani",
+            ai_power: "【Modalità Scuola & Concentrazione】Disattiva comunicazioni e internet durante le lezioni per studiare serenamente senza distrazioni in classe",
+            secret_hack: "【Premi d'Amore & Buone Abitudini】Invia cuoricini premio sull'orologio quando completa i compiti o riordina la cameretta",
+            question: "【Sondaggio Genitori TikTok IT】Smartwatch 4G con GPS o smartphone alle elementari? A che età lo sceglieresti per tuo figlio?",
+            spec_power: "【Specifiche Complete】4G LTE, fotocamera HD, GPS+LBS+WiFi, IP68 impermeabile, contapassi, monitoraggio sonno e rubrica protetta",
+          };
+
+          const selectedCategoryDesc = categoryPromptMap[category] || categoryPromptMap.all_mixed;
+
+          systemInstruction = `Sei un direttore marketing TikTok Shop ed e-commerce esperto del mercato italiano, specializzato in tecnologia per bambini e sicurezza familiare.
+Crea titoli virali e ganci (hooks) ad alta conversione in italiano naturale per lo smartwatch 4G per bambini "FOSMET T40".
+
+【Scheda Prodotto FOSMET T40】:
+- Marca: FOSMET | Modello: T40
+- Comunicazione 4G: Videochiamate 4G HD bidirezionali, chat vocale e chiamate 4G; rubrica whitelist controllata dai genitori e tasto SOS di emergenza
+- Localizzazione: Tripla localizzazione GPS + LBS + WiFi in tempo reale per monitorare il tragitto casa-scuola
+- Scuola e abitudini: Modalità Scuola (disattiva chiamate e internet durante le lezioni) + sistema "Premi d'Amore" per premiare compiti e lavoretti
+- Funzioni extra: Fotocamera integrata per scattare foto, contapassi e monitoraggio del sonno
+- Resistenza: Certificazione IP68 impermeabile contro schizzi, pioggia e giochi quotidiani
+
+【Regole Rigorose】:
+1. Ogni titolo DEVE includere naturalmente "FOSMET" e "T40".
+2. Scrivi hook autentici ed emotivi in italiano (45-85 caratteri) rivolti a mamme e papà (sicurezza, scuola, zero smartphone).
+3. Ogni titolo DEVE terminare ESATTAMENTE con questi hashtag:
+   ${targetHashtags}
+4. Restituisci esattamente ${count} titoli unici in formato array JSON senza duplicati.
+${customKeyword ? `※ Parola chiave da inserire naturalmente: "${customKeyword}"` : ""}`;
+
+          userPrompt = `Categoria: ${selectedCategoryDesc}
+Tono: ${tone}
+Compito: Genera ${count} titoli virali TikTok in italiano per FOSMET T40 che terminano con: ${targetHashtags}`;
+        } else if (isFrench) {
+          categoryPromptMap = {
+            all_mixed: "Appels vidéo 4G HD et chat vocal bidirectionnel, triple géolocalisation GPS+LBS+WiFi en temps réel pour un trajet scolaire serein, Mode Classe anti-distraction, Récompenses d'Amour pour devoirs et bonnes habitudes, bouton SOS, appareil photo et étanchéité IP68",
+            pain_point: "【Sérénité Parents & Sans Smartphone】Inquiet sur le chemin de l'école mais refus de lui donner un smartphone et les réseaux sociaux ? FOSMET T40 rassure toute la famille",
+            efficiency: "【Appels Vidéo 4G & Bouton SOS】Visio 4G HD fluide face à face, liste blanche de contacts validés par les parents et appel SOS instantané en un clic",
+            gadget: "【Triple GPS+LBS+WiFi & IP68】Localisation précise en temps réel sur l'application parents et étanchéité IP68 pour la cour de récréation et la pluie",
+            ai_power: "【Mode Classe & Concentration】Bloque appels et internet pendant les cours pour rester concentré à l'école sans déranger les enseignants",
+            secret_hack: "【Récompenses d'Amour & Autonomie】L'astuce positive des parents : envoyez des cœurs de récompense sur sa montre dès qu'il termine ses devoirs",
+            question: "【Débat Parents TikTok FR】Montre GPS 4G ou premier smartphone au primaire ? À quel âge franchissez-vous le cap ?",
+            spec_power: "【Fiche Technique Complète】4G LTE, appareil photo HD, GPS+LBS+WiFi, IP68 étanche, podomètre, suivi sommeil et liste blanche sécurisée",
+          };
+
+          const selectedCategoryDesc = categoryPromptMap[category] || categoryPromptMap.all_mixed;
+
+          systemInstruction = `Tu es un directeur marketing TikTok Shop & e-commerce expert du marché français (France, Belgique, Suisse romande), spécialisé en sécurité familiale et tech enfants.
+Crée des titres viraux et accroches (hooks) ultra-convertissants en français authentique pour la montre connectée 4G pour enfants "FOSMET T40".
+
+【Fiche Produit FOSMET T40】:
+- Marque : FOSMET | Modèle : T40
+- Communication 4G : Appels vidéo 4G HD bidirectionnels, messages vocaux et appels 4G ; liste blanche de contacts sécurisés et bouton SOS d'urgence
+- Géolocalisation : Triple positionnement GPS + LBS + WiFi en temps réel pour suivre le chemin de l'école
+- École & Habitudes : Mode Classe (bloque appels et internet pendant les cours) + fonction "Récompenses d'Amour" pour encourager devoirs et rangement
+- Santé & Souvenirs : Appareil photo intégré, podomètre et suivi du sommeil pour de bonnes habitudes
+- Robustesse : Certification IP68 étanche aux éclaboussures, lavages de mains et jeux en plein air
+
+【Règles Strictes】:
+1. Chaque titre DOIT inclure naturellement "FOSMET" et "T40".
+2. Rédige des hooks percutants et rassurants en français (45-85 caractères) ciblant les parents.
+3. Chaque titre DOIT se terminer EXACTEMENT par ces hashtags :
+   ${targetHashtags}
+4. Génère exactement ${count} titres uniques au format tableau JSON sans doublons.
+${customKeyword ? `※ Mot-clé à intégrer naturellement : "${customKeyword}"` : ""}`;
+
+          userPrompt = `Catégorie : ${selectedCategoryDesc}
+Ton : ${tone}
+Mission : Crée ${count} titres TikTok viraux en français pour FOSMET T40 se terminant par : ${targetHashtags}`;
+        } else if (isGerman) {
           categoryPromptMap = {
             all_mixed: "4G HD-Videotelefonie & Sprachanrufe in Echtzeit, präzise GPS+LBS+WiFi Dreifach-Ortung mit sicherem Schulweg, Schulmodus für ungestörtes Lernen im Unterricht, Belohnungssystem für Hausaufgaben und Alltagspflichten, IP68 Wasserdichtigkeit, SOS-Notruftaste und Schrittzähler im perfekten Mix",
             pain_point: "【Schmerzpunkte & Ängste der Eltern】Ständige Sorge auf dem Schulweg, Angst vor Fremden, Kind antwortet nicht, aber Smartphone führt zu Spiel- und TikTok-Sucht. T40 schützt ohne Ablenkung",
@@ -729,7 +833,81 @@ Tono: ${tone}
 Petición: Genera 50 títulos virales en español para FOSMET G58 en TikTok que terminen en: ${targetHashtags}`;
         }
       } else if (isI228) {
-        if (isGerman) {
+        if (isItalian) {
+          categoryPromptMap = {
+            all_mixed: "Design femminile raffinato, schermo touch HD 1,27\" 390×390 con 98% di rapporto schermo, doppio cinturino Milanese + silicone incluso per ogni outfit, monitoraggio ciclo mestruale e salute donna, chiamate Bluetooth 5.3 con 100 contatti, 120+ sport e IP68",
+            pain_point: "【Dolore & Stile】Stufa di smartwatch sportivi enormi che rovinano l'outfit, ciclo dimenticato, chiamate perse in borsa o orologi costosi senza funzioni smart",
+            efficiency: "【Salute Donna & Chiamate BT 5.3】Ciclo, ovulazione, giorni sicuri e gravidanza, chiamate HD al polso con 100 contatti e tastierino, 120+ sport e salute 24/7 (battito, SpO₂, sonno)",
+            gadget: "【Doppio Cinturino Milanese/Silicone & 1,27\" HD】Maglia milanese chic + silicone morbido inclusi, vetro anti-impronte 390×390 al 98%, design leggero tipo gioiello",
+            ai_power: "【Assistente Vocale & Funzioni Smart】Assistente vocale al polso, scatto remoto fotocamera per OOTD, musica, meteo, trova telefono e promemoria ciclo discreti",
+            secret_hack: "【Segreto Fashion TikTok IT】Look elegante da boutique abbinato ai bracciali, cambio cinturino in 5 secondi da ufficio a palestra, selfie a distanza dal polso",
+            question: "【Sondaggio Outfit IT】È lo smartwatch donna più elegante dell'anno? Team cinturino Milanese o team silicone?",
+            spec_power: "【Specifiche Top】Schermo 1,27\" 390×390 HD (98%), chiamate Bluetooth 5.3, 100 contatti, 120+ sport, IP68 impermeabile, vetro anti-impronte",
+          };
+
+          const selectedCategoryDesc = categoryPromptMap[category] || categoryPromptMap.all_mixed;
+
+          systemInstruction = `Sei un direttore marketing TikTok Shop ed esperto di moda femminile, lifestyle e wearable in Italia.
+Crea titoli virali e ganci (hooks) ad alta conversione in italiano naturale per lo smartwatch elegante da donna "FOSMET I228".
+
+【Scheda Prodotto FOSMET I228】:
+- Marca: FOSMET | Modello: I228
+- Display & Design: Touch HD 1,27", risoluzione 390×390, 98% screen-to-body, vetro ad alta durezza anti-impronte, corpo leggero ed elegante
+- Doppio Cinturino Incluso: Cinturino in metallo a maglia Milanese + cinturino in silicone morbido intercambiabili per ogni outfit
+- Salute Femminile: Gestione completa del ciclo fisiologico (mestruazioni, ovulazione, periodo sicuro, promemoria e gravidanza)
+- Salute 24/7: Battito cardiaco continuo, SpO₂ ossigeno nel sangue, analisi scientifica del sonno (profondo, leggero, veglia)
+- Sport & Connettività: 120+ modalità sportive, chiamate Bluetooth 5.3 dal polso con 100 contatti, tastierino numerico e assistente vocale
+- Extra: Meteo, controllo musica, sveglia, cronometro, scatto remoto fotocamera, trova telefono, impermeabile IP68
+
+【Regole Rigorose】:
+1. Ogni titolo DEVE includere naturalmente "FOSMET" e "I228".
+2. Scrivi hook accattivanti e naturali in italiano (45-85 caratteri) su estetica outfit, ciclo femminile e praticità quotidiana.
+3. Ogni titolo DEVE terminare ESATTAMENTE con questi hashtag:
+   ${targetHashtags}
+4. Restituisci esattamente ${count} titoli unici in formato array JSON senza duplicati.
+${customKeyword ? `※ Parola chiave da includere naturalmente: "${customKeyword}"` : ""}`;
+
+          userPrompt = `Categoria: ${selectedCategoryDesc}
+Tono: ${tone}
+Compito: Genera ${count} titoli virali TikTok in italiano per FOSMET I228 che terminano con: ${targetHashtags}`;
+        } else if (isFrench) {
+          categoryPromptMap = {
+            all_mixed: "Design féminin raffiné, écran tactile HD 1,27\" 390×390 (ratio 98 %), double bracelet maille milanaise + silicone inclus pour chaque tenue, suivi du cycle féminin, appels Bluetooth 5.3 avec 100 contacts, 120+ sports et IP68",
+            pain_point: "【Douleur & Style】Marre des montres sportives massives qui gâchent votre tenue, d'oublier vos dates de cycle ou de manquer vos appels au fond du sac",
+            efficiency: "【Santé Féminine & Appels BT 5.3】Règles, ovulation, période sûre et grossesse, appels HD au poignet avec 100 contacts et clavier numérique, 120+ sports et suivi 24/7 (cœur, SpO₂, sommeil)",
+            gadget: "【Double Bracelet Milanais/Silicone & 1,27\" HD】Maille milanaise chic + silicone doux inclus, verre anti-traces 390×390 à 98 %, format fin et élégant façon bijou",
+            ai_power: "【Assistant Vocal & Outils Malins】Assistant vocal au poignet, déclencheur photo à distance pour OOTD, contrôle musique, météo, trouver mon téléphone et rappels cycle",
+            secret_hack: "【Astuce Mode TikTok FR】Style bijou chic facile à assortir, changement de bracelet en 5 secondes du bureau à la salle de sport, selfies mains libres",
+            question: "【Sondage OOTD FR】La plus belle montre connectée femme de l'année ? Team bracelet milanais ou team silicone ?",
+            spec_power: "【Fiche Technique Pro】Écran 1,27\" 390×390 HD (98 %), appels Bluetooth 5.3, 100 contacts, 120+ sports, étanche IP68, verre anti-traces",
+          };
+
+          const selectedCategoryDesc = categoryPromptMap[category] || categoryPromptMap.all_mixed;
+
+          systemInstruction = `Tu es un directeur marketing TikTok Shop expert en mode féminine, bien-être et objets connectés sur le marché francophone (France, Belgique, Suisse).
+Crée des titres viraux et accroches (hooks) ultra-convertissants en français naturel pour la montre connectée femme élégante "FOSMET I228".
+
+【Fiche Produit FOSMET I228】:
+- Marque : FOSMET | Modèle : I228
+- Écran & Design : Tactile HD 1,27", résolution 390×390, ratio écran ~98 %, verre haute dureté anti-traces, design léger et élégant
+- Double Bracelet Inclus : Bracelet métal maille milanaise + bracelet silicone doux interchangeables selon chaque tenue (OOTD / bureau / sport)
+- Santé Féminine Complète : Suivi du cycle menstruel, ovulation, période sûre, rappels discrets et suivi grossesse
+- Suivi Santé 24/7 : Fréquence cardiaque continue, SpO₂ oxygène sanguin, analyse scientifique du sommeil (profond, léger, éveil)
+- Sport & Appels : 120+ modes sportifs, appels Bluetooth 5.3 au poignet avec 100 contacts, pavé numérique et assistant vocal
+- Pratique au Quotidien : Météo, contrôle musique, alarme, chronomètre, déclencheur photo à distance, trouver mon téléphone, étanche IP68
+
+【Règles Strictes】:
+1. Chaque titre DOIT inclure naturellement "FOSMET" et "I228".
+2. Rédige des hooks viraux authentiques en français (45-85 caractères) axés mode, féminité, santé et praticité.
+3. Chaque titre DOIT se terminer EXACTEMENT par ces hashtags :
+   ${targetHashtags}
+4. Génère exactement ${count} titres uniques au format tableau JSON sans doublons.
+${customKeyword ? `※ Mot-clé à intégrer naturellement : "${customKeyword}"` : ""}`;
+
+          userPrompt = `Catégorie : ${selectedCategoryDesc}
+Ton : ${tone}
+Mission : Crée ${count} titres TikTok viraux en français pour FOSMET I228 se terminant par : ${targetHashtags}`;
+        } else if (isGerman) {
           categoryPromptMap = {
             all_mixed: "Elegantes feminines Design, 1,27 Zoll 390×390 HD-Touchscreen mit 98 % Bildschirmfläche, Milanese-Metall- & weiches Silikonband inklusive, ganzheitliches Frauengesundheits- & Zyklus-Tracking, Bluetooth 5.3 HD-Anrufe, 120+ Sportmodi und IP68 Schutz",
             pain_point: "【Schmerzpunkt & Stil】Satt von klobigen Sportuhren, die Outfits ruinieren, vergessene Zyklus- & Eisprungtage, verpasste Anrufe in der Handtasche, überteuerte Designeruhren ohne echte Features",
@@ -809,7 +987,81 @@ Tono: ${tone}
 Solicitud: Crea ${count} títulos virales en español para TikTok para FOSMET I228 que incluyan "FOSMET", "I228" y terminen con los hashtags: ${targetHashtags}`;
         }
       } else if (isKt80) {
-        if (isGerman) {
+        if (isItalian) {
+          categoryPromptMap = {
+            all_mixed: "Batteria mostruosa da 800 mAh, vera impermeabilità subacquea 5ATM, torcia LED laterale ad alta luminosità con un clic, cassa robusta in metallo argento con schermo HD 1,46\", chiamate Bluetooth e 100+ sport",
+            pain_point: "【Dolore & Svolta】Basta ricaricare lo smartwatch ogni sera, paura di bagnarlo sotto la doccia o in piscina, orologi outdoor da 500€ e restare al buio in campeggio",
+            efficiency: "【800 mAh & Chiamate Bluetooth】Settimane di autonomia senza caricatore, chiamate HD dal polso durante lavoro o trekking, 100+ sport e salute 24/7",
+            gadget: "【Metallo Argento & Torcia LED Laterale】Cassa in metallo argento antiurto, schermo 1,46\" Ultra HD, torcia LED laterale immediata per notte, auto e campeggio",
+            ai_power: "【Strumento Outdoor & Sensori 24/7】Vera torcia LED al polso, monitoraggio continuo di battito cardiaco, SpO₂ ossigeno nel sangue e sonno scientifico",
+            secret_hack: "【Segreto degli Appassionati Outdoor】Solidità estrema e autonomia record senza pagare i prezzi folli dei brand blasonati",
+            question: "【Sondaggio TikTok IT】Lo immergeresti fino a 50 metri (5ATM)? Meglio la batteria da 800 mAh o la torcia LED laterale?",
+            spec_power: "【Scheda Mostruosa】800 mAh, 5ATM subacqueo, schermo 1,46\" HD, cassa metallo argento, torcia LED laterale, chiamate Bluetooth, 100+ sport",
+          };
+
+          const selectedCategoryDesc = categoryPromptMap[category] || categoryPromptMap.all_mixed;
+
+          systemInstruction = `Sei un direttore marketing TikTok Shop ed e-commerce esperto del mercato italiano, specializzato in smartwatch outdoor e attrezzatura resistente.
+Crea titoli virali e ganci (hooks) ad alta conversione in italiano autentico per lo smartwatch outdoor "FOSMET KT80".
+
+【Scheda Prodotto FOSMET KT80】:
+- Marca: FOSMET | Modello: KT80
+- Corpo: Robusta cassa in metallo argento ad alta resistenza contro urti e graffi
+- Schermo: Display touch Ultra HD da 1,46 pollici
+- Batteria: Gigantesca batteria da 800 mAh per autonomia estrema
+- Impermeabilità: Vero grado subacqueo 5ATM (nuoto, doccia, pioggia e ambienti bagnati)
+- Strumento esclusivo: Torcia LED ad alta luminosità integrata sul lato della cassa attivabile con un tasto
+- Chiamate & Salute: Chiamate Bluetooth HD bidirezionali dal polso, monitoraggio 24/7 di battito, SpO₂ e sonno, 100+ modalità sportive
+
+【Regole Rigorose】:
+1. Ogni titolo DEVE includere naturalmente "FOSMET" e "KT80".
+2. Scrivi hook diretti, energici e virali in italiano (45-85 caratteri) su 800 mAh, torcia LED laterale e 5ATM.
+3. Ogni titolo DEVE terminare ESATTAMENTE con questi hashtag:
+   ${targetHashtags}
+4. Restituisci esattamente ${count} titoli unici in formato array JSON senza duplicati.
+${customKeyword ? `※ Parola chiave da includere naturalmente: "${customKeyword}"` : ""}`;
+
+          userPrompt = `Categoria: ${selectedCategoryDesc}
+Tono: ${tone}
+Compito: Genera ${count} titoli virali TikTok in italiano per FOSMET KT80 che terminano con: ${targetHashtags}`;
+        } else if (isFrench) {
+          categoryPromptMap = {
+            all_mixed: "Batterie monstre 800 mAh, vraie étanchéité 5ATM natation et plongée, lampe torche LED latérale ultra-puissante en un clic, boîtier robuste en métal argenté avec écran HD 1,46\", appels Bluetooth et 100+ sports",
+            pain_point: "【Douleur & Choc】Marre de recharger votre montre tous les soirs, peur de l'eau sous la douche ou en nageant, montres outdoor à 500 € et nuit noire en bivouac",
+            efficiency: "【800 mAh & Appels Bluetooth】Des semaines d'autonomie sans chargeur, appels HD au poignet sur le chantier ou en randonnée, 100+ sports et santé 24/7",
+            gadget: "【Métal Argenté & Torche LED Latérale】Boîtier en métal argenté blindé, grand écran 1,46\" HD, vraie lampe torche LED latérale pour camping, nuit et urgences",
+            ai_power: "【Outil Tactique & Santé 24/7】Couteau suisse au poignet avec lampe LED instantanée, suivi cardiaque, SpO₂ oxygène sanguin et sommeil scientifique",
+            secret_hack: "【Secret des Pros de l'Outdoor】Robustesse extrême et batterie XXL sans payer le prix fort des grandes marques",
+            question: "【Débat Outdoor TikTok FR】Oseriez-vous plonger à 5ATM avec elle ? Vous préférez les 800 mAh ou la torche LED latérale ?",
+            spec_power: "【Specs Monstrueuses】800 mAh, étanche 5ATM, écran 1,46\" HD, boîtier métal argenté, torche LED latérale, appels Bluetooth, 100+ sports",
+          };
+
+          const selectedCategoryDesc = categoryPromptMap[category] || categoryPromptMap.all_mixed;
+
+          systemInstruction = `Tu es un directeur marketing TikTok Shop & e-commerce expert du marché français, spécialisé en montres outdoor, survie et gadgets robustes.
+Crée des titres viraux et accroches (hooks) ultra-convertissants en français authentique pour la montre outdoor tout-terrain "FOSMET KT80".
+
+【Fiche Produit FOSMET KT80】:
+- Marque : FOSMET | Modèle : KT80
+- Boîtier : Métal argenté ultra-robuste résistant aux chocs et rayures
+- Écran : Grand écran tactile Ultra HD de 1,46 pouce
+- Batterie : Batterie géante de 800 mAh pour une autonomie record
+- Étanchéité : Véritable 5ATM qualité plongée/natation (douche, piscine, pluie intense)
+- Outil exclusif : Lampe torche LED ultra-lumineuse intégrée sur le côté, allumage direct en un clic
+- Appels & Santé : Appels Bluetooth HD au poignet, suivi 24/7 fréquence cardiaque, SpO₂ et sommeil, plus de 100 modes sportifs
+
+【Règles Strictes】:
+1. Chaque titre DOIT inclure naturellement "FOSMET" et "KT80".
+2. Rédige des hooks percutants en français (45-85 caractères) mettant en valeur les 800 mAh, la torche LED et le 5ATM.
+3. Chaque titre DOIT se terminer EXACTEMENT par ces hashtags :
+   ${targetHashtags}
+4. Génère exactement ${count} titres uniques au format tableau JSON sans doublons.
+${customKeyword ? `※ Mot-clé à intégrer naturellement : "${customKeyword}"` : ""}`;
+
+          userPrompt = `Catégorie : ${selectedCategoryDesc}
+Ton : ${tone}
+Mission : Crée ${count} titres TikTok viraux en français pour FOSMET KT80 se terminant par : ${targetHashtags}`;
+        } else if (isGerman) {
           categoryPromptMap = {
             all_mixed: "800 mAh Riesenakku-Laufzeit, 5ATM Tauch-Wasserdichtigkeit, extrem helle integrierte LED-Taschenlampe per Knopfdruck, massives silbernes Metallgehäuse mit 1,46 Zoll HD-Touchscreen und 100+ Sportmodi im perfekten Mix",
             pain_point: "【Schmerzpunkte & Schock】Tägliches Laden nervt, Angst vor Wasserschaden beim Duschen/Schwimmen, teure 600€ Outdoor-Uhren entlarvt, ohne Licht im Dunkeln gestrandet",
@@ -888,7 +1140,79 @@ Tono: ${tone}
 Petición: Genera 50 títulos virales en español para FOSMET KT80 en TikTok que terminen en: ${targetHashtags}`;
         }
       } else if (isC32pro) {
-        if (isGerman) {
+        if (isItalian) {
+          categoryPromptMap = {
+            all_mixed: "Posizionamento GNSS multi-satellitare offline senza smartphone, drenaggio sonico intelligente dell'acqua, bussola elettronica e barometro altimetro 24h, 3 tasti fisici dedicati, chiamate Bluetooth 5.3 e 100+ sport",
+            pain_point: "【Dolore & Svolta】Basta spendere 500€ per uno sportwatch GPS, paura dell'acqua nello speaker dopo il nuoto o portare sempre il telefono in montagna",
+            efficiency: "【GNSS Multi-Satellitare & Chiamate BT 5.3】Traccia percorsi offline senza smartphone, rispondi alle chiamate dal polso, 100+ sport e salute 24/7",
+            gadget: "【Drenaggio Sonico & 3 Tasti Fisici】Vibrazione ad alta frequenza che espelle l'acqua da speaker e microfono, tasto sport diretto usabile anche coi guanti",
+            ai_power: "【Strumentazione da Montagna】Bussola elettronica di precisione, barometro con storico 24h, altimetro in tempo reale e assistente vocale AI",
+            secret_hack: "【Segreto Trekking & Trail IT】Un vero cruscotto outdoor professionale al polso a una frazione del prezzo dei top di gamma",
+            question: "【Sondaggio Outdoor TikTok IT】Avevi mai visto uno smartwatch che sputa fuori l'acqua con vibrazioni soniche? Lo porteresti in montagna?",
+            spec_power: "【Specifiche Pro】Multi-GNSS offline, drenaggio sonico, bussola, barometro 24h, altimetro, Bluetooth 5.3, 100+ sport",
+          };
+
+          const selectedCategoryDesc = categoryPromptMap[category] || categoryPromptMap.all_mixed;
+
+          systemInstruction = `Sei un direttore marketing TikTok Shop ed e-commerce esperto del mercato italiano, specializzato in sportwatch outdoor, trekking e montagna.
+Crea titoli virali e ganci (hooks) ad alta conversione in italiano naturale per lo smartwatch outdoor professionale "FOSMET C32PRO".
+
+【Scheda Prodotto FOSMET C32PRO】:
+- Marca: FOSMET | Modello: C32PRO
+- Navigazione GNSS: Multi-GNSS indipendente offline per tracciare percorsi senza portare lo smartphone
+- Drenaggio Sonico: Vibrazione fisica ad alta frequenza che espelle istantaneamente l'acqua da microfono e altoparlante dopo nuoto o pioggia
+- Sensori Outdoor: Bussola elettronica ad alta precisione, barometro (storico 24h) e altimetro
+- Sport & Controlli: 100+ modalità sportive con 3 tasti fisici (incluso tasto sport dedicato e assistente vocale)
+- Chiamate & Salute 24h: Chiamate Bluetooth 5.3 dal polso, battito cardiaco continuo, SpO₂, stress, respirazione, ciclo femminile e analisi scientifica del sonno
+
+【Regole Rigorose】:
+1. Ogni titolo DEVE includere naturalmente "FOSMET" e "C32PRO".
+2. Scrivi hook incisivi e virali in italiano (45-85 caratteri) su Multi-GNSS offline, drenaggio sonico e bussola barometrica.
+3. Ogni titolo DEVE terminare ESATTAMENTE con questi hashtag:
+   ${targetHashtags}
+4. Restituisci esattamente ${count} titoli unici in formato array JSON senza duplicati.
+${customKeyword ? `※ Parola chiave da includere naturalmente: "${customKeyword}"` : ""}`;
+
+          userPrompt = `Categoria: ${selectedCategoryDesc}
+Tono: ${tone}
+Compito: Genera ${count} titoli virali TikTok in italiano per FOSMET C32PRO che terminano con: ${targetHashtags}`;
+        } else if (isFrench) {
+          categoryPromptMap = {
+            all_mixed: "Positionnement GNSS multi-satellites autonome sans smartphone, drainage sonique intelligent de l'eau, boussole électronique et baromètre altimètre 24h, 3 boutons physiques dédiés, appels Bluetooth 5.3 et 100+ sports",
+            pain_point: "【Douleur & Choc】Fini de payer 500 € pour une montre GPS outdoor, peur de l'eau dans le haut-parleur ou de courir avec un téléphone lourd",
+            efficiency: "【GNSS Multi-Satellites & Appels BT 5.3】Enregistrez vos tracés en autonomie totale, répondez aux appels au poignet, 100+ sports et santé 24/7",
+            gadget: "【Drainage Sonique & 3 Boutons Physiques】Vibration haute fréquence qui expulse l'eau après la nage, bouton sport direct utilisable avec des gants",
+            ai_power: "【Tableau de Bord Montagne】Boussole électronique précise, baromètre avec historique 24h, altimètre en temps réel et assistant vocal IA",
+            secret_hack: "【Secret des Traileurs & Randonneurs】Un vrai cockpit outdoor complet (GNSS + altimètre + drainage) sans le prix excessif des grandes marques",
+            question: "【Débat Trail TikTok FR】Vous connaissiez le drainage sonique qui éjecte l'eau d'une montre GPS ? Impressionnant non ?",
+            spec_power: "【Specs Pro】Multi-GNSS autonome, drainage sonique, boussole, baromètre 24h, altimètre, Bluetooth 5.3, 100+ sports",
+          };
+
+          const selectedCategoryDesc = categoryPromptMap[category] || categoryPromptMap.all_mixed;
+
+          systemInstruction = `Tu es un directeur marketing TikTok Shop & e-commerce expert du marché français, spécialisé en montres GPS outdoor, trail et randonnée.
+Crée des titres viraux et accroches (hooks) ultra-convertissants en français authentique pour la montre outdoor professionnelle "FOSMET C32PRO".
+
+【Fiche Produit FOSMET C32PRO】:
+- Marque : FOSMET | Modèle : C32PRO
+- GNSS Autonome : Positionnement Multi-GNSS indépendant sans smartphone pour enregistrer itinéraires et tracés
+- Drainage Sonique : Vibration physique haute fréquence expulsant instantanément l'eau du micro et du haut-parleur après la natation ou la pluie
+- Capteurs Outdoor : Boussole électronique haute précision, baromètre (historique 24h) et altimètre
+- Sport & Ergonomie : 100+ modes sportifs avec 3 boutons physiques (dont bouton sport dédié et assistant vocal)
+- Appels & Santé 24/7 : Appels Bluetooth 5.3 au poignet, cœur continu, SpO₂, stress, respiration, cycle féminin et suivi scientifique du sommeil
+
+【Règles Strictes】:
+1. Chaque titre DOIT inclure naturellement "FOSMET" et "C32PRO".
+2. Rédige des hooks percutants en français (45-85 caractères) axés Multi-GNSS autonome, drainage sonique et capteurs montagne.
+3. Chaque titre DOIT se terminer EXACTEMENT par ces hashtags :
+   ${targetHashtags}
+4. Génère exactement ${count} titres uniques au format tableau JSON sans doublons.
+${customKeyword ? `※ Mot-clé à intégrer naturellement : "${customKeyword}"` : ""}`;
+
+          userPrompt = `Catégorie : ${selectedCategoryDesc}
+Ton : ${tone}
+Mission : Crée ${count} titres TikTok viraux en français pour FOSMET C32PRO se terminant par : ${targetHashtags}`;
+        } else if (isGerman) {
           categoryPromptMap = {
             all_mixed: "Multi-GNSS autarkes Tracking ohne Smartphone, innovative Schallwellen-Entwässerung, digitaler Kompass & Barometer Höhenmesser, über 100 Profi-Sportmodi und robustes Panzergehäuse im perfekten Mix",
             pain_point: "【Schmerzpunkte & Kostenfalle】400€ für Outdoor-Uhren verschwendet, Angst vor Wasserschaden beim Schwimmen, Handy beim Laufen mitschleppen. C32PRO löst alles",
@@ -1464,7 +1788,7 @@ ${customKeyword ? `※特別強調キーワード: 「${customKeyword}」を一�
         // Calculate dynamic viral CTR estimate score (88% - 99%)
         const hasNumber = /\d+/.test(hook);
         const hasQuestion = /[?？!！¿¡]/.test(hook);
-        const hasStrongHook = /神|激変|ヤバい|暴露|裏技|絶対|チート|secret|hack|truco|brutal|unglaublich|nie wieder|free|zero|\$0|ditch|pov|hands-free|40mm|8mp|160\+|cloud-soft|translate|incroyable|astuce|pépite|fini|zéro|amoled|423\+|113\+|5 atm|300mah|gloryfit|pazzesco|imperdibile|cinturino/i.test(hook);
+        const hasStrongHook = /神|激変|ヤバい|暴露|裏技|絶対|チート|secret|hack|truco|brutal|unglaublich|nie wieder|free|zero|\$0|ditch|pov|hands-free|40mm|8mp|160\+|cloud-soft|translate|incroyable|astuce|pépite|fini|zéro|amoled|423\+|113\+|5 atm|5atm|300mah|800\s*mah|gloryfit|pazzesco|imperdibile|cinturino|torcia|lampe|bambini|enfants|gnss|milanese|milanais|drainage|drenaggio/i.test(hook);
         let baseCtr = 91 + (idx % 6);
         if (hasNumber) baseCtr += 2;
         if (hasQuestion) baseCtr += 1;
@@ -1477,7 +1801,7 @@ ${customKeyword ? `※特別強調キーワード: 「${customKeyword}」を一�
           title: fullTitle,
           hook: hook || fullTitle.replace(targetHashtags, "").trim(),
           angle: item.angle || (isE82 || isR21 ? "Viral Hook" : isItalian ? "Hook Virale IT" : isFrench ? "Hook Viral FR" : isGerman ? "Highlight" : (isCs2pro || isKt80 || isG58 || isI228 || isT40 || isV18pro || isV17max || isC32pro) ? "Destacado" : "AIおすすめ"),
-          targetAudience: item.targetAudience || (isE82 ? "US Creators, Commuters & Travelers" : isR21 ? "Fitness & Wellness Audience" : isItalian ? "Community TikTok IT" : isFrench ? (isCs2pro ? "Communauté Mode & Santé FR" : "Communauté CleanTok FR") : isGerman ? (isT40 ? "Eltern & Familie" : "Zielgruppe") : (isCs2pro || isKt80 || isG58 || isI228 || isT40 || isV18pro || isV17max || isC32pro) ? (isT40 ? "Padres & Niños" : "Comunidad") : "ターゲット層"),
+          targetAudience: item.targetAudience || (isE82 ? "US Creators, Commuters & Travelers" : isR21 ? "Fitness & Wellness Audience" : isItalian ? (isT40 ? "Genitori & Famiglie IT" : isKt80 || isC32pro ? "Outdoor & Sport IT" : isCs2pro || isI228 ? "Moda & Benessere IT" : "Community TikTok IT") : isFrench ? (isV18pro ? "Communauté CleanTok FR" : isT40 ? "Parents & Familles FR" : isKt80 || isC32pro ? "Outdoor & Trail FR" : isCs2pro || isI228 ? "Communauté Mode & Santé FR" : "Communauté TikTok FR") : isGerman ? (isT40 ? "Eltern & Familie" : "Zielgruppe") : (isCs2pro || isKt80 || isG58 || isI228 || isT40 || isV18pro || isV17max || isC32pro) ? (isT40 ? "Padres & Niños" : "Comunidad") : "ターゲット層"),
           translationZh: item.translationZh || "",
           charCount: fullTitle.length,
           language: currentLang,
@@ -1576,10 +1900,26 @@ ${customKeyword ? `※特別強調キーワード: 「${customKeyword}」を一�
           scriptSpoken: language === "ja"
             ? "「いつも会議の議事録や手作業で何時間も無駄にしてない？」「これまでのやり方はもう限界！」"
             : language === "it"
-            ? "Stufa di schermi pieni di impronte e di uno smartwatch che stona col tuo outfit elegante?"
+            ? (productId === "kt80"
+                ? "Stanco di ricaricare lo smartwatch ogni sera e restare senza luce al buio in campeggio?"
+                : productId === "i228"
+                ? "Stufa di smartwatch sportivi ingombranti che rovinano l'outfit e non ti avvisano del ciclo?"
+                : productId === "t40"
+                ? "Vuoi sapere sempre dov'è tuo figlio senza comprargli uno smartphone pieno di social?"
+                : productId === "c32pro"
+                ? "Stanco di pagare 500€ per un orologio GPS da montagna o temere l'acqua dopo il nuoto?"
+                : "Stufa di schermi pieni di impronte e di uno smartwatch che stona col tuo outfit elegante?")
             : language === "fr"
             ? (productId === "cs2pro"
                 ? "Marre des écrans pleins de traces de doigts et des montres qui jurent avec votre tenue ?"
+                : productId === "kt80"
+                ? "Marre de recharger votre montre chaque soir et de manquer de lumière en randonnée ou bivouac ?"
+                : productId === "i228"
+                ? "Marre des montres sport trop massives qui gâchent votre tenue et vous font oublier votre cycle ?"
+                : productId === "t40"
+                ? "Comment garder le contact avec votre enfant à l'école sans lui donner de smartphone ?"
+                : productId === "c32pro"
+                ? "Pourquoi payer 500 € pour une montre GPS autonome ou craindre l'eau après la natation ?"
                 : "Marre de te casser le dos sous le canapé avec un aspirateur lourd qui laisse la poussière cachée ?")
             : language === "en"
             ? (productId === "e82"
@@ -1594,9 +1934,27 @@ ${customKeyword ? `※特別強調キーワード: 「${customKeyword}」を一�
                 : "Genervt von klobiger Technik und leerem Akku genau im falschen Moment?"),
           audioBgm: "紧张悬念音效逐渐升温，引出解决欲望",
           textOverlay: language === "it"
-            ? "❌ Basta ditate & cinturini scomodi"
+            ? (productId === "kt80"
+                ? "❌ Basta batteria scarica & buio outdoor"
+                : productId === "i228"
+                ? "❌ Basta smartwatch goffi sull'outfit"
+                : productId === "t40"
+                ? "❌ Zero smartphone, massima sicurezza"
+                : productId === "c32pro"
+                ? "❌ Basta GPS da 500€ & acqua nello speaker"
+                : "❌ Basta ditate & cinturini scomodi")
             : language === "fr"
-            ? (productId === "cs2pro" ? "❌ Fini les traces & montres trop sportives" : "❌ Zéro mal de dos & poussière cachée")
+            ? (productId === "cs2pro"
+                ? "❌ Fini les traces & montres trop sportives"
+                : productId === "kt80"
+                ? "❌ Fini la recharge quotidienne & le noir total"
+                : productId === "i228"
+                ? "❌ Fini les montres massives sur vos tenues"
+                : productId === "t40"
+                ? "❌ Zéro smartphone, 100% sécurité enfant"
+                : productId === "c32pro"
+                ? "❌ Fini les montres GPS à 500 €"
+                : "❌ Zéro mal de dos & poussière cachée")
             : language === "en"
             ? (productId === "e82" ? "❌ Shaky Phones & Single-Use Headphones" : "❌ Bulky Watches & Monthly Fees")
             : "❌ 传统方式太折磨了",
@@ -1610,10 +1968,26 @@ ${customKeyword ? `※特別強調キーワード: 「${customKeyword}」を一�
           scriptSpoken: language === "ja"
             ? "「ワンタップでAIが即要約！」「薄型軽量でどこでも持てる」「この圧倒的な手軽さは異次元」"
             : language === "it"
-            ? "FOSMET CS2PRO unisce AMOLED 1,85\" anti-impronte, 423+ quadranti DIY, doppio cinturino metallo+silicone, chiamate BT 5.3, ciclo/umore/sonno 4 fasi su GloryFit, 113+ sport e 5 ATM!"
+            ? (productId === "kt80"
+                ? "FOSMET KT80 unisce batteria da 800 mAh, torcia LED laterale con un clic, impermeabilità 5ATM subacquea, cassa in metallo argento 1,46\" HD, chiamate Bluetooth e 100+ sport!"
+                : productId === "i228"
+                ? "FOSMET I228 offre schermo 1,27\" 390×390 HD al 98%, doppio cinturino Milanese + silicone, monitoraggio ciclo e ovulazione, chiamate Bluetooth 5.3, 120+ sport e IP68!"
+                : productId === "t40"
+                ? "FOSMET T40 integra videochiamate 4G HD, triplo GPS+LBS+WiFi in tempo reale, tasto SOS immediato, Modalità Scuola senza distrazioni, Premi d'Amore e impermeabilità IP68!"
+                : productId === "c32pro"
+                ? "FOSMET C32PRO porta al polso GNSS multi-satellitare offline, drenaggio sonico dell'acqua ad alta frequenza, bussola barometrica, altimetro, 3 tasti fisici e 100+ sport!"
+                : "FOSMET CS2PRO unisce AMOLED 1,85\" anti-impronte, 423+ quadranti DIY, doppio cinturino metallo+silicone, chiamate BT 5.3, ciclo/umore/sonno 4 fasi su GloryFit, 113+ sport e 5 ATM!")
             : language === "fr"
             ? (productId === "cs2pro"
                 ? "FOSMET CS2PRO réunit écran AMOLED 1,85\" anti-traces, 423+ cadrans DIY, double bracelet métal+silicone, appels BT 5.3, cycle, humeur, sommeil 4 phases (GloryFit), 113+ sports et 5 ATM !"
+                : productId === "kt80"
+                ? "FOSMET KT80 embarque une batterie monstre 800 mAh, une vraie torche LED latérale en 1 clic, étanchéité 5ATM, boîtier métal argenté 1,46\" HD, appels Bluetooth et 100+ sports !"
+                : productId === "i228"
+                ? "FOSMET I228 combine écran 1,27\" 390×390 HD à 98 %, double bracelet milanais + silicone, suivi du cycle et ovulation, appels Bluetooth 5.3, 120+ sports et IP68 !"
+                : productId === "t40"
+                ? "FOSMET T40 offre appels vidéo 4G HD, triple GPS+LBS+WiFi temps réel, bouton SOS, Mode Classe sans distraction, Récompenses d'Amour et étanchéité IP68 !"
+                : productId === "c32pro"
+                ? "FOSMET C32PRO intègre GNSS multi-satellites autonome, drainage sonique d'eau haute fréquence, boussole, baromètre 24h, altimètre, 3 boutons physiques et 100+ sports !"
                 : "Un clic et le bras 65 cm se plie : lumière verte 2.0, 50 kPa de puissance, 1,4 kg ultra-léger et seulement 60 dB !")
             : language === "en"
             ? (productId === "e82"
@@ -1628,9 +2002,27 @@ ${customKeyword ? `※特別強調キーワード: 「${customKeyword}」を一�
                 : "Ein Knopfdruck genügt: Mega Power, deutsche Zuverlässigkeit und unzerstörbare Bauweise."),
           audioBgm: "节奏上扬欢快电音，增强科技爽感与获得感",
           textOverlay: language === "it"
-            ? "⚡ AMOLED 1,85\" · 2 Cinturini · 423+ DIY · 5 ATM"
+            ? (productId === "kt80"
+                ? "⚡ 800 mAh · Torcia LED · 5ATM · 1,46\" HD"
+                : productId === "i228"
+                ? "⚡ 1,27\" HD 98% · Milanese+Silicone · Ciclo · BT 5.3"
+                : productId === "t40"
+                ? "⚡ Video 4G · GPS+LBS+WiFi · SOS · Modalità Scuola"
+                : productId === "c32pro"
+                ? "⚡ Multi-GNSS · Drenaggio Sonico · Bussola & Barometro"
+                : "⚡ AMOLED 1,85\" · 2 Cinturini · 423+ DIY · 5 ATM")
             : language === "fr"
-            ? (productId === "cs2pro" ? "⚡ AMOLED 1,85\" · 2 Bracelets · 423+ DIY · 5 ATM" : "⚡ Bras pliable 65 cm · Lumière Verte 2.0 · 50 kPa")
+            ? (productId === "cs2pro"
+                ? "⚡ AMOLED 1,85\" · 2 Bracelets · 423+ DIY · 5 ATM"
+                : productId === "kt80"
+                ? "⚡ 800 mAh · Torche LED · 5ATM · 1,46\" HD"
+                : productId === "i228"
+                ? "⚡ 1,27\" HD 98% · Milanais+Silicone · Cycle · BT 5.3"
+                : productId === "t40"
+                ? "⚡ Visio 4G · GPS+LBS+WiFi · SOS · Mode Classe"
+                : productId === "c32pro"
+                ? "⚡ Multi-GNSS · Drainage Sonique · Boussole & Baromètre"
+                : "⚡ Bras pliable 65 cm · Lumière Verte 2.0 · 50 kPa")
             : language === "en"
             ? (productId === "e82" ? "⚡ Hidden 8MP POV · 160+ Lang AI · 40mm Bass" : "⚡ $0/mo Free App · 24/7 Biometrics")
             : productId === "cs2pro"
@@ -1980,13 +2372,13 @@ ${customKeyword ? `※特別強調キーワード: 「${customKeyword}」を一�
    - 65cm一键折叠金属臂(免弯腰直入床底) / 绿光显尘2.0(135°广角微尘照射) / 50 kPa强劲飓风吸力 / 1.4kg羽量超轻机身 / 50分钟长续航。主打腰酸痛点、暗处微尘显形、全屋清洁。
 3. FOSMET REC10（日本 极简超薄名片级双AI录音卡）:
    - 极薄名片尺寸 / 航空铝合金机身 / MagSafe磁吸手机背面与桌面平放 / 400mAh电池(35小时连续录音、66天待机) / 64GB内置大存储 / ChatGPT×Gemini双AI大模型驱动(DOWAY App) / 实时高精转写、1秒精炼会议纪要、思维导图一键导出。
-4. FOSMET T40（西班牙/德国 4G 旗舰儿童安全智能手表）:
+4. FOSMET T40（欧区 西/德/法/意四语 4G 旗舰儿童安全智能手表）:
    - 4G 全网通双向高清视频通话、语音聊天与4G通话 / 可设置联系人白名单与一键 SOS 紧急联系人 / GPS+LBS+WiFi 多重精准定位与实时安全守护 / 课堂专注模式（上课期间支持关闭通信与互联网，杜绝分心） / 「爱的奖励」自律习惯养成体系（记录完成作业、做家务） / 拍照相机、计步器与睡眠监测 / IP68 级专业防水无惧日常玩耍泼溅。
 5. FOSMET QS40 (Series III)（日本 次世代AI金属智能手表）:
    - 9.8mm超薄(薄7.5%) / 32.3g超轻 / 洗练银色金属机身 / 专为亚洲手腕定制 / 1400nit AMOLED高清视网膜屏(461 PPI) / 对腕发声唤醒ChatGPT语音交互助手 / 30分钟急速快充55% / 24h全天候连午休小憩也能精准记录的睡眠算法 / 不到1万日元神级性价比。
-6. FOSMET T20 (C32 Pro)（本格派专业户外探索智能手表）:
+6. FOSMET T20 / C32PRO（本格派专业户外探索智能手表 - C32PRO支持西/德/法/意四语）:
    - 独立多星GNSS脱机轨迹路线记录(无需手机) / 智能物理高频排水功能(水下震动强力排净内部积水) / 电子指南针、气压高度计 / 5ATM潜水级防水 / 100+运动模式 / 蓝牙高清通话。
-7. FOSMET KT80（户外战术长续航工具智能表 - 西语/德语）:
+7. FOSMET KT80（欧区 西/德/法/意四语 户外战术长续航工具智能表）:
    - 1.46"超清大屏 / 坚固银色金属防摔机身 / 800mAh超大电池 / 侧边独立一键开启高亮LED强光手电筒 / 5ATM潜水级防水 / 蓝牙通话与100+运动。
 8. FOSMET E12（日本 AI摄像头开放式运动蓝牙耳机）:
    - 开放式不入耳零压佩戴 / 16mm大动圈HiFi音质 / 内置SONY IMX219 800万摄像头1080P录像 / OpenAI助手「Hi Luma」拍照识物解答「这是什么」/ 实时同传与会议记录。
@@ -2002,7 +2394,7 @@ ${customKeyword ? `※特別強調キーワード: 「${customKeyword}」を一�
    - 优雅轻奢曲面 / 女性生理周期追踪 / 120+运动模式 / 蓝牙5.3通话 / FitCloudPro App / IP68防尘防水。
 14. FOSMET FOS10（日本 10.66mm极薄14.9g轻量手环表）:
    - 10.66mm超薄 / 14.9g极轻 / 100+表盘DIY / 女性健康与全天生命体征监测 / 100+运动。
-15. FOSMET I228（西语/德语 女性时尚优雅智能手表）:
+15. FOSMET I228（欧区 西/德/法/意四语 女性时尚优雅智能手表）:
    - 1.27" 390×390高清屏(98%高屏占比) / 米兰尼斯金属+亲肤硅胶双表带 / 女性生理周期与排卵孕期管理 / 蓝牙5.3通话与100联系人 / 120+运动模式 / IP68防水。
 16. FOSMET R21（美区 零月费超轻薄智能戒指）:
    - 终身100%免费App零月费 / 超轻薄完全防水首饰级机身 + 5天+续航 / 24/7健身游泳睡眠无感佩戴 / 心率、血氧、睡眠阶段、压力、体温及女性生理排卵周期精准解码。

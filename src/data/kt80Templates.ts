@@ -2,6 +2,8 @@ import { AngleCategory, GeneratedTitle, ProductId, TargetLanguage } from "../typ
 
 export const KT80_SPANISH_TAGS = "#FOSMET #KT80 #reloj inteligente #Relojes para exteriores #herramienta";
 export const KT80_GERMAN_TAGS = "#FOSMET #KT80 #Smartwatch #Outdoor Smartwatch #Werkzeug";
+export const KT80_FRENCH_TAGS = "#FOSMET #KT80 #montreconnectee #outdoor #survie";
+export const KT80_ITALIAN_TAGS = "#FOSMET #KT80 #smartwatch #outdoor #torciaLED";
 
 interface HookTemplate {
   pattern: (brand: string, model: string, keyword?: string) => string;
@@ -542,7 +544,379 @@ export const KT80_GERMAN_TEMPLATES: HookTemplate[] = [
   },
 ];
 
-// Algorithmic generator for KT80 in Spanish or German
+// French TikTok Viral Hook Templates for FOSMET KT80
+export const KT80_FRENCH_TEMPLATES: HookTemplate[] = [
+  // 1. Pain Point
+  {
+    pattern: (b, m) => `Marre de recharger votre montre chaque soir ? Avec la batterie 800 mAh de ${b} ${m}, oubliez le chargeur`,
+    patternZh: (b, m) => `受够了每天晚上给手表充电？有了 ${b} ${m} 的 800mAh 超大电池，彻底告别充电器`,
+    category: "pain_point",
+    angleLabel: "Fini la recharge quotidienne",
+    targetAudience: "Utilisateurs lassés des batteries faibles",
+  },
+  {
+    pattern: (b, m) => `Peur de noyer votre montre connectée ? ${b} ${m} résiste vraiment à 5ATM sous l'eau`,
+    patternZh: (b, m) => `担心智能手表进水报废？${b} ${m} 真正支持 5ATM 潜水级防水抗压`,
+    category: "pain_point",
+    angleLabel: "Étanchéité 5ATM réelle",
+    targetAudience: "Nageurs et amateurs de plein air",
+  },
+  {
+    pattern: (b, m) => `Payer 500 € pour une montre outdoor ? ${b} ${m} prouve qu'une armure tout-terrain peut rester abordable`,
+    patternZh: (b, m) => `花 500 欧元买户外硬汉表？${b} ${m} 证明硬核全地形装备也能拥有超高性价比`,
+    category: "pain_point",
+    angleLabel: "Stop aux prix abusifs",
+    targetAudience: "Acheteurs malins TikTok",
+  },
+  {
+    pattern: (b, m) => `Dans le noir en pleine rando ou panne de courant ? La lampe torche LED latérale de ${b} ${m} éclaire tout`,
+    patternZh: (b, m) => `夜行徒步或突遇停电一片漆黑？${b} ${m} 侧边自带强光 LED 手电筒一键照亮前路`,
+    category: "pain_point",
+    angleLabel: "Lampe torche LED intégrée",
+    targetAudience: "Randonneurs et campeurs",
+  },
+  {
+    pattern: (b, m) => `Une montre qui se raye au premier choc ? Découvrez le boîtier métal argenté massif de ${b} ${m}`,
+    patternZh: (b, m) => `手表一磕碰就满是划痕？来看看 ${b} ${m} 极其坚固的实心银色金属防摔机身`,
+    category: "pain_point",
+    angleLabel: "Boîtier métal antichoc",
+    targetAudience: "Artisans et aventuriers",
+  },
+  // 2. Efficiency
+  {
+    pattern: (b, m) => `Batterie monstre de 800 mAh : ${b} ${m} tient des semaines d'expédition sans jamais faiblir`,
+    patternZh: (b, m) => `800mAh 怪兽级超长续航：${b} ${m} 轻松撑过数周野外探险不断电`,
+    category: "efficiency",
+    angleLabel: "Autonomie record 800 mAh",
+    targetAudience: "Voyageurs et baroudeurs",
+  },
+  {
+    pattern: (b, m) => `Répondez aux appels Bluetooth HD directement au poignet sur le chantier ou en vélo avec ${b} ${m}`,
+    patternZh: (b, m) => `工地作业或骑行途中无需掏手机，用 ${b} ${m} 腕上直接接听高清蓝牙通话`,
+    category: "efficiency",
+    angleLabel: "Appels Bluetooth HD",
+    targetAudience: "Actifs et conducteurs",
+  },
+  {
+    pattern: (b, m) => `Plus de 100 modes sportifs, fréquence cardiaque 24h/24 et SpO₂ suivis avec précision sur ${b} ${m}`,
+    patternZh: (b, m) => `覆盖 100+ 种专业运动模式，${b} ${m} 全天候精准追踪心率与 SpO₂ 血氧`,
+    category: "efficiency",
+    angleLabel: "100+ sports & santé 24/7",
+    targetAudience: "Sportifs et coureurs",
+  },
+  {
+    pattern: (b, m) => `Douche, natation et pluie battante : la certification 5ATM de ${b} ${m} ne craint aucun élément`,
+    patternZh: (b, m) => `淋浴、游泳和暴雨无所畏惧：${b} ${m} 真实 5ATM 防水认证从容应对全天候场景`,
+    category: "efficiency",
+    angleLabel: "5ATM tous terrains",
+    targetAudience: "Sports nautiques",
+  },
+  // 3. Gadget
+  {
+    pattern: (b, m) => `Un vrai faisceau LED sur le côté de la montre : l'idée géniale de la ${b} ${m}`,
+    patternZh: (b, m) => `表壳侧边集成真正的高亮 LED 手电：这就是 ${b} ${m} 让人拍案叫绝的实用黑科技`,
+    category: "gadget",
+    angleLabel: "Torche LED latérale",
+    targetAudience: "Fans de gadgets EDC",
+  },
+  {
+    pattern: (b, m) => `Grand écran tactile HD 1,46 pouce + armure métal argenté : le look tactique ultime de ${b} ${m}`,
+    patternZh: (b, m) => `1.46 英寸高清触控大屏搭配银色金属装甲：${b} ${m} 尽显硬核战术美学`,
+    category: "gadget",
+    angleLabel: "Écran 1,46\" HD & métal",
+    targetAudience: "Amateurs de montres robustes",
+  },
+  {
+    pattern: (b, m) => `Unboxing de la montre connectée la plus indestructible de 2026 : test réel de la ${b} ${m}`,
+    patternZh: (b, m) => `2026 年度最硬核耐造智能手表开箱：${b} ${m} 真实上手极限体验`,
+    category: "gadget",
+    angleLabel: "Unboxing choc 2026",
+    targetAudience: "Communauté tech TikTok FR",
+  },
+  {
+    pattern: (b, m) => `Élégante au bureau en métal argenté, increvable en forêt le week-end : voici la ${b} ${m}`,
+    patternZh: (b, m) => `工作日戴着银色金属质感利落，周末进山林坚不可摧：全能手表 ${b} ${m}`,
+    category: "gadget",
+    angleLabel: "Style urbain & outdoor",
+    targetAudience: "Hommes actifs et aventuriers",
+  },
+  // 4. Smart Tools (ai_power)
+  {
+    pattern: (b, m) => `Un couteau suisse digital au poignet : lampe LED, 5ATM, appels Bluetooth et 800 mAh dans ${b} ${m}`,
+    patternZh: (b, m) => `手腕上的数字瑞士军刀：${b} ${m} 集齐强光 LED 手电、5ATM 防水、蓝牙通话与 800mAh 电池`,
+    category: "ai_power",
+    angleLabel: "Couteau suisse EDC",
+    targetAudience: "Survie et bivouac",
+  },
+  {
+    pattern: (b, m) => `Un seul clic latéral pour illuminer tout le sentier la nuit avec la lampe LED de ${b} ${m}`,
+    patternZh: (b, m) => `轻按侧边专属实体键瞬间照亮整条夜路：${b} ${m} 应急照明超给力`,
+    category: "ai_power",
+    angleLabel: "Éclairage express 1 clic",
+    targetAudience: "Coureurs et campeurs nocturnes",
+  },
+  {
+    pattern: (b, m) => `Capteurs biométriques intelligents 24h/24 : cœur, SpO₂ et sommeil analysés en continu sur ${b} ${m}`,
+    patternZh: (b, m) => `智能生物传感算法 24 小时守护：${b} ${m} 连续分析心率、血氧与睡眠质量`,
+    category: "ai_power",
+    angleLabel: "Suivi biométrique continu",
+    targetAudience: "Sportifs soucieux de récupération",
+  },
+  // 5. Secret Hack
+  {
+    pattern: (b, m) => `Le secret que les grandes marques outdoor à 500 € cachent : découvrez la puissance de ${b} ${m}`,
+    patternZh: (b, m) => `500 欧户外大牌不想让你知道的秘密：来看看 ${b} ${m} 的硬核实力`,
+    category: "secret_hack",
+    angleLabel: "Pépite rapport qualité-prix",
+    targetAudience: "Chasseurs de bons plans",
+  },
+  {
+    pattern: (b, m) => `Pourquoi les bricoleurs et guides de rando remplacent leur montre par la ${b} ${m} en 2026`,
+    patternZh: (b, m) => `为什么 2026 年越来越多户外向导和工程师换戴这款 ${b} ${m}？`,
+    category: "secret_hack",
+    angleLabel: "Adoptée par les pros",
+    targetAudience: "Artisans et randonneurs",
+  },
+  {
+    pattern: (b, m) => `La montre tactique avec vraie lampe torche LED qui buzze sur TikTok France : ${b} ${m}`,
+    patternZh: (b, m) => `在法国 TikTok 全网爆火的自带真手电筒战术手表：它就是 ${b} ${m}`,
+    category: "secret_hack",
+    angleLabel: "Tendance virale TikTok FR",
+    targetAudience: "Fans de gadgets viraux",
+  },
+  // 6. Question
+  {
+    pattern: (b, m) => `Oseriez-vous plonger avec votre montre à 50 m ? On teste les 5ATM de la ${b} ${m} !`,
+    patternZh: (b, m) => `你敢戴着智能手表挑战 50 米防水深度吗？实测 ${b} ${m} 的 5ATM 实力！`,
+    category: "question",
+    angleLabel: "Défi étanchéité 5ATM",
+    targetAudience: "Audience curieuse TikTok FR",
+  },
+  {
+    pattern: (b, m) => `Vous utiliseriez quoi le plus sur la ${b} ${m} : la lampe torche LED ou la batterie géante de 800 mAh ?`,
+    patternZh: (b, m) => `入手 ${b} ${m} 后你最常用哪个功能：侧边强光手电还是 800mAh 巨无霸电池？`,
+    category: "question",
+    angleLabel: "Sondage fonctionnalités",
+    targetAudience: "Communauté interactive FR",
+  },
+  {
+    pattern: (b, m) => `Combien estimez-vous cette montre en métal avec appels Bluetooth et torche LED (${b} ${m}) ?`,
+    patternZh: (b, m) => `全金属机身加蓝牙通话和强光手电筒，你猜这款 ${b} ${m} 售价只要多少？`,
+    category: "question",
+    angleLabel: "Débat juste prix",
+    targetAudience: "Acheteurs TikTok Shop FR",
+  },
+  // 7. Spec Power
+  {
+    pattern: (b, m) => `800 mAh + 5ATM étanche + lampe LED + 100+ sports : la fiche technique folle de la ${b} ${m}`,
+    patternZh: (b, m) => `800mAh 超大电池 + 5ATM 防水 + 强光 LED 手电 + 100+ 运动：${b} ${m} 堆料拉满`,
+    category: "spec_power",
+    angleLabel: "Fiche technique XXL",
+    targetAudience: "Amateurs de specs hardwares",
+  },
+  {
+    pattern: (b, m) => `Écran tactile 1,46" HD protégé par une lunette en métal massif : la solidité pure de ${b} ${m}`,
+    patternZh: (b, m) => `1.46 英寸高清触控大屏搭配实心金属防撞表圈：${b} ${m} 极度耐造`,
+    category: "spec_power",
+    angleLabel: "1,46\" HD blindé",
+    targetAudience: "Utilisateurs exigeants",
+  },
+  {
+    pattern: (b, m) => `Appels Bluetooth haute fidélité, haut-parleur puissant et autonomie record sur la ${b} ${m}`,
+    patternZh: (b, m) => `高保真蓝牙通话、大音量户外扬声器与超强续航尽在 ${b} ${m}`,
+    category: "spec_power",
+    angleLabel: "Audio & endurance pro",
+    targetAudience: "Utilisation quotidienne intense",
+  },
+];
+
+// Italian TikTok Viral Hook Templates for FOSMET KT80
+export const KT80_ITALIAN_TEMPLATES: HookTemplate[] = [
+  // 1. Pain Point
+  {
+    pattern: (b, m) => `Stanco di ricaricare lo smartwatch ogni sera? Con gli 800 mAh del ${b} ${m} dimentichi il caricatore`,
+    patternZh: (b, m) => `受够了每天晚上给手表充电？有了 ${b} ${m} 的 800mAh 超大电池，彻底忘掉充电线`,
+    category: "pain_point",
+    angleLabel: "Addio ricarica quotidiana",
+    targetAudience: "Utenti stufi di batterie scarse",
+  },
+  {
+    pattern: (b, m) => `Paura di rovinare l'orologio in piscina o sotto la pioggia? ${b} ${m} è impermeabile 5ATM reali`,
+    patternZh: (b, m) => `怕手表进水报废？${b} ${m} 具备真正的 5ATM 潜水级深度防水实力`,
+    category: "pain_point",
+    angleLabel: "Impermeabilità 5ATM vera",
+    targetAudience: "Nuotatori e sportivi outdoor",
+  },
+  {
+    pattern: (b, m) => `Spendere 500 € per uno smartwatch outdoor? ${b} ${m} offre resistenza estrema a una frazione del prezzo`,
+    patternZh: (b, m) => `花 500 欧元买户外手表？${b} ${m} 用零头价格带来同等强悍的硬核抗造体验`,
+    category: "pain_point",
+    angleLabel: "Stop ai prezzi gonfiati",
+    targetAudience: "Acquirenti furbi TikTok IT",
+  },
+  {
+    pattern: (b, m) => `Al buio in campeggio o in garage? ${b} ${m} integra una potentissima torcia LED laterale al polso`,
+    patternZh: (b, m) => `露营走夜路或车库停电一片漆黑？${b} ${m} 表身侧边内置超亮强光 LED 手电筒`,
+    category: "pain_point",
+    angleLabel: "Torcia LED integrata",
+    targetAudience: "Escursionisti e campeggiatori",
+  },
+  {
+    pattern: (b, m) => `Orologi fragili che si graffiano al primo urto? Guarda la cassa in metallo massiccio del ${b} ${m}`,
+    patternZh: (b, m) => `普通手表一撞就满屏划痕？来看看 ${b} ${m} 极其坚固的实心银色金属防摔机身`,
+    category: "pain_point",
+    angleLabel: "Corazza in metallo",
+    targetAudience: "Lavoratori e avventurieri",
+  },
+  // 2. Efficiency
+  {
+    pattern: (b, m) => `Batteria mostruosa da 800 mAh: ${b} ${m} regge settimane di avventure senza vedere una presa`,
+    patternZh: (b, m) => `800mAh 怪兽级大电池：${b} ${m} 轻松撑过数周野外探险告别找插座的烦恼`,
+    category: "efficiency",
+    angleLabel: "Autonomia 800 mAh record",
+    targetAudience: "Viaggiatori e trekker",
+  },
+  {
+    pattern: (b, m) => `Rispondi alle chiamate Bluetooth HD direttamente dal polso mentre guidi o lavori con ${b} ${m}`,
+    patternZh: (b, m) => `开车或户外工作无需掏手机，戴着 ${b} ${m} 抬腕就能接听高清蓝牙通话`,
+    category: "efficiency",
+    angleLabel: "Chiamate Bluetooth HD",
+    targetAudience: "Professionisti dinamici",
+  },
+  {
+    pattern: (b, m) => `Oltre 100 modalità sportive con monitoraggio 24/7 di cuore, SpO₂ e sonno su ${b} ${m}`,
+    patternZh: (b, m) => `覆盖 100+ 种专业运动模式，${b} ${m} 24/7 全天候追踪心率、血氧和睡眠`,
+    category: "efficiency",
+    angleLabel: "100+ sport & salute 24/7",
+    targetAudience: "Atleti e runner",
+  },
+  {
+    pattern: (b, m) => `Doccia, nuoto e temporali: la certificazione 5ATM di ${b} ${m} resiste a ogni sfida`,
+    patternZh: (b, m) => `洗澡、游泳与狂风暴雨无所畏惧：${b} ${m} 真实 5ATM 认证伴你风雨无阻`,
+    category: "efficiency",
+    angleLabel: "5ATM a prova d'acqua",
+    targetAudience: "Sport acquatici",
+  },
+  // 3. Gadget
+  {
+    pattern: (b, m) => `Una vera torcia LED laterale integrata nello smartwatch: la genialata del ${b} ${m}`,
+    patternZh: (b, m) => `表壳侧边集成真正的高亮 LED 手电筒：${b} ${m} 让人一眼心动的神仙设计`,
+    category: "gadget",
+    angleLabel: "Torcia LED 1 clic",
+    targetAudience: "Appassionati gadget EDC",
+  },
+  {
+    pattern: (b, m) => `Display HD da 1,46 pollici + cassa in metallo argentato: lo stile tattico del nuovo ${b} ${m}`,
+    patternZh: (b, m) => `1.46 英寸高清触控大屏配银色金属硬汉表壳：全新 ${b} ${m} 战术气场拉满`,
+    category: "gadget",
+    angleLabel: "Display 1,46\" HD & metallo",
+    targetAudience: "Amanti design rugged",
+  },
+  {
+    pattern: (b, m) => `Unboxing dello smartwatch più indistruttibile del 2026: test dal vivo del ${b} ${m}`,
+    patternZh: (b, m) => `2026 年度最硬核耐摔智能手表开箱实测：近距离上手 ${b} ${m}`,
+    category: "gadget",
+    angleLabel: "Unboxing estremo 2026",
+    targetAudience: "Community tech TikTok IT",
+  },
+  {
+    pattern: (b, m) => `Elegante in ufficio con cassa silver, imbattibile in montagna nel weekend: ecco ${b} ${m}`,
+    patternZh: (b, m) => `上班通勤银色金属干练百搭，周末登山抗造无敌：全能手表 ${b} ${m}`,
+    category: "gadget",
+    angleLabel: "Stile urbano & montagna",
+    targetAudience: "Uomini dinamici",
+  },
+  // 4. Smart Tools (ai_power)
+  {
+    pattern: (b, m) => `Il coltellino svizzero digitale al polso: torcia LED, 5ATM, chiamate Bluetooth e 800 mAh in ${b} ${m}`,
+    patternZh: (b, m) => `手腕上的数字瑞士军刀：${b} ${m} 集合强光 LED 手电、5ATM 防水、蓝牙通话与 800mAh 电池`,
+    category: "ai_power",
+    angleLabel: "Strumento totale EDC",
+    targetAudience: "Sopravvivenza e campeggio",
+  },
+  {
+    pattern: (b, m) => `Premi il tasto laterale e illumini tutto il sentiero di notte con la torcia LED di ${b} ${m}`,
+    patternZh: (b, m) => `按下侧边按键瞬间照亮整个夜路：${b} ${m} 一键强光手电筒超实用`,
+    category: "ai_power",
+    angleLabel: "Luce istantanea al polso",
+    targetAudience: "Esploratori notturni",
+  },
+  {
+    pattern: (b, m) => `Algoritmi biometrici 24/7 per battito, ossigeno SpO₂ e qualità del sonno sempre con te su ${b} ${m}`,
+    patternZh: (b, m) => `24/7 智能生物监测算法实时追踪心率、SpO₂ 血氧与睡眠深浅周期：${b} ${m}`,
+    category: "ai_power",
+    angleLabel: "Sensori salute 24/7",
+    targetAudience: "Sportivi e benessere",
+  },
+  // 5. Secret Hack
+  {
+    pattern: (b, m) => `Il segreto che i marchi outdoor da 500 € non vogliono farti scoprire: ecco ${b} ${m}`,
+    patternZh: (b, m) => `500 欧昂贵户外大牌绝不想让你知道的秘密：硬核实力派 ${b} ${m}`,
+    category: "secret_hack",
+    angleLabel: "Segreto qualità-prezzo",
+    targetAudience: "Cacciatori di affari",
+  },
+  {
+    pattern: (b, m) => `Perché tecnici, meccanici e guide alpine stanno scegliendo il ${b} ${m} quest'anno`,
+    patternZh: (b, m) => `为什么今年越来越多工程师、技师和登山向导都在换戴 ${b} ${m}？`,
+    category: "secret_hack",
+    angleLabel: "Scelto dai professionisti",
+    targetAudience: "Artigiani ed escursionisti",
+  },
+  {
+    pattern: (b, m) => `Lo smartwatch tattico con vera torcia LED che sta diventando virale su TikTok Italia: ${b} ${m}`,
+    patternZh: (b, m) => `在意大利 TikTok 爆火的自带真手电筒战术手表：它就是 ${b} ${m}`,
+    category: "secret_hack",
+    angleLabel: "Trend virale TikTok IT",
+    targetAudience: "Appassionati tech",
+  },
+  // 6. Question
+  {
+    pattern: (b, m) => `Avresti il coraggio di immergere il tuo orologio a 50 metri? Testiamo i 5ATM del ${b} ${m}!`,
+    patternZh: (b, m) => `你敢把智能手表带进 50 米防水测试吗？现场实测 ${b} ${m} 的 5ATM 实力！`,
+    category: "question",
+    angleLabel: "Sfida acqua 5ATM",
+    targetAudience: "Spettatori curiosi",
+  },
+  {
+    pattern: (b, m) => `Cosa useresti di più sul ${b} ${m}: la torcia LED laterale o la super batteria da 800 mAh?`,
+    patternZh: (b, m) => `在 ${b} ${m} 上你会更常用哪个功能：侧边强光手电还是 800mAh 超级电池？`,
+    category: "question",
+    angleLabel: "Sondaggio funzioni",
+    targetAudience: "Community TikTok IT",
+  },
+  {
+    pattern: (b, m) => `Quanto pagheresti per uno smartwatch in metallo con chiamate Bluetooth e torcia LED come ${b} ${m}?`,
+    patternZh: (b, m) => `全金属机身加蓝牙通话和强光手电，你猜这款 ${b} ${m} 只要多少钱？`,
+    category: "question",
+    angleLabel: "Indovina il prezzo",
+    targetAudience: "Acquirenti TikTok Shop IT",
+  },
+  // 7. Spec Power
+  {
+    pattern: (b, m) => `800 mAh + 5ATM subacqueo + torcia LED + 100+ sport: la scheda tecnica pazzesca di ${b} ${m}`,
+    patternZh: (b, m) => `800mAh 超大电池 + 5ATM 潜水防水 + 强光 LED 手电 + 100+ 运动：${b} ${m} 配置拉满`,
+    category: "spec_power",
+    angleLabel: "Scheda tecnica top",
+    targetAudience: "Amanti delle specifiche",
+  },
+  {
+    pattern: (b, m) => `Display touch HD da 1,46" protetto da ghiera in metallo solido: la forza del ${b} ${m}`,
+    patternZh: (b, m) => `1.46 英寸高清触控大屏由实心金属表圈全包裹守护：${b} ${m} 硬核防摔`,
+    category: "spec_power",
+    angleLabel: "1,46\" HD corazzato",
+    targetAudience: "Utenti esigenti",
+  },
+  {
+    pattern: (b, m) => `Chiamate Bluetooth nitide, speaker potente da esterno e batteria infinita su ${b} ${m}`,
+    patternZh: (b, m) => `清晰蓝牙通话、户外大音量扬声器加超长续航尽在 ${b} ${m}`,
+    category: "spec_power",
+    angleLabel: "Audio & autonomia pro",
+    targetAudience: "Uso intenso quotidiano",
+  },
+];
+
+// Algorithmic generator for KT80 in Spanish, German, French, or Italian
 export function generateKt80AlgorithmicTitles(
   category: AngleCategory = "all_mixed",
   customKeyword?: string,
@@ -552,8 +926,22 @@ export function generateKt80AlgorithmicTitles(
   const brand = "FOSMET";
   const model = "KT80";
   const isGerman = language === "de";
-  const baseTemplates = isGerman ? KT80_GERMAN_TEMPLATES : KT80_SPANISH_TEMPLATES;
-  const defaultTags = isGerman ? KT80_GERMAN_TAGS : KT80_SPANISH_TAGS;
+  const isFrench = language === "fr";
+  const isItalian = language === "it";
+  const baseTemplates = isItalian
+    ? KT80_ITALIAN_TEMPLATES
+    : isFrench
+    ? KT80_FRENCH_TEMPLATES
+    : isGerman
+    ? KT80_GERMAN_TEMPLATES
+    : KT80_SPANISH_TEMPLATES;
+  const defaultTags = isItalian
+    ? KT80_ITALIAN_TAGS
+    : isFrench
+    ? KT80_FRENCH_TAGS
+    : isGerman
+    ? KT80_GERMAN_TAGS
+    : KT80_SPANISH_TAGS;
   const activeTags = (customTags && customTags.trim()) ? customTags.trim() : defaultTags;
 
   // Filter templates by category
@@ -628,8 +1016,62 @@ export function generateKt80AlgorithmicTitles(
     [" Perfekt für draußen!", " 户外出行的绝佳装备！"]
   ];
 
-  const prefixPairs = isGerman ? germanPrefixPairs : spanishPrefixPairs;
-  const suffixPairs = isGerman ? germanSuffixPairs : spanishSuffixPairs;
+  const frenchPrefixPairs: [string, string][] = [
+    ["Incroyable !", "【令人惊艳！】"],
+    ["Test extrême !", "【极限实测！】"],
+    ["Pépite 2026 !", "【2026宝藏爆款！】"],
+    ["Indestructible !", "【硬核防摔！】"],
+    ["Coup de cœur !", "【强烈种草！】"],
+    ["【Top Outdoor】", "【户外硬核榜首】"],
+    ["【Vrai Test】", "【真实上手测评】"],
+    ["【800 mAh】", "【800mAh怪兽续航】"],
+    ["【Torche LED】", "【强光手电黑科技】"],
+    ["【Bon Plan】", "【高性价比神机】"]
+  ];
+
+  const frenchSuffixPairs: [string, string][] = [
+    [" Une vraie tuerie !", " 实力太炸裂了！"],
+    [" À tester absolument !", " 绝对值得亲自上手！"],
+    [" Le meilleur rapport qualité-prix !", " 性价比无敌！"],
+    [" Parfait pour l'aventure !", " 户外探险必备利器！"],
+    [" 100% validé !", " 100%口碑认证！"]
+  ];
+
+  const italianPrefixPairs: [string, string][] = [
+    ["Pazzesco!", "【太震撼了！】"],
+    ["Test estremo!", "【极限实测！】"],
+    ["Imperdibile!", "【绝不能错过！】"],
+    ["Indistruttibile!", "【硬核耐造！】"],
+    ["Top vendite!", "【热销爆款！】"],
+    ["【Top 2026】", "【2026年度机皇】"],
+    ["【Recensione Reale】", "【真实深度测评】"],
+    ["【800 mAh】", "【800mAh怪兽续航】"],
+    ["【Torcia LED】", "【强光手电黑科技】"],
+    ["【Super Affare】", "【超高性价比神机】"]
+  ];
+
+  const italianSuffixPairs: [string, string][] = [
+    [" Davvero geniale!", " 简直太绝了！"],
+    [" Da provare subito!", " 一定要马上体验！"],
+    [" Rapporto qualità-prezzo top!", " 性价比直接拉满！"],
+    [" Perfetto per l'outdoor!", " 户外探险满分拍档！"],
+    [" 100% consigliato!", " 100%强烈推荐！"]
+  ];
+
+  const prefixPairs = isItalian
+    ? italianPrefixPairs
+    : isFrench
+    ? frenchPrefixPairs
+    : isGerman
+    ? germanPrefixPairs
+    : spanishPrefixPairs;
+  const suffixPairs = isItalian
+    ? italianSuffixPairs
+    : isFrench
+    ? frenchSuffixPairs
+    : isGerman
+    ? germanSuffixPairs
+    : spanishSuffixPairs;
 
   let templateIdx = 0;
   let attempts = 0;

@@ -2,6 +2,8 @@ import { AngleCategory, GeneratedTitle, ProductId, TargetLanguage } from "../typ
 
 export const C32PRO_SPANISH_TAGS = "#FOSMET #C32PRO #smartwatch #outdoor #táctico";
 export const C32PRO_GERMAN_TAGS = "#FOSMET #C32PRO #Smartwatch #Outdoor Smartwatch #Werkzeug";
+export const C32PRO_FRENCH_TAGS = "#FOSMET #C32PRO #montreconnectee #outdoor #gps";
+export const C32PRO_ITALIAN_TAGS = "#FOSMET #C32PRO #smartwatch #outdoor #gps";
 
 interface HookTemplate {
   pattern: (brand: string, model: string, keyword?: string) => string;
@@ -342,6 +344,266 @@ export const C32PRO_GERMAN_TEMPLATES: HookTemplate[] = [
   },
 ];
 
+// French Viral Hook Templates for FOSMET C32PRO (Montre Outdoor Multi-GNSS)
+export const C32PRO_FRENCH_TEMPLATES: HookTemplate[] = [
+  // 1. Pain Point
+  {
+    pattern: (b, m) => `Payer 400 € pour une montre de montagne ? ${b} ${m} offre Multi-GNSS et baromètre à une fraction du prix`,
+    patternZh: (b, m) => `还在花 400 欧元买昂贵登山表？${b} ${m} 拥有多星 GNSS 与气压计，价格却只要零头`,
+    category: "pain_point",
+    angleLabel: "Stop aux montres hors de prix",
+    targetAudience: "Randonneurs malins",
+  },
+  {
+    pattern: (b, m) => `Peur que votre montre prenne l'eau en nageant ? L'évacuation sonique de ${b} ${m} expulse l'eau en 1 clic`,
+    patternZh: (b, m) => `担心游泳涉水损坏手表？${b} ${m} 智能高频声波排水一键震出内部积水`,
+    category: "pain_point",
+    angleLabel: "Drainage sonique anti-eau",
+    targetAudience: "Nageurs et sports nautiques",
+  },
+  {
+    pattern: (b, m) => `Marre de courir avec un téléphone lourd en poche ? ${b} ${m} enregistre votre tracé en Multi-GNSS autonome`,
+    patternZh: (b, m) => `受够了跑步带着沉重手机？${b} ${m} 多星 GNSS 独立脱机记录精准运动轨迹`,
+    category: "pain_point",
+    angleLabel: "Liberté sans smartphone",
+    targetAudience: "Runners et traileurs",
+  },
+  {
+    pattern: (b, m) => `Perdu en forêt sans réseau ? La boussole électronique et l'altimètre barométrique de ${b} ${m} vous guident`,
+    patternZh: (b, m) => `进山没信号怕迷路？${b} ${m} 高精度电子指南针与气压高度计全天候护航`,
+    category: "pain_point",
+    angleLabel: "Orientation hors-réseau",
+    targetAudience: "Aventuriers et trekkeurs",
+  },
+  // 2. Efficiency
+  {
+    pattern: (b, m) => `Plus de 100 modes sportifs + Multi-GNSS précis : ${b} ${m} est votre coach tactique au poignet`,
+    patternZh: (b, m) => `100+ 种专业运动模式叠加精准多星 GNSS：${b} ${m} 就是你手腕上的专业教练`,
+    category: "efficiency",
+    angleLabel: "100+ sports & GNSS",
+    targetAudience: "Sportifs outdoor",
+  },
+  {
+    pattern: (b, m) => `Répondez aux appels Bluetooth 5.3 HD en plein sentier sans sortir votre téléphone grâce à ${b} ${m}`,
+    patternZh: (b, m) => `徒步登山途中无需掏出手机，用 ${b} ${m} 蓝牙 5.3 高清通话腕上畅聊`,
+    category: "efficiency",
+    angleLabel: "Appels Bluetooth 5.3",
+    targetAudience: "Cyclistes et randonneurs",
+  },
+  {
+    pattern: (b, m) => `Altitude en direct, pression atmosphérique 24h et santé 24/7 (cœur, SpO₂, sommeil) sur ${b} ${m}`,
+    patternZh: (b, m) => `实时海拔、24小时气压曲线与全天候心率/血氧/睡眠监测全在 ${b} ${m}`,
+    category: "efficiency",
+    angleLabel: "Cockpit outdoor & santé",
+    targetAudience: "Alpinistes et sportifs",
+  },
+  // 3. Gadget
+  {
+    pattern: (b, m) => `Regardez les vibrations expulser chaque goutte d'eau : le drainage sonique bluffant de la ${b} ${m}`,
+    patternZh: (b, m) => `看高频震动把水珠瞬间震飞：${b} ${m} 极具视觉冲击力的智能声波排水黑科技`,
+    category: "gadget",
+    angleLabel: "Drainage en gros plan",
+    targetAudience: "Amateurs de gadgets TikTok FR",
+  },
+  {
+    pattern: (b, m) => `Trois boutons physiques dédiés manipulables même avec des gants d'hiver : la robustesse de ${b} ${m}`,
+    patternZh: (b, m) => `配备三颗专属实体按键，戴着厚滑雪手套也能精准盲操：硬核 ${b} ${m}`,
+    category: "gadget",
+    angleLabel: "Contrôle avec gants",
+    targetAudience: "Skieurs et motards",
+  },
+  {
+    pattern: (b, m) => `Look tactique militaire et boîtier renforcé pour la boue, la roche et la montagne : voici ${b} ${m}`,
+    patternZh: (b, m) => `硬派军规战术外观与加固抗摔机身，专为泥泞山野打造：它就是 ${b} ${m}`,
+    category: "gadget",
+    angleLabel: "Esthétique tactique",
+    targetAudience: "Fans de trail & outdoor",
+  },
+  // 4. AI Power
+  {
+    pattern: (b, m) => `Baromètre 24h, boussole digitale, altimètre et assistant vocal réunis dans la montre outdoor ${b} ${m}`,
+    patternZh: (b, m) => `24小时气压计、电子指南针、高度计加语音助手齐聚 ${b} ${m} 腕上仪表盘`,
+    category: "ai_power",
+    angleLabel: "Capteurs & assistant vocal",
+    targetAudience: "Explorateurs exigeants",
+  },
+  // 5. Secret Hack
+  {
+    pattern: (b, m) => `Le bon plan que les marques outdoor à 500 € redoutent : découvrez la puissance de la ${b} ${m}`,
+    patternZh: (b, m) => `500 欧户外大牌最怕你知道的宝藏好物：来看看 ${b} ${m} 的硬核性价比`,
+    category: "secret_hack",
+    angleLabel: "Secret des randonneurs",
+    targetAudience: "Chasseurs de bons plans",
+  },
+  {
+    pattern: (b, m) => `Enregistrez vos randos toute la journée sans vider la batterie de votre smartphone grâce au GNSS de ${b} ${m}`,
+    patternZh: (b, m) => `全天记录徒步路线不费手机一格电？全靠 ${b} ${m} 独立多星 GNSS 芯片`,
+    category: "secret_hack",
+    angleLabel: "Économie batterie mobile",
+    targetAudience: "Randonneurs et voyageurs",
+  },
+  // 6. Question
+  {
+    pattern: (b, m) => `Oseriez-vous plonger votre smartwatch dans l'eau glacée ? On teste la ${b} ${m} et son drainage sonique !`,
+    patternZh: (b, m) => `你敢把智能手表丢进冰水里再启动声波排水吗？现场实测 ${b} ${m}！`,
+    category: "question",
+    angleLabel: "Défi eau glacée",
+    targetAudience: "Communauté TikTok FR",
+  },
+  {
+    pattern: (b, m) => `Montre à 500 € ou cette ${b} ${m} avec Multi-GNSS, boussole et baromètre ? Votez en commentaire !`,
+    patternZh: (b, m) => `500 欧大牌还是这台自带多星 GNSS、指南针和气压计的 ${b} ${m}？评论区投票！`,
+    category: "question",
+    angleLabel: "Comparatif prix/perf",
+    targetAudience: "Acheteurs comparatifs",
+  },
+  // 7. Spec Power
+  {
+    pattern: (b, m) => `Multi-GNSS + Boussole digitale + Baromètre + Drainage sonique : le combo pro de la ${b} ${m}`,
+    patternZh: (b, m) => `多星 GNSS + 电子指南针 + 气压高度计 + 声波排水：${b} ${m} 专业户外铁三角`,
+    category: "spec_power",
+    angleLabel: "Trio capteurs pro",
+    targetAudience: "Puristes outdoor",
+  },
+  {
+    pattern: (b, m) => `Étanche 5ATM, 100+ sports et appels Bluetooth 5.3 : ${b} ${m} affronte toutes les tempêtes`,
+    patternZh: (b, m) => `5ATM 防水、100+ 运动模式与蓝牙 5.3 通话：${b} ${m} 无惧任何恶劣天气`,
+    category: "spec_power",
+    angleLabel: "5ATM & 100+ sports",
+    targetAudience: "Sports extrêmes",
+  },
+];
+
+// Italian Viral Hook Templates for FOSMET C32PRO (Smartwatch Outdoor Multi-GNSS)
+export const C32PRO_ITALIAN_TEMPLATES: HookTemplate[] = [
+  // 1. Pain Point
+  {
+    pattern: (b, m) => `Spendere 400 € per un orologio da montagna? ${b} ${m} ha Multi-GNSS e barometro a una frazione del prezzo`,
+    patternZh: (b, m) => `还在花 400 欧元买昂贵登山表？${b} ${m} 配备独立多星 GNSS 与气压计，价格却只要零头`,
+    category: "pain_point",
+    angleLabel: "Stop ai prezzi esagerati",
+    targetAudience: "Escursionisti smart",
+  },
+  {
+    pattern: (b, m) => `Paura che l'acqua rovini lo smartwatch? Il drenaggio sonico di ${b} ${m} espelle ogni goccia all'istante`,
+    patternZh: (b, m) => `怕进水损坏手表？${b} ${m} 智能高频声波排水瞬间排出扬声器孔积水`,
+    category: "pain_point",
+    angleLabel: "Drenaggio sonico smart",
+    targetAudience: "Nuotatori e sport acquatici",
+  },
+  {
+    pattern: (b, m) => `Stanco di correre col telefono in mano? ${b} ${m} traccia il tuo percorso con Multi-GNSS indipendente`,
+    patternZh: (b, m) => `受够了跑步带着笨重手机？${b} ${m} 多星 GNSS 独立脱机记录精准轨迹`,
+    category: "pain_point",
+    angleLabel: "Corsa senza smartphone",
+    targetAudience: "Runner e trail runner",
+  },
+  {
+    pattern: (b, m) => `Senza campo in alta quota? La bussola elettronica e l'altimetro barometrico di ${b} ${m} ti guidano sempre`,
+    patternZh: (b, m) => `高海拔山区没信号怕迷路？${b} ${m} 电子指南针与气压高度计全天候精准导航`,
+    category: "pain_point",
+    angleLabel: "Orientamento offline",
+    targetAudience: "Alpinisti e trekker",
+  },
+  // 2. Efficiency
+  {
+    pattern: (b, m) => `Oltre 100 modalità sportive + Multi-GNSS satellitare: ${b} ${m} è il tuo allenatore tattico al polso`,
+    patternZh: (b, m) => `100+ 专业运动模式叠加精准卫星定位：${b} ${m} 就是你腕上的私人户外教练`,
+    category: "efficiency",
+    angleLabel: "100+ sport & GNSS",
+    targetAudience: "Sportivi outdoor",
+  },
+  {
+    pattern: (b, m) => `Rispondi alle chiamate Bluetooth 5.3 HD in salita senza tirare fuori lo smartphone con ${b} ${m}`,
+    patternZh: (b, m) => `登山骑行途中无需掏手机，用 ${b} ${m} 蓝牙 5.3 高清通话腕上直接应答`,
+    category: "efficiency",
+    angleLabel: "Chiamate Bluetooth 5.3",
+    targetAudience: "Ciclisti ed escursionisti",
+  },
+  {
+    pattern: (b, m) => `Altitudine live, pressione 24h e salute continua (cuore, SpO₂, sonno) sul cockpit di ${b} ${m}`,
+    patternZh: (b, m) => `实时海拔、24小时气压变化与全天候心率/血氧/睡眠守护全在 ${b} ${m}`,
+    category: "efficiency",
+    angleLabel: "Cockpit outdoor & salute",
+    targetAudience: "Appassionati di montagna",
+  },
+  // 3. Gadget
+  {
+    pattern: (b, m) => `Guarda come vibra e spruzza via l'acqua: il drenaggio acustico spettacolare del ${b} ${m}`,
+    patternZh: (b, m) => `看高频震动把水珠瞬间震飞：${b} ${m} 超解压的智能物理声波排水实拍`,
+    category: "gadget",
+    angleLabel: "Drenaggio in slow-motion",
+    targetAudience: "Amanti dei gadget TikTok IT",
+  },
+  {
+    pattern: (b, m) => `Tre tasti fisici dedicati facili da usare anche coi guanti da sci: la praticità estrema di ${b} ${m}`,
+    patternZh: (b, m) => `三颗专属防滑实体按键，戴着厚滑雪手套也能精准盲操：硬核 ${b} ${m}`,
+    category: "gadget",
+    angleLabel: "Uso perfetto coi guanti",
+    targetAudience: "Sciatori e motociclisti",
+  },
+  {
+    pattern: (b, m) => `Stile tattico militare e cassa rinforzata nata per fango, rocce e trail: ecco ${b} ${m}`,
+    patternZh: (b, m) => `军工硬派战术外观配加固防摔机身，专为泥泞与山野而生：这就是 ${b} ${m}`,
+    category: "gadget",
+    angleLabel: "Design tattico rugged",
+    targetAudience: "Fan di trail e crossfit",
+  },
+  // 4. AI Power
+  {
+    pattern: (b, m) => `Barometro 24h, bussola digitale, altimetro e assistente vocale sempre al polso su ${b} ${m}`,
+    patternZh: (b, m) => `24小时气压计、电子指南针、高度计与语音助手一表集齐：${b} ${m}`,
+    category: "ai_power",
+    angleLabel: "Sensori & assistente vocale",
+    targetAudience: "Esploratori tech",
+  },
+  // 5. Secret Hack
+  {
+    pattern: (b, m) => `Il segreto che i brand outdoor da 500 € non ti dicono: scopri cosa offre davvero ${b} ${m}`,
+    patternZh: (b, m) => `500 欧户外大牌绝不想让你知道的宝藏神器：看看 ${b} ${m} 的硬核降维打击`,
+    category: "secret_hack",
+    angleLabel: "Segreto dei trekker",
+    targetAudience: "Cacciatori di affari",
+  },
+  {
+    pattern: (b, m) => `Registra le tue escursioni tutto il giorno senza scaricare il cellulare grazie al GNSS di ${b} ${m}`,
+    patternZh: (b, m) => `全天徒步记录轨迹不耗手机电量？全靠 ${b} ${m} 独立多星 GNSS 定位`,
+    category: "secret_hack",
+    angleLabel: "Salva batteria smartphone",
+    targetAudience: "Escursionisti e viaggiatori",
+  },
+  // 6. Question
+  {
+    pattern: (b, m) => `Tufferesti il tuo smartwatch nell'acqua gelida? Testiamo ${b} ${m} e il suo drenaggio sonico!`,
+    patternZh: (b, m) => `你敢把智能手表放进冰水里实测声波排水吗？来看 ${b} ${m} 的硬核挑战！`,
+    category: "question",
+    angleLabel: "Sfida acqua gelida",
+    targetAudience: "Community TikTok IT",
+  },
+  {
+    pattern: (b, m) => `Orologio da 500 € o questo ${b} ${m} con Multi-GNSS, bussola e altimetro? Vota nei commenti!`,
+    patternZh: (b, m) => `500 欧名牌表还是这台自带多星 GNSS、指南针和高度计的 ${b} ${m}？评论区投票！`,
+    category: "question",
+    angleLabel: "Confronto qualità-prezzo",
+    targetAudience: "Acquirenti smart IT",
+  },
+  // 7. Spec Power
+  {
+    pattern: (b, m) => `Multi-GNSS + Bussola digitale + Barometro + Drenaggio sonico: la potenza pro di ${b} ${m}`,
+    patternZh: (b, m) => `多星 GNSS + 电子指南针 + 气压高度计 + 声波排水：${b} ${m} 专业户外铁三角`,
+    category: "spec_power",
+    angleLabel: "Trifecta di sensori pro",
+    targetAudience: "Esperti outdoor",
+  },
+  {
+    pattern: (b, m) => `Impermeabile 5ATM, 100+ sport e chiamate Bluetooth 5.3: ${b} ${m} non teme nessuna tempesta`,
+    patternZh: (b, m) => `真实 5ATM 防水、100+ 运动模式与蓝牙 5.3 通话：${b} ${m} 无惧狂风暴雨`,
+    category: "spec_power",
+    angleLabel: "5ATM & 100+ sport",
+    targetAudience: "Sport estremi",
+  },
+];
+
 const C32PRO_SPANISH_PREFIXES: [string, string][] = [
   ["【¡BRUTAL!】", "【硬核震撼】"],
   ["【CALIDAD/PRECIO】", "【极致性价比】"],
@@ -362,6 +624,50 @@ const C32PRO_GERMAN_PREFIXES: [string, string][] = [
   ["【EXTREM-TEST】", "【极限实测】"],
 ];
 
+const C32PRO_FRENCH_PREFIXES: [string, string][] = [
+  ["【INCROYABLE】", "【硬核震撼】"],
+  ["【BON PLAN】", "【极致性价比】"],
+  ["【SURVIE & RANDO】", "【户外生存】"],
+  ["【TEST EXTRÊME】", "【极限实测】"],
+  ["【SANS SMARTPHONE】", "【脱机自由】"],
+  ["【MULTI-GNSS】", "【多星定位】"],
+  ["【TOP OUTDOOR】", "【户外爆款】"],
+];
+
+const C32PRO_ITALIAN_PREFIXES: [string, string][] = [
+  ["【PAZZESCO】", "【硬核震撼】"],
+  ["【SUPER AFFARE】", "【极致性价比】"],
+  ["【OUTDOOR PRO】", "【户外硬核】"],
+  ["【TEST ESTREMO】", "【极限实测】"],
+  ["【SENZA TELEFONO】", "【脱机自由】"],
+  ["【MULTI-GNSS】", "【多星定位】"],
+  ["【TOP MONTAGNA】", "【登山爆款】"],
+];
+
+const C32PRO_FRENCH_SUFFIXES: [string, string][] = [
+  [" — Un vrai bijou outdoor !", " —— 硬核户外神表！"],
+  [" — À tester en montagne !", " —— 登山徒步必测！"],
+  [" — 100% validé en rando !", " —— 户外实测100%好评！"],
+  [" — Zéro compromis !", " —— 实力毫不妥协！"],
+];
+
+const C32PRO_ITALIAN_SUFFIXES: [string, string][] = [
+  [" — Un vero mostro outdoor!", " —— 硬核户外神表！"],
+  [" — Da provare in montagna!", " —— 登山徒步必测！"],
+  [" — 100% promosso sul campo!", " —— 户外实测100%好评！"],
+  [" — Qualità-prezzo imbattibile!", " —— 性价比无敌！"],
+];
+
+const C32PRO_SPANISH_SUFFIXES: [string, string][] = [
+  [" — ¡Pura potencia outdoor!", " —— 纯粹硬核户外实力！"],
+  [" — ¡A prueba de todo!", " —— 无惧一切极限环境！"],
+];
+
+const C32PRO_GERMAN_SUFFIXES: [string, string][] = [
+  [" — Perfekt fürs Gebirge!", " —— 山野探险绝佳拍档！"],
+  [" — 100% Outdoor-Power!", " —— 100%硬核户外实力！"],
+];
+
 export function generateC32proAlgorithmicTitles(
   category: AngleCategory = "all_mixed",
   customKeyword = "",
@@ -371,14 +677,39 @@ export function generateC32proAlgorithmicTitles(
   const brand = "FOSMET";
   const model = "C32PRO";
   const isGerman = language === "de";
+  const isFrench = language === "fr";
+  const isItalian = language === "it";
   const activeTags = (customTags && customTags.trim())
     ? customTags.trim()
+    : isItalian
+    ? C32PRO_ITALIAN_TAGS
+    : isFrench
+    ? C32PRO_FRENCH_TAGS
     : isGerman
     ? C32PRO_GERMAN_TAGS
     : C32PRO_SPANISH_TAGS;
 
-  const templates = isGerman ? C32PRO_GERMAN_TEMPLATES : C32PRO_SPANISH_TEMPLATES;
-  const prefixes = isGerman ? C32PRO_GERMAN_PREFIXES : C32PRO_SPANISH_PREFIXES;
+  const templates = isItalian
+    ? C32PRO_ITALIAN_TEMPLATES
+    : isFrench
+    ? C32PRO_FRENCH_TEMPLATES
+    : isGerman
+    ? C32PRO_GERMAN_TEMPLATES
+    : C32PRO_SPANISH_TEMPLATES;
+  const prefixes = isItalian
+    ? C32PRO_ITALIAN_PREFIXES
+    : isFrench
+    ? C32PRO_FRENCH_PREFIXES
+    : isGerman
+    ? C32PRO_GERMAN_PREFIXES
+    : C32PRO_SPANISH_PREFIXES;
+  const suffixes = isItalian
+    ? C32PRO_ITALIAN_SUFFIXES
+    : isFrench
+    ? C32PRO_FRENCH_SUFFIXES
+    : isGerman
+    ? C32PRO_GERMAN_SUFFIXES
+    : C32PRO_SPANISH_SUFFIXES;
 
   let pool = templates.filter(
     (t) => category === "all_mixed" || t.category === category
@@ -386,26 +717,34 @@ export function generateC32proAlgorithmicTitles(
   if (pool.length === 0) pool = templates;
 
   const shuffledPool = [...pool].sort(() => Math.random() - 0.5);
+  const shuffledAll = [...templates].sort(() => Math.random() - 0.5);
   const results: GeneratedTitle[] = [];
   const seenHooks = new Set<string>();
 
   let templateIdx = 0;
   let attempt = 0;
 
-  while (results.length < 50 && attempt < 350) {
+  while (results.length < 50 && attempt < 400) {
     attempt++;
-    const tpl = shuffledPool[templateIdx % shuffledPool.length];
+    const sourcePool = attempt > 180 ? shuffledAll : shuffledPool;
+    const tpl = sourcePool[templateIdx % sourcePool.length];
     templateIdx++;
 
     let baseHook = tpl.pattern(brand, model, customKeyword);
     let hookZh = tpl.patternZh ? tpl.patternZh(brand, model, customKeyword) : "";
 
-    // 30% chance to add tactical bracket prefix
-    if (Math.random() < 0.35 && !baseHook.startsWith("【")) {
+    const styleRoll = Math.random();
+    if (styleRoll < 0.42 && !baseHook.startsWith("【")) {
       const [pfx, pfxZh] = prefixes[Math.floor(Math.random() * prefixes.length)];
       baseHook = `${pfx} ${baseHook}`;
       if (hookZh) {
         hookZh = `${pfxZh} ${hookZh}`;
+      }
+    } else if (styleRoll > 0.68 && baseHook.length < 85) {
+      const [sfx, sfxZh] = suffixes[Math.floor(Math.random() * suffixes.length)];
+      baseHook = `${baseHook}${sfx}`;
+      if (hookZh) {
+        hookZh = `${hookZh}${sfxZh}`;
       }
     }
 
@@ -429,7 +768,7 @@ export function generateC32proAlgorithmicTitles(
     const fullTitle = `${baseHook} ${activeTags}`;
 
     results.push({
-      id: `c32pro-algo-${Date.now()}-${results.length + 1}-${Math.random().toString(36).substr(2, 4)}`,
+      id: `c32pro-algo-${language}-${Date.now()}-${results.length + 1}-${Math.random().toString(36).substr(2, 4)}`,
       productId: "c32pro",
       title: fullTitle,
       hook: baseHook,

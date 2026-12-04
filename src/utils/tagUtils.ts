@@ -91,14 +91,16 @@ export function getDefaultTagsForProduct(productId: string = "rec10", language: 
     return "#FOSMET #R21 #Smart Ring #Health Management #Smart Wearables";
   }
   if (productId === "c32pro") {
-    return language === "de"
-      ? "#FOSMET #C32PRO #Smartwatch #Outdoor Smartwatch #Werkzeug"
-      : "#FOSMET #C32PRO #smartwatch #outdoor #táctico";
+    if (language === "de") return "#FOSMET #C32PRO #Smartwatch #Outdoor Smartwatch #Werkzeug";
+    if (language === "fr") return "#FOSMET #C32PRO #montreconnectee #outdoor #gps";
+    if (language === "it") return "#FOSMET #C32PRO #smartwatch #outdoor #gps";
+    return "#FOSMET #C32PRO #smartwatch #outdoor #táctico";
   }
   if (productId === "t40") {
-    return language === "de"
-      ? "#FOSMET #T40 #Kinder #Smartwatch #Kindersicherheit"
-      : "#FOSMET #T40 #españa #Niños #relojinteligente";
+    if (language === "de") return "#FOSMET #T40 #Kinder #Smartwatch #Kindersicherheit";
+    if (language === "fr") return "#FOSMET #T40 #enfants #montreconnectee #securiteenfant";
+    if (language === "it") return "#FOSMET #T40 #bambini #smartwatch #sicurezzabambini";
+    return "#FOSMET #T40 #españa #Niños #relojinteligente";
   }
   if (productId === "v18pro") {
     if (language === "fr") {
@@ -114,9 +116,10 @@ export function getDefaultTagsForProduct(productId: string = "rec10", language: 
       : "#DyMona #V17MAX #staubsauger #putztipps #haushaltshelfer #tiktokshop";
   }
   if (productId === "kt80") {
-    return language === "de"
-      ? "#FOSMET #KT80 #Smartwatch #Outdoor Smartwatch #Werkzeug"
-      : "#FOSMET #KT80 #smartwatch #outdoor #táctico";
+    if (language === "de") return "#FOSMET #KT80 #Smartwatch #Outdoor Smartwatch #Werkzeug";
+    if (language === "fr") return "#FOSMET #KT80 #montreconnectee #outdoor #survie";
+    if (language === "it") return "#FOSMET #KT80 #smartwatch #outdoor #torciaLED";
+    return "#FOSMET #KT80 #smartwatch #outdoor #táctico";
   }
   if (productId === "g58") {
     return language === "de"
@@ -124,9 +127,10 @@ export function getDefaultTagsForProduct(productId: string = "rec10", language: 
       : "#FOSMET #G58 #RelojInteligente #ModaFemenina #SaludMujer";
   }
   if (productId === "i228") {
-    return language === "de"
-      ? "#FOSMET #I228 #Frauengesundheit #Outfit #Smartwatch"
-      : "#FOSMET #I228 #Salud de la mujer #Atuendo #reloj inteligente";
+    if (language === "de") return "#FOSMET #I228 #Frauengesundheit #Outfit #Smartwatch";
+    if (language === "fr") return "#FOSMET #I228 #santefemme #tenue #montreconnectee";
+    if (language === "it") return "#FOSMET #I228 #salutedonna #outfit #smartwatch";
+    return "#FOSMET #I228 #Salud de la mujer #Atuendo #reloj inteligente";
   }
   if (productId === "fos10") {
     return "#FOSMET #FOS10 #スマートウォッチ #スマートバンド #レディース時計";

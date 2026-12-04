@@ -106,6 +106,50 @@ const KT80_CATEGORIES_DE: { id: AngleCategory; label: string; desc: string; icon
   { id: "question", label: "Community & Diskussion", desc: "Würdest du mit 5ATM tauchen? 800 mAh Akku vs LED-Licht im Test", icon: "💬" },
 ];
 
+const KT80_CATEGORIES_FR: { id: AngleCategory; label: string; desc: string; icon: string }[] = [
+  { id: "all_mixed", label: "Mix Viral Optimal (Recommandé)", desc: "Batterie 800 mAh / Torche LED latérale / Étanche 5ATM / Appels BT", icon: "✨" },
+  { id: "pain_point", label: "Fini la recharge quotidienne", desc: "Batterie monstre 800 mAh qui tient des semaines en randonnée et camping", icon: "🎯" },
+  { id: "gadget", label: "Torche LED latérale tactique", desc: "Vraie lampe torche physique au poignet pour bivouac, nuit & urgences", icon: "🔦" },
+  { id: "ai_power", label: "Appels Bluetooth & Assistant", desc: "Passez et recevez vos appels au poignet sans sortir votre téléphone", icon: "📞" },
+  { id: "efficiency", label: "Écran HD 1,46\" & 100+ Sports", desc: "Boîtier métal argenté ultra-robuste et suivi précis de 100+ disciplines", icon: "🏃" },
+  { id: "spec_power", label: "Étanche 5ATM Natation & Plongée", desc: "Résiste à 50m d'eau / Suivi cœur, SpO₂ et sommeil scientifique 24h/24", icon: "🌊" },
+  { id: "secret_hack", label: "Le secret des pros de l'outdoor", desc: "Robustesse tactique et autonomie XXL sans payer le prix fort des grandes marques", icon: "🤫" },
+  { id: "question", label: "Débat Outdoor TikTok FR", desc: "Prêt à plonger à 5ATM avec une montre à lampe LED intégrée ? Donnez votre avis !", icon: "💬" },
+];
+
+const KT80_CATEGORIES_IT: { id: AngleCategory; label: string; desc: string; icon: string }[] = [
+  { id: "all_mixed", label: "Mix Virale Ottimale (Consigliato)", desc: "Batteria 800 mAh / Torcia LED laterale / 5ATM Subacqueo / Chiamate BT", icon: "✨" },
+  { id: "pain_point", label: "Addio ricarica ogni sera", desc: "Batteria mostruosa da 800 mAh per trekking, campeggio e avventure senza ansia", icon: "🎯" },
+  { id: "gadget", label: "Torcia LED Laterale Potente", desc: "Vera torcia LED integrata sul lato della cassa per escursioni notturne e emergenze", icon: "🔦" },
+  { id: "ai_power", label: "Chiamate Bluetooth dal Polso", desc: "Rispondi e chiama in vivavoce HD direttamente dall'orologio in ogni situazione", icon: "📞" },
+  { id: "efficiency", label: "Display 1,46\" HD & 100+ Sport", desc: "Cassa in metallo argento antiurto e monitoraggio di oltre 100 modalità sportive", icon: "🏃" },
+  { id: "spec_power", label: "Impermeabile 5ATM Reale", desc: "Nuoto, doccia e pioggia intensa / Battito cardiaco, SpO₂ e sonno 24/7", icon: "🌊" },
+  { id: "secret_hack", label: "Il Segreto degli Appassionati Outdoor", desc: "Solidità militare e autonomia record a una frazione del prezzo dei top di gamma", icon: "🤫" },
+  { id: "question", label: "Sondaggio Outdoor TikTok IT", desc: "Porteresti uno smartwatch da 800 mAh con torcia LED in campeggio? Commenta!", icon: "💬" },
+];
+
+const C32PRO_CATEGORIES_FR: { id: AngleCategory; label: string; desc: string; icon: string }[] = [
+  { id: "all_mixed", label: "Mix Viral Optimal (Recommandé)", desc: "GNSS multi-satellites / Drainage sonique / Boussole baromètre / 100+ sports", icon: "✨" },
+  { id: "pain_point", label: "Fini les montres GPS hors de prix", desc: "Tracé GNSS autonome sans smartphone et éjection d'eau sonique à prix malin", icon: "🎯" },
+  { id: "gadget", label: "GNSS Autonome & Altimètre Baro", desc: "Positionnement multi-satellites, boussole électronique et baromètre 24h intégrés", icon: "🧭" },
+  { id: "ai_power", label: "Drainage Sonique Anti-Eau", desc: "Vibration haute fréquence qui expulse l'eau du haut-parleur après la nage", icon: "💦" },
+  { id: "efficiency", label: "100+ Sports & 3 Boutons Physiques", desc: "Bouton sport dédié et touche raccourci personnalisable pour gants et outdoor", icon: "🏃" },
+  { id: "spec_power", label: "Santé 24/7 & Appels Bluetooth 5.3", desc: "Fréquence cardiaque, SpO₂, stress, sommeil scientifique et appels HD au poignet", icon: "🛡️" },
+  { id: "secret_hack", label: "L'arme secrète des randonneurs", desc: "Un vrai tableau de bord outdoor (GNSS + altimètre + drainage) sans se ruiner", icon: "🤫" },
+  { id: "question", label: "Débat Trail & Montagne TikTok FR", desc: "Vous connaissiez le drainage sonique d'eau sur une montre GPS ? Impressionnant non ?", icon: "💬" },
+];
+
+const C32PRO_CATEGORIES_IT: { id: AngleCategory; label: string; desc: string; icon: string }[] = [
+  { id: "all_mixed", label: "Mix Virale Ottimale (Consigliato)", desc: "GNSS multi-satellitare / Drenaggio sonico / Bussola barometro / 100+ sport", icon: "✨" },
+  { id: "pain_point", label: "Basta sportwatch GPS da 500€", desc: "Tracciamento GNSS offline senza telefono e drenaggio sonico a prezzo intelligente", icon: "🎯" },
+  { id: "gadget", label: "GNSS Offline, Bussola & Altimetro", desc: "Posizionamento multi-satellitare autonomo, bussola digitale e barometro 24h", icon: "🧭" },
+  { id: "ai_power", label: "Drenaggio Sonico dell'Acqua", desc: "Vibrazione ad alta frequenza che espelle l'acqua da microfono e speaker in un attimo", icon: "💦" },
+  { id: "efficiency", label: "100+ Sport & 3 Tasti Fisici", desc: "Tasto sport dedicato per avvio immediato in trekking, corsa, ciclismo e nuoto", icon: "🏃" },
+  { id: "spec_power", label: "Salute 24h & Chiamate BT 5.3", desc: "Battito, SpO₂, stress, sonno scientifico e chiamate Bluetooth 5.3 dal polso", icon: "🛡️" },
+  { id: "secret_hack", label: "Il Segreto di Chi Fa Trekking", desc: "Strumentazione da montagna professionale (GNSS + altimetro + barometro) al polso", icon: "🤫" },
+  { id: "question", label: "Sondaggio Trekking TikTok IT", desc: "Avevi mai visto uno smartwatch che sputa fuori l'acqua con le vibrazioni soniche?", icon: "💬" },
+];
+
 const G58_CATEGORIES_ES: { id: AngleCategory; label: string; desc: string; icon: string }[] = [
   { id: "all_mixed", label: "全维黄金配比 (Recomendado)", desc: "1.27\"高清触控屏 / 专属女性生理周期 / 米兰尼斯+硅胶双表带 / 蓝牙通话 均衡输出", icon: "✨" },
   { id: "pain_point", label: "痛点反转・告别笨重表", desc: "打破「智能手表笨重难搭女装、忘记经期」痛点，优雅轻盈与健康科技兼具", icon: "🎯" },
@@ -137,6 +181,28 @@ const I228_CATEGORIES_DE: { id: AngleCategory; label: string; desc: string; icon
   { id: "spec_power", label: "Bluetooth 5.3 Calls & IP68", desc: "HD-Anrufe, 100 Kontakte & Ziffernblock am Handgelenk / 24/7 Puls, SpO₂ & Schlaf", icon: "📞" },
   { id: "secret_hack", label: "Fashion-Geheimtipp für Frauen", desc: "Edler Luxus-Look zum fairen Preis – Styling-Hack & Kamera-Fernauslöser für OOTD", icon: "🤫" },
   { id: "question", label: "Community & Style-Diskussion", desc: "Team Milanese oder Team Silikon? Welcher Look passt besser zu deinem Outfit?", icon: "💬" },
+];
+
+const I228_CATEGORIES_FR: { id: AngleCategory; label: string; desc: string; icon: string }[] = [
+  { id: "all_mixed", label: "Mix Viral Optimal (Recommandé)", desc: "Écran 1,27\" 390×390 HD / Cycle féminin / Double bracelet milanais + silicone / BT 5.3", icon: "✨" },
+  { id: "pain_point", label: "Adieu les montres trop massives", desc: "Un vrai bijou fin et léger pensé pour les poignets féminins et les tenues chics", icon: "🎯" },
+  { id: "gadget", label: "1,27\" HD 390×390 · Ratio 98%", desc: "Verre anti-traces ultra-clair, format fin et élégant qui sublime chaque OOTD", icon: "💎" },
+  { id: "ai_power", label: "Santé Féminine & Suivi du Cycle", desc: "Suivi des règles, ovulation, période sûre et grossesse avec rappels discrets", icon: "🌸" },
+  { id: "efficiency", label: "Double Bracelet Milanais & Silicone", desc: "Maille milanaise chic au bureau + silicone doux pour 120+ modes sportifs", icon: "👗" },
+  { id: "spec_power", label: "Appels BT 5.3 · 100 Contacts · IP68", desc: "Appels HD au poignet, pavé numérique, cœur/SpO₂/sommeil 24h/24 et IP68", icon: "📞" },
+  { id: "secret_hack", label: "L'astuce Mode & Bien-être FR", desc: "Look bijou haut de gamme + déclencheur photo à distance pour vos tenues du jour", icon: "🤫" },
+  { id: "question", label: "Sondage OOTD TikTok FR", desc: "Team bracelet maille milanaise ou silicone ? Lequel va le mieux avec votre tenue ?", icon: "💬" },
+];
+
+const I228_CATEGORIES_IT: { id: AngleCategory; label: string; desc: string; icon: string }[] = [
+  { id: "all_mixed", label: "Mix Virale Ottimale (Consigliato)", desc: "Display 1,27\" 390×390 HD / Ciclo donna / Doppio cinturino Milanese + silicone / BT 5.3", icon: "✨" },
+  { id: "pain_point", label: "Basta smartwatch goffi da uomo", desc: "Design femminile sottile e raffinato pensato per valorizzare ogni outfit", icon: "🎯" },
+  { id: "gadget", label: "1,27\" HD 390×390 · Schermo 98%", desc: "Vetro anti-impronte ultra-nitido, leggero e curato come un vero gioiello", icon: "💎" },
+  { id: "ai_power", label: "Salute Donna & Ciclo Mestruale", desc: "Monitoraggio ciclo, ovulazione, giorni sicuri e gravidanza con promemoria discreti", icon: "🌸" },
+  { id: "efficiency", label: "Doppio Cinturino Milanese & Silicone", desc: "Maglia milanese elegante in ufficio + silicone morbido per 120+ modalità sport", icon: "👗" },
+  { id: "spec_power", label: "Chiamate BT 5.3 · 100 Contatti · IP68", desc: "Chiamate HD al polso, tastierino, battito/SpO₂/sonno 24/7 e resistenza IP68", icon: "📞" },
+  { id: "secret_hack", label: "Il Segreto Fashion di TikTok IT", desc: "Estetica da boutique con 2 cinturini inclusi e scatto remoto per i tuoi OOTD", icon: "🤫" },
+  { id: "question", label: "Sondaggio Outfit TikTok IT", desc: "Team maglia milanese o silicone? Quale cinturino abbini al tuo look di oggi?", icon: "💬" },
 ];
 
 const G58_CATEGORIES_DE: { id: AngleCategory; label: string; desc: string; icon: string }[] = [
@@ -293,6 +359,28 @@ const T40_CATEGORIES_DE: { id: AngleCategory; label: string; desc: string; icon:
   { id: "question", label: "Community & Altersdiskussion", desc: "Smartphone oder Kinderuhr? Ab wann ist eine Kinder-Smartwatch sinnvoll? Diskutiert mit!", icon: "💬" },
 ];
 
+const T40_CATEGORIES_FR: { id: AngleCategory; label: string; desc: string; icon: string }[] = [
+  { id: "all_mixed", label: "Mix Viral Optimal (Recommandé)", desc: "Appels vidéo 4G / GPS+LBS+WiFi / Bouton SOS / Mode Classe / Récompenses / IP68", icon: "✨" },
+  { id: "pain_point", label: "Sérénité Parents · Sans Smartphone", desc: "Restez en contact avec votre enfant sans l'exposer aux réseaux sociaux", icon: "🎯" },
+  { id: "efficiency", label: "Appels Vidéo 4G ✕ Chat Vocal", desc: "Visio 4G HD fluide et liste blanche de contacts validés par les parents", icon: "⚡" },
+  { id: "gadget", label: "Mode Classe ✕ Récompenses d'Amour", desc: "Zéro distraction pendant les cours et cœurs de récompense pour devoirs et bonnes habitudes", icon: "💎" },
+  { id: "ai_power", label: "Triple GPS+LBS+WiFi ✕ SOS 1-Clic", desc: "Géolocalisation précise en temps réel et appel d'urgence SOS instantané", icon: "🛡️" },
+  { id: "spec_power", label: "Étanche IP68 ✕ Pas & Sommeil", desc: "Résiste aux jeux et éclaboussures, appareil photo intégré, podomètre et suivi sommeil", icon: "📊" },
+  { id: "secret_hack", label: "L'astuce des Parents Prévoyants", desc: "Donnez-lui de l'autonomie sur le chemin de l'école sans téléphone portable", icon: "🤫" },
+  { id: "question", label: "Débat Parents TikTok FR", desc: "À quel âge offrir une montre GPS 4G plutôt qu'un smartphone à son enfant ?", icon: "💬" },
+];
+
+const T40_CATEGORIES_IT: { id: AngleCategory; label: string; desc: string; icon: string }[] = [
+  { id: "all_mixed", label: "Mix Virale Ottimale (Consigliato)", desc: "Videochiamate 4G / GPS+LBS+WiFi / Tasto SOS / Modalità Scuola / Premi / IP68", icon: "✨" },
+  { id: "pain_point", label: "Tranquillità Genitori · Zero Smartphone", desc: "Sai sempre dov'è tuo figlio senza esporlo a social media o distrazioni", icon: "🎯" },
+  { id: "efficiency", label: "Videochiamate 4G ✕ Chat Vocale", desc: "Videochiamate 4G nitide e rubrica protetta approvata solo da mamma e papà", icon: "⚡" },
+  { id: "gadget", label: "Modalità Scuola ✕ Premi d'Amore", desc: "Zero distrazioni in classe e sistema premi per compiti, ordine e buone abitudini", icon: "💎" },
+  { id: "ai_power", label: "Triplo GPS+LBS+WiFi ✕ SOS Rapido", desc: "Localizzazione precisa in tempo reale e tasto SOS d'emergenza sempre pronto", icon: "🛡️" },
+  { id: "spec_power", label: "Impermeabile IP68 ✕ Passi & Sonno", desc: "Resistente a giochi e pioggia IP68, fotocamera integrata, contapassi e sonno", icon: "📊" },
+  { id: "secret_hack", label: "Il Segreto dei Genitori Attenti", desc: "Più autonomia nel tragitto casa-scuola in totale sicurezza senza smartphone", icon: "🤫" },
+  { id: "question", label: "Dibattito Genitori TikTok IT", desc: "Smartwatch 4G con GPS o smartphone per i bambini? Voi a che età lo scegliereste?", icon: "💬" },
+];
+
 const R21_CATEGORIES_EN: { id: AngleCategory; label: string; desc: string; icon: string }[] = [
   { id: "all_mixed", label: "All-Star Mix (Recommended)", desc: "Zero Monthly Fee / Ditch Bulky Watch / 24-7 Health & Cycle / 5+ Days Waterproof", icon: "✨" },
   { id: "pain_point", label: "Zero Fee · Ditch Bulky Watch", desc: "Attack $6/mo smart ring paywalls & uncomfortable clunky wristwatches at night", icon: "🎯" },
@@ -364,6 +452,7 @@ const TAG_SUGGESTIONS: Record<string, string[]> = {
   qs40: ["スマートウォッチ", "ChatGPT連携", "ガジェット紹介", "高见え", "便利アイテム", "QOL向上", "FOSMET"],
   t20: ["スマートウォッチ", "アウトドアギア", "登山装備", "ガジェット男子", "耐衝撃", "キャンプギア", "FOSMET"],
   kt80: ["smartwatch", "relojinteligente", "gadgets2025", "supervivencia", "tecnologia", "linternaLED", "FOSMET"],
+  c32pro: ["smartwatch", "outdoor", "táctico", "GPS", "senderismo", "FOSMET", "C32PRO"],
   g58: ["smartwatchmujer", "relojfemenino", "saludfemenina", "modamujer", "regalosparamujer", "estiloelegante", "FOSMET"],
   i228: ["smartwatchmujer", "relojfemenino", "saludfemenina", "modamujer", "regalosparamujer", "estiloelegante", "FOSMET"],
   v18pro: ["aspiradora", "limpiezahogar", "hogarlimpio", "limpiezadecasa", "tiktokshop", "DyMona"],
@@ -381,12 +470,21 @@ const TAG_SUGGESTIONS: Record<string, string[]> = {
 };
 
 const KT80_GERMAN_SUGGESTIONS = ["smartwatch", "outdooruhr", "überleben", "taschenlampe", "technik2025", "männergeschenke", "FOSMET"];
+const KT80_FRENCH_SUGGESTIONS = ["montreconnectee", "outdoor", "survie", "randonnee", "lampeLED", "camping", "FOSMET", "KT80"];
+const KT80_ITALIAN_SUGGESTIONS = ["smartwatch", "outdoor", "torciaLED", "trekking", "campeggio", "800mAh", "FOSMET", "KT80"];
+const C32PRO_GERMAN_SUGGESTIONS = ["Smartwatch", "Outdoor Smartwatch", "Werkzeug", "MultiGNSS", "Wandern", "FOSMET", "C32PRO"];
+const C32PRO_FRENCH_SUGGESTIONS = ["montreconnectee", "outdoor", "gps", "randonnee", "trail", "barometre", "FOSMET", "C32PRO"];
+const C32PRO_ITALIAN_SUGGESTIONS = ["smartwatch", "outdoor", "gps", "trekking", "montagna", "altimetro", "FOSMET", "C32PRO"];
 const G58_GERMAN_SUGGESTIONS = ["smartwatchdamen", "damenuhr", "frauengesundheit", "frauenmode", "geschenkidee", "eleganterlook", "FOSMET"];
 const I228_GERMAN_SUGGESTIONS = ["Frauengesundheit", "Outfit", "Smartwatch", "Damenuhr", "Zyklustracker", "Geschenkidee", "FOSMET", "I228"];
+const I228_FRENCH_SUGGESTIONS = ["santefemme", "tenue", "montreconnectee", "OOTD", "braceletmilanais", "cyclefeminin", "FOSMET", "I228"];
+const I228_ITALIAN_SUGGESTIONS = ["salutedonna", "outfit", "smartwatch", "OOTD", "cinturinomilanese", "benessere", "FOSMET", "I228"];
 const V18PRO_GERMAN_SUGGESTIONS = ["staubsauger", "haushaltshelfer", "putztipps", "putzroutine", "klapparm", "DyMona"];
 const V18PRO_FRENCH_SUGGESTIONS = ["aspirateur", "menage", "astucemenage", "cleantok", "maisonpropre", "tiktokshop", "DyMona"];
 const V17MAX_SPANISH_SUGGESTIONS = ["aspiradora", "hogargrande", "limpiezahogar", "mascotas", "tiktokshop", "DyMona"];
 const T40_GERMAN_SUGGESTIONS = ["Kinder", "Kindersicherheit", "SmartwatchKinder", "ElternTipp", "Schulkind", "FOSMET", "T40"];
+const T40_FRENCH_SUGGESTIONS = ["enfants", "montreconnectee", "securiteenfant", "parents", "rentree", "GPS4G", "FOSMET", "T40"];
+const T40_ITALIAN_SUGGESTIONS = ["bambini", "smartwatch", "sicurezzabambini", "genitori", "scuola", "GPS4G", "FOSMET", "T40"];
 const CS2PRO_GERMAN_SUGGESTIONS = ["Smartwatch", "Outfit", "Frauengesundheit", "AMOLED", "Damenuhr", "GloryFit", "FOSMET", "CS2PRO"];
 const CS2PRO_FRENCH_SUGGESTIONS = ["montreconnectee", "tenue", "sante", "AMOLED", "OOTD", "GloryFit", "FOSMET", "CS2PRO"];
 const CS2PRO_ITALIAN_SUGGESTIONS = ["smartwatch", "outfit", "salutedonna", "AMOLED", "benessere", "GloryFit", "FOSMET", "CS2PRO"];
@@ -435,15 +533,15 @@ export const ControlPanel: React.FC<ControlPanelProps> = ({
   } else if (isR21) {
     categories = R21_CATEGORIES_EN;
   } else if (isT40) {
-    categories = isGerman ? T40_CATEGORIES_DE : T40_CATEGORIES_ES;
+    categories = isItalian ? T40_CATEGORIES_IT : isFrench ? T40_CATEGORIES_FR : isGerman ? T40_CATEGORIES_DE : T40_CATEGORIES_ES;
   } else if (isC32pro) {
-    categories = isGerman ? KT80_CATEGORIES_DE : KT80_CATEGORIES_ES;
+    categories = isItalian ? C32PRO_CATEGORIES_IT : isFrench ? C32PRO_CATEGORIES_FR : isGerman ? KT80_CATEGORIES_DE : KT80_CATEGORIES_ES;
   } else if (isV18pro) {
     categories = isFrench ? V18PRO_CATEGORIES_FR : isGerman ? V18PRO_CATEGORIES_DE : V18PRO_CATEGORIES_ES;
   } else if (isV17max) {
     categories = isSpanish ? V17MAX_CATEGORIES_ES : V17MAX_CATEGORIES_DE;
   } else if (isI228) {
-    categories = isGerman ? I228_CATEGORIES_DE : I228_CATEGORIES_ES;
+    categories = isItalian ? I228_CATEGORIES_IT : isFrench ? I228_CATEGORIES_FR : isGerman ? I228_CATEGORIES_DE : I228_CATEGORIES_ES;
   } else if (isFos10) categories = FOS10_CATEGORIES;
   else if (isG2) categories = G2_CATEGORIES;
   else if (isE09) categories = E09_CATEGORIES;
@@ -453,7 +551,7 @@ export const ControlPanel: React.FC<ControlPanelProps> = ({
   else if (isG58) {
     categories = isGerman ? G58_CATEGORIES_DE : G58_CATEGORIES_ES;
   } else if (isKt80) {
-    categories = isGerman ? KT80_CATEGORIES_DE : KT80_CATEGORIES_ES;
+    categories = isItalian ? KT80_CATEGORIES_IT : isFrench ? KT80_CATEGORIES_FR : isGerman ? KT80_CATEGORIES_DE : KT80_CATEGORIES_ES;
   } else if (isT20) categories = T20_CATEGORIES;
   else if (isQs40) categories = QS40_CATEGORIES;
 
@@ -614,17 +712,19 @@ export const ControlPanel: React.FC<ControlPanelProps> = ({
   const currentSuggestions = isCs2pro
     ? (isItalian ? CS2PRO_ITALIAN_SUGGESTIONS : isFrench ? CS2PRO_FRENCH_SUGGESTIONS : isGerman ? CS2PRO_GERMAN_SUGGESTIONS : TAG_SUGGESTIONS.cs2pro)
     : isT40
-    ? (isGerman ? T40_GERMAN_SUGGESTIONS : TAG_SUGGESTIONS.t40)
+    ? (isItalian ? T40_ITALIAN_SUGGESTIONS : isFrench ? T40_FRENCH_SUGGESTIONS : isGerman ? T40_GERMAN_SUGGESTIONS : TAG_SUGGESTIONS.t40)
+    : isC32pro
+    ? (isItalian ? C32PRO_ITALIAN_SUGGESTIONS : isFrench ? C32PRO_FRENCH_SUGGESTIONS : isGerman ? C32PRO_GERMAN_SUGGESTIONS : TAG_SUGGESTIONS.c32pro)
     : isV18pro
     ? (isFrench ? V18PRO_FRENCH_SUGGESTIONS : isGerman ? V18PRO_GERMAN_SUGGESTIONS : TAG_SUGGESTIONS.v18pro)
     : isV17max
     ? (isSpanish ? V17MAX_SPANISH_SUGGESTIONS : TAG_SUGGESTIONS.v17max)
     : isI228
-    ? (isGerman ? I228_GERMAN_SUGGESTIONS : TAG_SUGGESTIONS.i228)
+    ? (isItalian ? I228_ITALIAN_SUGGESTIONS : isFrench ? I228_FRENCH_SUGGESTIONS : isGerman ? I228_GERMAN_SUGGESTIONS : TAG_SUGGESTIONS.i228)
     : isG58
     ? (isGerman ? G58_GERMAN_SUGGESTIONS : TAG_SUGGESTIONS.g58)
     : isKt80
-    ? (isGerman ? KT80_GERMAN_SUGGESTIONS : TAG_SUGGESTIONS.kt80)
+    ? (isItalian ? KT80_ITALIAN_SUGGESTIONS : isFrench ? KT80_FRENCH_SUGGESTIONS : isGerman ? KT80_GERMAN_SUGGESTIONS : TAG_SUGGESTIONS.kt80)
     : TAG_SUGGESTIONS[currentProductId] || [];
 
   // Exaggerated Hardware Metrics for the Telemetry Dashboard
@@ -750,7 +850,13 @@ export const ControlPanel: React.FC<ControlPanelProps> = ({
   const getProductHotKeywords = () => {
     switch (currentProductId) {
       case "t40":
-        return ["防走丢GPS双频", "亲子高清视讯", "上课防沉迷禁用", "一键SOS报警", "班级朋友圈交友"];
+        return isItalian
+          ? ["Videochiamate 4G HD", "GPS+LBS+WiFi Reale", "Modalità Scuola", "Tasto SOS Rapido", "Premi d'Amore & IP68"]
+          : isFrench
+          ? ["Appels Vidéo 4G HD", "GPS+LBS+WiFi Temps Réel", "Mode Classe", "Bouton SOS 1-Clic", "Récompenses & IP68"]
+          : isGerman
+          ? ["4G Videoanrufe HD", "GPS+LBS+WiFi Ortung", "Schulmodus", "SOS-Notruftaste", "Belohnung & IP68"]
+          : ["防走丢GPS双频", "亲子高清视讯", "上课防沉迷禁用", "一键SOS报警", "班级朋友圈交友"];
       case "v18pro":
         return isFrench
           ? ["Bras pliable 65cm", "Lumière Verte 2.0", "50 kPa / 650W", "Ultra-léger 1,4 kg", "Silencieux 60 dB"]
@@ -766,11 +872,21 @@ export const ControlPanel: React.FC<ControlPanelProps> = ({
       case "t20":
         return ["脱机多星GNSS", "物理高频震动排水", "气压海拔指南针", "防刮军规耐操"];
       case "c32pro":
-        return isGerman
+        return isItalian
+          ? ["GNSS Multi-Satellitare", "Drenaggio Sonico Acqua", "Bussola & Barometro", "100+ Sport & 3 Tasti", "Chiamate Bluetooth 5.3"]
+          : isFrench
+          ? ["GNSS Multi-Satellites", "Drainage Sonique Eau", "Boussole & Baromètre", "100+ Sports & 3 Boutons", "Appels Bluetooth 5.3"]
+          : isGerman
           ? ["Multi-GNSS Autark", "Schall-Entwässerung", "Kompass & Barometer", "100+ Sportmodi", "Extremwetter-Alarm"]
           : ["GNSS multi-satelital", "Drenaje sónico", "Brújula y altímetro", "100+ deportes PRO", "Llamadas Bluetooth"];
       case "kt80":
-        return ["800mAh电量怪兽", "机身侧置强光手电", "5ATM真潜水级", "防摔战术硬汉"];
+        return isItalian
+          ? ["Batteria 800 mAh", "Torcia LED Laterale", "Impermeabile 5ATM", "Display 1,46\" HD", "Chiamate Bluetooth"]
+          : isFrench
+          ? ["Batterie 800 mAh", "Torche LED Latérale", "Étanche 5ATM", "Écran 1,46\" HD", "Appels Bluetooth"]
+          : isGerman
+          ? ["800 mAh Monsterakku", "LED-Taschenlampe", "Echte 5ATM", "1,46\" HD Metall", "Bluetooth Anrufe"]
+          : ["800mAh电量怪兽", "机身侧置强光手电", "5ATM真潜水级", "防摔战术硬汉"];
       case "e12":
         return ["免掏手机视角开黑", "16mm震撼双扬声器", "40g无感佩戴", "第一人称POV实拍"];
       case "e05":
@@ -782,7 +898,11 @@ export const ControlPanel: React.FC<ControlPanelProps> = ({
       case "g58":
         return ["1.27\"通透高清屏", "女生专属生理期追踪", "米兰尼斯轻奢双表带", "高颜值穿搭神器"];
       case "i228":
-        return isGerman
+        return isItalian
+          ? ["Salute Donna & Ciclo", "Cinturino Milanese + Silicone", "1,27\" 390×390 HD", "Chiamate Bluetooth 5.3", "120+ Sport IP68"]
+          : isFrench
+          ? ["Santé Femme & Cycle", "Double Bracelet Milanais", "1,27\" 390×390 HD", "Appels Bluetooth 5.3", "120+ Sports IP68"]
+          : isGerman
           ? ["Frauengesundheit & Zyklus", "Milanese & Silikonband", "1,27\" 390×390 HD", "Bluetooth 5.3 Calls", "120+ Sportmodi"]
           : ["Salud de la mujer", "Doble correa Milanesa", "Pantalla 1.27\" HD 98%", "Llamadas Bluetooth 5.3", "120+ deportes IP68"];
       case "g2":
@@ -939,7 +1059,7 @@ export const ControlPanel: React.FC<ControlPanelProps> = ({
               >
                 🇩🇪 德语 (DE)
               </button>
-              {(isV18pro || isCs2pro) && (
+              {(isV18pro || isCs2pro || isKt80 || isI228 || isT40 || isC32pro) && (
                 <button
                   type="button"
                   id="btn-lang-fr"
@@ -953,7 +1073,7 @@ export const ControlPanel: React.FC<ControlPanelProps> = ({
                   🇫🇷 法语 (FR)
                 </button>
               )}
-              {isCs2pro && (
+              {(isCs2pro || isKt80 || isI228 || isT40 || isC32pro) && (
                 <button
                   type="button"
                   id="btn-lang-it"

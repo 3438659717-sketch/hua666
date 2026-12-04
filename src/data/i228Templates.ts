@@ -2,6 +2,8 @@ import { AngleCategory, GeneratedTitle, ProductId, TargetLanguage } from "../typ
 
 export const I228_SPANISH_TAGS = "#FOSMET #I228 #Salud de la mujer #Atuendo #reloj inteligente";
 export const I228_GERMAN_TAGS = "#FOSMET #I228 #Frauengesundheit #Outfit #Smartwatch";
+export const I228_FRENCH_TAGS = "#FOSMET #I228 #santefemme #tenue #montreconnectee";
+export const I228_ITALIAN_TAGS = "#FOSMET #I228 #salutedonna #outfit #smartwatch";
 export const I228_FIXED_TAGS = I228_SPANISH_TAGS;
 
 interface HookTemplate {
@@ -742,6 +744,364 @@ export const I228_GERMAN_TEMPLATES: HookTemplate[] = [
   },
 ];
 
+// French TikTok Viral Hook Templates for FOSMET I228 (Montre Connectée Femme Chic)
+export const I228_FRENCH_TEMPLATES: HookTemplate[] = [
+  // 1. Pain Point
+  {
+    pattern: (b, m) => `Marre des montres connectées trop massives qui gâchent votre tenue ? ${b} ${m} allie chic féminin et haute technologie`,
+    patternZh: (b, m) => `受够了笨重破坏整体穿搭的智能手表？${b} ${m} 将法式女性优雅与前沿科技完美融合`,
+    category: "pain_point",
+    angleLabel: "Fini les montres massives",
+    targetAudience: "Femmes passionnées de mode",
+  },
+  {
+    pattern: (b, m) => `Vous oubliez toujours la date de votre cycle ? ${b} ${m} suit règles, ovulation et bien-être féminin chaque jour`,
+    patternZh: (b, m) => `总是记不清生理周期？${b} ${m} 每天贴心记录经期、排卵期与女性健康状态`,
+    category: "pain_point",
+    angleLabel: "Suivi cycle & ovulation",
+    targetAudience: "Femmes attentives à leur santé",
+  },
+  {
+    pattern: (b, m) => `Changer de montre entre la salle de sport et un dîner chic ? ${b} ${m} inclut bracelet milanais + silicone`,
+    patternZh: (b, m) => `健身房和精致晚宴之间还要换手表？${b} ${m} 标配米兰尼斯金属与亲肤硅胶双表带`,
+    category: "pain_point",
+    angleLabel: "Double bracelet inclus",
+    targetAudience: "Femmes actives et élégantes",
+  },
+  {
+    pattern: (b, m) => `Téléphone au fond du sac et appel manqué ? Répondez directement au poignet en Bluetooth 5.3 avec ${b} ${m}`,
+    patternZh: (b, m) => `手机放包底总漏接重要电话？用 ${b} ${m} 腕上蓝牙 5.3 通话一键直连`,
+    category: "pain_point",
+    angleLabel: "Appels Bluetooth 5.3",
+    targetAudience: "Femmes actives et pros",
+  },
+  {
+    pattern: (b, m) => `Marre des traces de doigts et grosses bordures ? ${b} ${m} offre 98 % d'écran 1,27" HD 390×390 anti-traces`,
+    patternZh: (b, m) => `受够满屏指纹和大黑边？${b} ${m} 搭载 98% 屏占比 1.27 英寸 390×390 防指纹高清屏`,
+    category: "pain_point",
+    angleLabel: "Écran HD 98% anti-traces",
+    targetAudience: "Amatrices de beau design",
+  },
+  // 2. Efficiency
+  {
+    pattern: (b, m) => `Santé féminine au poignet : cycle menstruel, ovulation, grossesse et sommeil analysés 24h/24 sur ${b} ${m}`,
+    patternZh: (b, m) => `手腕上的女性健康管家：${b} ${m} 24/7 全天候记录经期、排卵、孕期与深浅睡眠`,
+    category: "efficiency",
+    angleLabel: "Santé femme 24h/24",
+    targetAudience: "Bien-être féminin",
+  },
+  {
+    pattern: (b, m) => `Appels Bluetooth 5.3 ultra-clairs, 100 contacts enregistrés et clavier numérique au poignet avec ${b} ${m}`,
+    patternZh: (b, m) => `蓝牙 5.3 高清通话、100 位常用联系人与独立拨号盘尽在 ${b} ${m}`,
+    category: "efficiency",
+    angleLabel: "Appels & 100 contacts",
+    targetAudience: "Multitâche au bureau",
+  },
+  {
+    pattern: (b, m) => `Plus de 120 modes sportifs (yoga, Pilates, running) avec suivi calories, cœur et SpO₂ sur ${b} ${m}`,
+    patternZh: (b, m) => `覆盖瑜伽、普拉提、跑步等 120+ 运动模式，${b} ${m} 精准记录卡路里、心率与血氧`,
+    category: "efficiency",
+    angleLabel: "120+ modes sportifs",
+    targetAudience: "Sportives et fans de yoga",
+  },
+  {
+    pattern: (b, m) => `Contrôle musique, météo, déclencheur photo à distance et étanchéité IP68 : votre alliée ${b} ${m}`,
+    patternZh: (b, m) => `切歌、实时天气、摇腕遥控拍照加 IP68 防水：精致日常全能搭档 ${b} ${m}`,
+    category: "efficiency",
+    angleLabel: "Alliée pratique au quotidien",
+    targetAudience: "Créatrices OOTD et lifestyle",
+  },
+  // 3. Gadget
+  {
+    pattern: (b, m) => `L'allure d'un bijou raffiné, la puissance d'une montre connectée : zoom sur la ${b} ${m}`,
+    patternZh: (b, m) => `宛如轻奢腕间珠宝的颜值，内藏硬核智能体验：近距离细看 ${b} ${m}`,
+    category: "gadget",
+    angleLabel: "Esprit bijou & tech",
+    targetAudience: "Communauté mode TikTok FR",
+  },
+  {
+    pattern: (b, m) => `Maille milanaise chic pour le bureau + silicone doux pour le sport : 2 styles dans la boîte de ${b} ${m}`,
+    patternZh: (b, m) => `优雅米兰尼斯网带配职场穿搭 + 亲肤硅胶陪健身：入手 ${b} ${m} 一盒双风格`,
+    category: "gadget",
+    angleLabel: "Duo de bracelets 2-en-1",
+    targetAudience: "Fans de tenues OOTD",
+  },
+  {
+    pattern: (b, m) => `Écran tactile 1,27" 390×390 lumineux et ultra-léger sur poignet fin : la grâce de ${b} ${m}`,
+    patternZh: (b, m) => `1.27 英寸 390×390 通透高清屏，轻盈贴合细手腕：尽显 ${b} ${m} 优雅比例`,
+    category: "gadget",
+    angleLabel: "Parfaite pour poignets fins",
+    targetAudience: "Femmes aux poignets fins",
+  },
+  {
+    pattern: (b, m) => `Unboxing de la montre connectée femme la plus chic de 2026 : ${b} ${m} et ses 2 bracelets`,
+    patternZh: (b, m) => `2026 高颜值女性智能手表开箱实拍：${b} ${m} 礼盒标配双表带太心动`,
+    category: "gadget",
+    angleLabel: "Unboxing chic 2026",
+    targetAudience: "Fans d'unboxing TikTok FR",
+  },
+  // 4. AI Power
+  {
+    pattern: (b, m) => `Assistant vocal au poignet, notifications WhatsApp et rappels de cycle intelligents avec ${b} ${m}`,
+    patternZh: (b, m) => `腕上语音助手、社交消息实时提醒加贴心生理期预警，全在 ${b} ${m}`,
+    category: "ai_power",
+    angleLabel: "Assistant vocal & rappels",
+    targetAudience: "Femmes connectées",
+  },
+  {
+    pattern: (b, m) => `Prenez vos photos OOTD en solo d'un simple geste du poignet grâce au déclencheur photo de ${b} ${m}`,
+    patternZh: (b, m) => `一个人出门也能拍出杂志感 OOTD？轻摇佩戴 ${b} ${m} 的手腕即可远程快门自拍`,
+    category: "ai_power",
+    angleLabel: "Photo OOTD mains libres",
+    targetAudience: "Créatrices Instagram & TikTok",
+  },
+  {
+    pattern: (b, m) => `Analyse scientifique du sommeil profond, léger et éveil + SpO₂ 24h/24 sur la ${b} ${m}`,
+    patternZh: (b, m) => `科学解码深睡、浅睡与清醒周期，叠加 24 小时 SpO₂ 血氧监测：${b} ${m}`,
+    category: "ai_power",
+    angleLabel: "Sommeil & SpO₂ 24/7",
+    targetAudience: "Amatrices de self-care",
+  },
+  // 5. Spec Power
+  {
+    pattern: (b, m) => `1,27" 390×390 HD, 98 % d'écran, Bluetooth 5.3, IP68 et 120+ sports : la fiche complète de ${b} ${m}`,
+    patternZh: (b, m) => `1.27 寸 390×390 高清屏、98% 屏占比、蓝牙 5.3、IP68 防水与 120+ 运动：${b} ${m} 硬核配置`,
+    category: "spec_power",
+    angleLabel: "Fiche technique premium",
+    targetAudience: "Acheteuses exigeantes",
+  },
+  {
+    pattern: (b, m) => `Verre durci anti-traces, étanchéité IP68 et double bracelet fourni : la qualité signée ${b} ${m}`,
+    patternZh: (b, m) => `高硬度防指纹玻璃、IP68 深度防水加双表带标配：${b} ${m} 细节诚意满满`,
+    category: "spec_power",
+    angleLabel: "Qualité & résistance IP68",
+    targetAudience: "Qualité au quotidien",
+  },
+  // 6. Secret Hack
+  {
+    pattern: (b, m) => `L'astuce style des créatrices mode : associer le bracelet milanais de ${b} ${m} à vos joncs dorés`,
+    patternZh: (b, m) => `巴黎时髦精都在用的叠搭秘籍：把 ${b} ${m} 米兰尼斯表带与细手镯叠戴高级感翻倍`,
+    category: "secret_hack",
+    angleLabel: "Astuce stacking bijoux",
+    targetAudience: "Passionnées de mode FR",
+  },
+  {
+    pattern: (b, m) => `Passez du look bureau à la séance de Pilates en 5 secondes sans outil grâce à ${b} ${m}`,
+    patternZh: (b, m) => `无需工具 5 秒快拆换表带：戴着 ${b} ${m} 从职场会议秒切普拉提课堂`,
+    category: "secret_hack",
+    angleLabel: "Switch tenue en 5 sec",
+    targetAudience: "Femmes dynamiques",
+  },
+  {
+    pattern: (b, m) => `Pourquoi dépenser 300 € quand ${b} ${m} offre suivi du cycle, appels Bluetooth et 2 bracelets ?`,
+    patternZh: (b, m) => `何必花 300 欧买大牌？${b} ${m} 直接给到生理期管理、蓝牙通话与双表带`,
+    category: "secret_hack",
+    angleLabel: "Pépite prix malin",
+    targetAudience: "Acheteuses avisées",
+  },
+  // 7. Question
+  {
+    pattern: (b, m) => `Team bracelet maille milanaise ou team silicone sport ? Quel look de la ${b} ${m} préférez-vous ?`,
+    patternZh: (b, m) => `你是优雅米兰尼斯金属派还是活力硅胶派？你更喜欢 ${b} ${m} 的哪种风格？`,
+    category: "question",
+    angleLabel: "Sondage OOTD bracelets",
+    targetAudience: "Communauté TikTok FR",
+  },
+  {
+    pattern: (b, m) => `Est-ce la montre connectée femme la plus élégante de 2026 ? Donnez votre avis sur la ${b} ${m} !`,
+    patternZh: (b, m) => `${b} ${m} 是不是 2026 年颜值最能打的女性智能手表？欢迎在评论区聊聊！`,
+    category: "question",
+    angleLabel: "Débat design 2026",
+    targetAudience: "Communauté mode FR",
+  },
+  {
+    pattern: (b, m) => `Saviez-vous que cette montre bijou (${b} ${m}) cache 120+ sports et les appels Bluetooth 5.3 ?`,
+    patternZh: (b, m) => `你敢信这款宛如首饰的腕表（${b} ${m}）竟然藏着 120+ 运动模式和蓝牙 5.3 通话吗？`,
+    category: "question",
+    angleLabel: "Question surprise tech",
+    targetAudience: "Curieuses TikTok FR",
+  },
+];
+
+// Italian TikTok Viral Hook Templates for FOSMET I228 (Smartwatch Donna Elegante)
+export const I228_ITALIAN_TEMPLATES: HookTemplate[] = [
+  // 1. Pain Point
+  {
+    pattern: (b, m) => `Stufa di smartwatch giganti che rovinano l'outfit? ${b} ${m} unisce eleganza femminile e tecnologia smart`,
+    patternZh: (b, m) => `受够了笨重破坏整体穿搭的大块头手表？${b} ${m} 将意式女性优雅与智能科技完美融合`,
+    category: "pain_point",
+    angleLabel: "Basta orologi goffi",
+    targetAudience: "Donne amanti della moda",
+  },
+  {
+    pattern: (b, m) => `Dimentichi sempre le date del ciclo? ${b} ${m} monitora ciclo, ovulazione e benessere femminile ogni giorno`,
+    patternZh: (b, m) => `总是记不清生理周期？${b} ${m} 每天贴心预测经期、排卵期并守护女性健康`,
+    category: "pain_point",
+    angleLabel: "Ciclo & ovulazione smart",
+    targetAudience: "Donne attente alla salute",
+  },
+  {
+    pattern: (b, m) => `Cambiare orologio tra palestra e cena elegante? ${b} ${m} include già cinturino milanese e silicone`,
+    patternZh: (b, m) => `健身房和精致晚宴之间还要换表？${b} ${m} 直接标配米兰尼斯金属与亲肤硅胶双表带`,
+    category: "pain_point",
+    angleLabel: "Doppio cinturino incluso",
+    targetAudience: "Donne dinamiche e versatili",
+  },
+  {
+    pattern: (b, m) => `Cellulare in fondo alla borsa e chiamate perse? Rispondi dal polso in Bluetooth 5.3 con ${b} ${m}`,
+    patternZh: (b, m) => `手机放包底总漏接重要电话？用 ${b} ${m} 腕上蓝牙 5.3 高清通话一抬手就能接`,
+    category: "pain_point",
+    angleLabel: "Chiamate Bluetooth 5.3",
+    targetAudience: "Professioniste e mamme",
+  },
+  {
+    pattern: (b, m) => `Odi le ditate sullo schermo e le cornici spesse? ${b} ${m} ha 98% display 1,27" HD 390×390 anti-impronte`,
+    patternZh: (b, m) => `讨厌满屏指纹和厚黑边？${b} ${m} 拥有 98% 屏占比 1.27 寸 390×390 防指纹高清屏`,
+    category: "pain_point",
+    angleLabel: "Display HD 98% nitido",
+    targetAudience: "Amanti dei dettagli curati",
+  },
+  // 2. Efficiency
+  {
+    pattern: (b, m) => `Salute donna al polso: ciclo mestruale, ovulazione, gravidanza e sonno monitorati 24/7 con ${b} ${m}`,
+    patternZh: (b, m) => `腕上女性健康管家：${b} ${m} 24/7 全天候追踪经期、排卵、孕期记录与睡眠阶段`,
+    category: "efficiency",
+    angleLabel: "Salute donna 24/7",
+    targetAudience: "Benessere femminile IT",
+  },
+  {
+    pattern: (b, m) => `Chiamate Bluetooth 5.3 nitide, 100 contatti preferiti e tastierino al polso con ${b} ${m}`,
+    patternZh: (b, m) => `蓝牙 5.3 高清通话、100 位常用联系人与独立拨号盘全在 ${b} ${m} 腕间搞定`,
+    category: "efficiency",
+    angleLabel: "Chiamate & 100 contatti",
+    targetAudience: "Vita frenetica e ufficio",
+  },
+  {
+    pattern: (b, m) => `Oltre 120 modalità sportive (yoga, pilates, corsa) con calorie, battito e SpO₂ precisi su ${b} ${m}`,
+    patternZh: (b, m) => `覆盖瑜伽、普拉提、跑步等 120+ 运动模式，${b} ${m} 精准监测热量、心率与血氧`,
+    category: "efficiency",
+    angleLabel: "120+ modalità sportive",
+    targetAudience: "Sportive e fitness lover",
+  },
+  {
+    pattern: (b, m) => `Controllo musica, meteo, scatto foto remoto e impermeabilità IP68: l'alleato smart ${b} ${m}`,
+    patternZh: (b, m) => `音乐控制、天气预报、摇腕遥控拍照加 IP68 防水：你的精致日常搭档 ${b} ${m}`,
+    category: "efficiency",
+    angleLabel: "Praticità smart ogni giorno",
+    targetAudience: "Creator e lifestyle IT",
+  },
+  // 3. Gadget
+  {
+    pattern: (b, m) => `Sembra un gioiello raffinato, funziona come uno smartwatch top: scopri da vicino ${b} ${m}`,
+    patternZh: (b, m) => `外观宛如高定腕间珠宝，内里是全能智能手表：近距离实拍 ${b} ${m}`,
+    category: "gadget",
+    angleLabel: "Design gioiello & tech",
+    targetAudience: "Fashion community TikTok IT",
+  },
+  {
+    pattern: (b, m) => `Maglia milanese per l'ufficio + silicone morbido per il workout: 2 look in una sola scatola con ${b} ${m}`,
+    patternZh: (b, m) => `米兰尼斯金属网带搭通勤装 + 亲肤硅胶陪健身：入手 ${b} ${m} 一盒搞定两种风格`,
+    category: "gadget",
+    angleLabel: "2 cinturini per ogni look",
+    targetAudience: "Amanti OOTD e moda",
+  },
+  {
+    pattern: (b, m) => `Display touch 1,27" 390×390 ultraleggero e perfetto sui polsi sottili: l'eleganza di ${b} ${m}`,
+    patternZh: (b, m) => `1.27 英寸 390×390 高清触控屏轻盈贴合细手腕：尽显 ${b} ${m} 意式精致优雅`,
+    category: "gadget",
+    angleLabel: "Ideale per polsi sottili",
+    targetAudience: "Donne con polso fine",
+  },
+  {
+    pattern: (b, m) => `Unboxing dello smartwatch donna più elegante del 2026: ${b} ${m} con doppio cinturino`,
+    patternZh: (b, m) => `2026 高颜值女性智能手表开箱实拍：${b} ${m} 礼盒自带双表带太惊喜`,
+    category: "gadget",
+    angleLabel: "Unboxing fashion 2026",
+    targetAudience: "Appassionate di unboxing IT",
+  },
+  // 4. AI Power
+  {
+    pattern: (b, m) => `Assistente vocale al polso, notifiche WhatsApp e promemoria ciclo intelligenti con ${b} ${m}`,
+    patternZh: (b, m) => `腕上语音助手、社交消息实时提醒与贴心生理期预告，全在 ${b} ${m}`,
+    category: "ai_power",
+    angleLabel: "Assistente vocale & ciclo",
+    targetAudience: "Donne sempre connesse",
+  },
+  {
+    pattern: (b, m) => `Scatta foto outfit da sola muovendo il polso grazie al telecomando fotocamera di ${b} ${m}`,
+    patternZh: (b, m) => `一个人也能轻松拍出 OOTD 氛围大片？轻摇佩戴 ${b} ${m} 的手腕远程触发手机快门`,
+    category: "ai_power",
+    angleLabel: "Selfie & OOTD a distanza",
+    targetAudience: "Creator TikTok & IG IT",
+  },
+  {
+    pattern: (b, m) => `Analisi scientifica di sonno profondo, leggero e veglia + SpO₂ 24/7 integrati in ${b} ${m}`,
+    patternZh: (b, m) => `科学解码深睡、浅睡与清醒周期，搭配 24/7 SpO₂ 血氧守护：${b} ${m}`,
+    category: "ai_power",
+    angleLabel: "Sonno & SpO₂ 24/7",
+    targetAudience: "Amanti del benessere",
+  },
+  // 5. Spec Power
+  {
+    pattern: (b, m) => `1,27" 390×390 HD, 98% schermo, Bluetooth 5.3, IP68 e 120+ sport: la scheda top di ${b} ${m}`,
+    patternZh: (b, m) => `1.27 寸 390×390 高清屏、98% 屏占比、蓝牙 5.3、IP68 防水与 120+ 运动：${b} ${m} 硬核满配`,
+    category: "spec_power",
+    angleLabel: "Specifiche premium",
+    targetAudience: "Acquirenti esigenti",
+  },
+  {
+    pattern: (b, m) => `Vetro temperato anti-impronte, impermeabilità IP68 e doppio cinturino di serie: qualità ${b} ${m}`,
+    patternZh: (b, m) => `高硬度防指纹玻璃、IP68 深度防水加双表带标配：${b} ${m} 质感在线`,
+    category: "spec_power",
+    angleLabel: "Vetro anti-impronte & IP68",
+    targetAudience: "Qualità e durata",
+  },
+  // 6. Secret Hack
+  {
+    pattern: (b, m) => `Il trucco di stile delle fashion creator: abbina il cinturino milanese del ${b} ${m} ai tuoi bracciali`,
+    patternZh: (b, m) => `意大利时尚博主私藏叠搭心机：把 ${b} ${m} 米兰尼斯金属表带与精致手链完美混搭`,
+    category: "secret_hack",
+    angleLabel: "Hack outfit & bracciali",
+    targetAudience: "Fashion lover TikTok IT",
+  },
+  {
+    pattern: (b, m) => `Dal look ufficio alla palestra in 5 secondi senza attrezzi grazie al doppio cinturino di ${b} ${m}`,
+    patternZh: (b, m) => `无需工具 5 秒快拆换表带：用 ${b} ${m} 从办公室优雅风秒切健身运动风`,
+    category: "secret_hack",
+    angleLabel: "Cambio look in 5 secondi",
+    targetAudience: "Donne versatili",
+  },
+  {
+    pattern: (b, m) => `Perché spendere 300 € quando ${b} ${m} offre ciclo femminile, chiamate Bluetooth e 2 cinturini?`,
+    patternZh: (b, m) => `何必花 300 欧买溢价大牌？${b} ${m} 一次给齐女性周期管理、蓝牙通话与双表带`,
+    category: "secret_hack",
+    angleLabel: "Qualità-prezzo imbattibile",
+    targetAudience: "Acquirenti smart IT",
+  },
+  // 7. Question
+  {
+    pattern: (b, m) => `Team maglia milanese o team silicone sportivo? Quale versione del ${b} ${m} sta meglio col tuo outfit?`,
+    patternZh: (b, m) => `你是米兰尼斯金属网带派还是运动硅胶派？${b} ${m} 哪款风格更配你的穿搭？`,
+    category: "question",
+    angleLabel: "Sondaggio cinturini",
+    targetAudience: "Community TikTok IT",
+  },
+  {
+    pattern: (b, m) => `È lo smartwatch donna più bello del 2026? Scrivi nei commenti cosa ne pensi del ${b} ${m}!`,
+    patternZh: (b, m) => `${b} ${m} 是不是 2026 年最美的女性智能手表？欢迎在评论区聊聊你的看法！`,
+    category: "question",
+    angleLabel: "Dibattito stile 2026",
+    targetAudience: "Community moda IT",
+  },
+  {
+    pattern: (b, m) => `Avresti mai detto che questo orologio gioiello (${b} ${m}) ha 120+ sport e chiamate Bluetooth 5.3?`,
+    patternZh: (b, m) => `你能猜到这款珠宝级高颜值女表（${b} ${m}）竟然内置 120+ 运动模式和蓝牙 5.3 通话吗？`,
+    category: "question",
+    angleLabel: "Domanda sorpresa tech",
+    targetAudience: "Spettatrici curiose",
+  },
+];
+
 // Paired decorator pools for Spanish titles and their Chinese counterparts
 const I228_PREFIX_PAIRS: [string, string][] = [
   ["¡Novedad viral!", "【全网热议爆款】"],
@@ -791,6 +1151,42 @@ const I228_DE_SUFFIX_PAIRS: [string, string][] = [
   [" – Du wirst sie lieben!", "——戴上就一定会深深爱上！"],
 ];
 
+const I228_FR_PREFIX_PAIRS: [string, string][] = [
+  ["【Coup de Cœur】", "【法式心动首选】"],
+  ["【Chic & Smart】", "【优雅轻奢科技】"],
+  ["【Pépite 2026】", "【2026宝藏单品】"],
+  ["【Mode & Santé】", "【穿搭与女性健康】"],
+  ["【Vrai Test】", "【真实上手实测】"],
+  ["【OOTD Parfait】", "【百搭完美穿搭】"],
+  ["Trop canon !", "颜值太惊艳了！"],
+  ["Enfin trouvée !", "终于找到梦中情表！"],
+];
+
+const I228_FR_SUFFIX_PAIRS: [string, string][] = [
+  [" — Un vrai bijou au poignet !", "——堪称腕间精致珠宝！"],
+  [" — Parfaite avec chaque tenue !", "——轻松驾驭每套法式穿搭！"],
+  [" — 100 % validée !", "——真心100%强烈推荐！"],
+  [" — Vous allez l'adorer !", "——戴上就一定会爱不释手！"],
+];
+
+const I228_IT_PREFIX_PAIRS: [string, string][] = [
+  ["【Super Chic】", "【意式高级优雅】"],
+  ["【Must-Have 2026】", "【2026必入单品】"],
+  ["【Stile & Salute】", "【穿搭与女性健康】"],
+  ["【Recensione Reale】", "【真实上手测评】"],
+  ["【Outfit Perfetto】", "【百搭完美穿搭】"],
+  ["【Top Vendite】", "【热销爆款推荐】"],
+  ["Bellissimo!", "美得令人惊艳！"],
+  ["Finalmente trovato!", "终于找到梦中情表！"],
+];
+
+const I228_IT_SUFFIX_PAIRS: [string, string][] = [
+  [" — Un vero gioiello al polso!", "——堪称腕间高定珠宝！"],
+  [" — Perfetto con ogni outfit!", "——轻松驾驭任何日常穿搭！"],
+  [" — 100% consigliato!", "——真心100%强烈推荐！"],
+  [" — Te ne innamorerai!", "——戴上就一定会彻底爱上！"],
+];
+
 export function generateI228AlgorithmicTitles(
   brand: string,
   model: string,
@@ -800,12 +1196,38 @@ export function generateI228AlgorithmicTitles(
   targetLanguage: TargetLanguage = "es"
 ): GeneratedTitle[] {
   const isGerman = targetLanguage === "de";
-  const defaultTags = isGerman ? I228_GERMAN_TAGS : I228_SPANISH_TAGS;
+  const isFrench = targetLanguage === "fr";
+  const isItalian = targetLanguage === "it";
+  const defaultTags = isItalian
+    ? I228_ITALIAN_TAGS
+    : isFrench
+    ? I228_FRENCH_TAGS
+    : isGerman
+    ? I228_GERMAN_TAGS
+    : I228_SPANISH_TAGS;
   const tags = customTags && customTags.trim().length > 0 ? customTags.trim() : defaultTags;
 
-  const baseTemplates = isGerman ? I228_GERMAN_TEMPLATES : I228_SPANISH_TEMPLATES;
-  const prefixPairs = isGerman ? I228_DE_PREFIX_PAIRS : I228_PREFIX_PAIRS;
-  const suffixPairs = isGerman ? I228_DE_SUFFIX_PAIRS : I228_SUFFIX_PAIRS;
+  const baseTemplates = isItalian
+    ? I228_ITALIAN_TEMPLATES
+    : isFrench
+    ? I228_FRENCH_TEMPLATES
+    : isGerman
+    ? I228_GERMAN_TEMPLATES
+    : I228_SPANISH_TEMPLATES;
+  const prefixPairs = isItalian
+    ? I228_IT_PREFIX_PAIRS
+    : isFrench
+    ? I228_FR_PREFIX_PAIRS
+    : isGerman
+    ? I228_DE_PREFIX_PAIRS
+    : I228_PREFIX_PAIRS;
+  const suffixPairs = isItalian
+    ? I228_IT_SUFFIX_PAIRS
+    : isFrench
+    ? I228_FR_SUFFIX_PAIRS
+    : isGerman
+    ? I228_DE_SUFFIX_PAIRS
+    : I228_SUFFIX_PAIRS;
 
   let pool = baseTemplates;
   if (category !== "all_mixed") {
@@ -869,7 +1291,7 @@ export function generateI228AlgorithmicTitles(
     const fullTitle = `${hook} ${tags}`;
 
     results.push({
-      id: `i228-${isGerman ? "de" : "es"}-${results.length + 1}-${Date.now().toString(36)}-${Math.random().toString(36).substring(2, 6)}`,
+      id: `i228-${targetLanguage}-${results.length + 1}-${Date.now().toString(36)}-${Math.random().toString(36).substring(2, 6)}`,
       productId: "i228",
       title: fullTitle,
       hook: hook,
@@ -879,7 +1301,7 @@ export function generateI228AlgorithmicTitles(
       targetAudience: tmpl.targetAudience,
       charCount: fullTitle.length,
       hookCharCount: hook.length,
-      language: isGerman ? "de" : "es",
+      language: targetLanguage,
       translationZh: hookZh,
       createdAt: new Date().toISOString(),
     });

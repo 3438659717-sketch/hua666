@@ -2,6 +2,8 @@ import { AngleCategory, GeneratedTitle, ProductId, TargetLanguage } from "../typ
 
 export const T40_SPANISH_TAGS = "#FOSMET #T40 #españa #Niños #relojinteligente";
 export const T40_GERMAN_TAGS = "#FOSMET #T40 #Kinder #Smartwatch #Kindersicherheit";
+export const T40_FRENCH_TAGS = "#FOSMET #T40 #enfants #montreconnectee #securiteenfant";
+export const T40_ITALIAN_TAGS = "#FOSMET #T40 #bambini #smartwatch #sicurezzabambini";
 
 interface HookTemplate {
   pattern: (brand: string, model: string, keyword?: string) => string;
@@ -472,7 +474,295 @@ export const T40_GERMAN_TEMPLATES: HookTemplate[] = [
   },
 ];
 
-// Spanish and German emotional hook prefix pairs
+// French TikTok Viral Hook Templates for FOSMET T40 Montre Connectée Enfant 4G
+export const T40_FRENCH_TEMPLATES: HookTemplate[] = [
+  // 1. Pain Point & Safety
+  {
+    pattern: (b, m) => `Peur quand votre enfant rentre seul de l'école ? Avec ${b} ${m} et le GPS en direct, vous respirez enfin`,
+    patternZh: (b, m) => `担心孩子独自放学回家不安全？有了 ${b} ${m} 和实时 GPS 定位，父母彻底安心`,
+    category: "pain_point",
+    angleLabel: "Sérénité trajet école",
+    targetAudience: "Parents d'écoliers",
+  },
+  {
+    pattern: (b, m) => `Un smartphone à 8 ans ? Mauvaise idée : ${b} ${m} offre les appels vidéo 4G sans réseaux sociaux ni addiction`,
+    patternZh: (b, m) => `给 8 岁孩子买智能手机？不如选 ${b} ${m}：拥有 4G 视频通话且远离社交媒体沉迷`,
+    category: "pain_point",
+    angleLabel: "Alternative sûre au smartphone",
+    targetAudience: "Parents anti-écrans toxiques",
+  },
+  {
+    pattern: (b, m) => `Parc bondé et peur de le perdre de vue ? La triple localisation GPS+LBS+WiFi de ${b} ${m} veille en continu`,
+    patternZh: (b, m) => `游乐园人山人海怕走丢？${b} ${m} 的 GPS+LBS+WiFi 三重定位时刻护航`,
+    category: "pain_point",
+    angleLabel: "Zéro panique au parc",
+    targetAudience: "Familles en sortie",
+  },
+  {
+    pattern: (b, m) => `Que faire en cas d'urgence ? Le bouton SOS de la ${b} ${m} appelle immédiatement papa et maman`,
+    patternZh: (b, m) => `遇到突发紧急情况怎么办？长按 ${b} ${m} 专属 SOS 键瞬间呼叫爸爸妈妈`,
+    category: "pain_point",
+    angleLabel: "Bouton SOS instantané",
+    targetAudience: "Parents prudents",
+  },
+  {
+    pattern: (b, m) => `Les montres enfants lâchent au premier lavage de mains ? ${b} ${m} est étanche IP68 pour jouer sans stress`,
+    patternZh: (b, m) => `普通儿童表一碰水就坏？${b} ${m} 具备 IP68 专业防水，洗手玩雨无所畏惧`,
+    category: "pain_point",
+    angleLabel: "Étanchéité IP68 enfant",
+    targetAudience: "Parents d'enfants actifs",
+  },
+  // 2. Efficiency & Communication
+  {
+    pattern: (b, m) => `Appel vidéo 4G HD directement au poignet : gardez le contact visuel avec votre enfant grâce à ${b} ${m}`,
+    patternZh: (b, m) => `手腕上的 4G 高清视频通话：用 ${b} ${m} 随时随地与孩子面对面沟通`,
+    category: "efficiency",
+    angleLabel: "Visio 4G HD au poignet",
+    targetAudience: "Parents connectés",
+  },
+  {
+    pattern: (b, m) => `Zéro appel d'inconnu : seuls les contacts validés par les parents peuvent joindre la ${b} ${m}`,
+    patternZh: (b, m) => `彻底杜绝陌生来电：仅限家长白名单联系人才能呼入孩子佩戴的 ${b} ${m}`,
+    category: "efficiency",
+    angleLabel: "Liste blanche sécurisée",
+    targetAudience: "Parents exigeants sur la sécurité",
+  },
+  {
+    pattern: (b, m) => `Chat vocal rapide à la sortie de l'école et localisation en temps réel sur l'appli parent de ${b} ${m}`,
+    patternZh: (b, m) => `放学快速语音报平安，家长 App 实时追踪 ${b} ${m} 动态轨迹`,
+    category: "efficiency",
+    angleLabel: "Chat vocal & suivi live",
+    targetAudience: "Parents qui travaillent",
+  },
+  // 3. Gadget & Classroom Mode
+  {
+    pattern: (b, m) => `Concentration 100 % en classe : le Mode École de ${b} ${m} bloque appels et internet pendant les cours`,
+    patternZh: (b, m) => `课堂专注不分心：${b} ${m} 课堂模式上课时自动屏蔽通话与网络`,
+    category: "gadget",
+    angleLabel: "Mode École zéro distraction",
+    targetAudience: "Parents et enseignants",
+  },
+  {
+    pattern: (b, m) => `L'astuce pour qu'il fasse ses devoirs avec le sourire : les Récompenses d'Amour de la ${b} ${m}`,
+    patternZh: (b, m) => `让孩子笑着主动写作业的育儿秘诀：${b} ${m} 独家「爱的奖励」正向激励`,
+    category: "gadget",
+    angleLabel: "Récompenses d'Amour",
+    targetAudience: "Éducation positive",
+  },
+  {
+    pattern: (b, m) => `Appareil photo intégré, podomètre ludique et suivi du sommeil : les enfants adorent la ${b} ${m}`,
+    patternZh: (b, m) => `内置拍照相机、趣味计步器加睡眠监测：孩子天天爱不释手的 ${b} ${m}`,
+    category: "gadget",
+    angleLabel: "Photo, pas & sommeil",
+    targetAudience: "Enfants de 5 à 12 ans",
+  },
+  // 4. Tech & Safety (ai_power)
+  {
+    pattern: (b, m) => `Triple précision GPS + LBS + WiFi : suivez le trajet scolaire en temps réel avec ${b} ${m}`,
+    patternZh: (b, m) => `GPS+LBS+WiFi 三重精准定位：通过 ${b} ${m} 实时守护孩子上下学路线`,
+    category: "ai_power",
+    angleLabel: "Triple localisation GPS/LBS/WiFi",
+    targetAudience: "Parents rassurés",
+  },
+  {
+    pattern: (b, m) => `Contrôle parental complet depuis votre smartphone : horaires d'école, SOS et contacts gérés sur ${b} ${m}`,
+    patternZh: (b, m) => `父母手机端全面掌控：轻松设置 ${b} ${m} 的上课免打扰时段、SOS 与白名单`,
+    category: "ai_power",
+    angleLabel: "Contrôle parental total",
+    targetAudience: "Familles modernes",
+  },
+  // 5. Spec Power
+  {
+    pattern: (b, m) => `Réseau 4G fluide, étanchéité IP68, caméra HD et écran robuste : la fiche complète de ${b} ${m}`,
+    patternZh: (b, m) => `4G 流畅网络、IP68 深度防水、高清拍照与耐摔大屏：${b} ${m} 硬核配置全满配`,
+    category: "spec_power",
+    angleLabel: "4G + IP68 tout-terrain",
+    targetAudience: "Acheteurs exigeants",
+  },
+  {
+    pattern: (b, m) => `Conçue pour la cour de récré : pluie, lavage de mains et chocs, ${b} ${m} résiste grâce à l'IP68`,
+    patternZh: (b, m) => `专为校园课间玩耍打造：淋雨、洗手、磕碰全不怕，${b} ${m} IP68 级真防护`,
+    category: "spec_power",
+    angleLabel: "Prête pour la récré",
+    targetAudience: "Parents d'écoliers dynamiques",
+  },
+  // 6. Secret Hack
+  {
+    pattern: (b, m) => `Le secret des parents français pour donner de l'autonomie sans offrir un smartphone : ${b} ${m}`,
+    patternZh: (b, m) => `法国智慧父母培养孩子独立性却不给手机的秘密武器：${b} ${m}`,
+    category: "secret_hack",
+    angleLabel: "Autonomie sans smartphone",
+    targetAudience: "Communauté parents TikTok FR",
+  },
+  {
+    pattern: (b, m) => `Le cadeau de rentrée ou d'anniversaire qui ravit les enfants et rassure 100 % les parents : ${b} ${m}`,
+    patternZh: (b, m) => `开学季与生日绝不踩雷的满分礼物：孩子欢呼、父母放心的 ${b} ${m}`,
+    category: "secret_hack",
+    angleLabel: "Cadeau rentrée idéal",
+    targetAudience: "Parents et grands-parents",
+  },
+  // 7. Question
+  {
+    pattern: (b, m) => `Smartphone ou montre sécurisée 4G à l'école primaire ? Que pensez-vous de la ${b} ${m} ?`,
+    patternZh: (b, m) => `小学阶段该给孩子手机还是 4G 安全手表？你觉得 ${b} ${m} 怎么样？`,
+    category: "question",
+    angleLabel: "Débat smartphone vs montre",
+    targetAudience: "Parents sur TikTok FR",
+  },
+  {
+    pattern: (b, m) => `À quel âge donneriez-vous une montre GPS avec appel vidéo comme la ${b} ${m} à votre enfant ?`,
+    patternZh: (b, m) => `你觉得孩子几岁最适合戴上像 ${b} ${m} 这样的 GPS 视频安全手表？`,
+    category: "question",
+    angleLabel: "Sondage âge idéal",
+    targetAudience: "Communauté familiale FR",
+  },
+];
+
+// Italian TikTok Viral Hook Templates for FOSMET T40 Smartwatch Bambini 4G
+export const T40_ITALIAN_TEMPLATES: HookTemplate[] = [
+  // 1. Pain Point & Safety
+  {
+    pattern: (b, m) => `Ansia quando tuo figlio va a scuola da solo? Con ${b} ${m} e il GPS in tempo reale stai finalmente sereno`,
+    patternZh: (b, m) => `担心孩子独自上学不安全？有了 ${b} ${m} 实时 GPS 定位，父母彻底放下心来`,
+    category: "pain_point",
+    angleLabel: "Serenità casa-scuola",
+    targetAudience: "Genitori di bambini delle elementari",
+  },
+  {
+    pattern: (b, m) => `Uno smartphone a 8 anni? Meglio evitare: ${b} ${m} ha videochiamate 4G senza social né distrazioni`,
+    patternZh: (b, m) => `给 8 岁孩子买智能手机？不如选 ${b} ${m}：自带 4G 视频通话，告别社交软件成瘾`,
+    category: "pain_point",
+    angleLabel: "Alternativa sicura al telefono",
+    targetAudience: "Genitori attenti agli schermi",
+  },
+  {
+    pattern: (b, m) => `Parco affollato e paura di perderlo di vista? La tripla localizzazione GPS+LBS+WiFi di ${b} ${m} ti protegge`,
+    patternZh: (b, m) => `游乐园人多怕孩子走散？${b} ${m} 的 GPS+LBS+WiFi 三重定位时刻在线护航`,
+    category: "pain_point",
+    angleLabel: "Sicurezza nei parchi",
+    targetAudience: "Famiglie in gita",
+  },
+  {
+    pattern: (b, m) => `E se succede un imprevisto? Il tasto SOS di ${b} ${m} chiama subito mamma e papà con una pressione`,
+    patternZh: (b, m) => `遇到突发状况怎么办？长按 ${b} ${m} 物理 SOS 键瞬间呼叫爸爸妈妈`,
+    category: "pain_point",
+    angleLabel: "Tasto SOS immediato",
+    targetAudience: "Genitori premurosi",
+  },
+  {
+    pattern: (b, m) => `Gli orologi per bambini si rompono con l'acqua? ${b} ${m} è impermeabile IP68 a prova di schizzi e giochi`,
+    patternZh: (b, m) => `普通儿童手表沾水就坏？${b} ${m} 具备 IP68 专业防水，洗手雨天玩闹无压力`,
+    category: "pain_point",
+    angleLabel: "Impermeabile IP68 vero",
+    targetAudience: "Genitori di bimbi vivaci",
+  },
+  // 2. Efficiency & Communication
+  {
+    pattern: (b, m) => `Videochiamate 4G HD direttamente dal polso: vedi il sorriso di tuo figlio ovunque con ${b} ${m}`,
+    patternZh: (b, m) => `手腕上的 4G 高清视频通话：用 ${b} ${m} 随时随地看到孩子的灿烂笑脸`,
+    category: "efficiency",
+    angleLabel: "Videochiamata 4G HD",
+    targetAudience: "Mamme e papà lavoratori",
+  },
+  {
+    pattern: (b, m) => `Zero chiamate da sconosciuti: solo i contatti approvati dai genitori possono chiamare ${b} ${m}`,
+    patternZh: (b, m) => `彻底拦截陌生人骚扰：只有家长白名单里的联系人才能呼叫 ${b} ${m}`,
+    category: "efficiency",
+    angleLabel: "Lista contatti sicura",
+    targetAudience: "Famiglie attente alla privacy",
+  },
+  {
+    pattern: (b, m) => `Chat vocale veloce all'uscita di scuola e posizione live sulla mappa genitori con ${b} ${m}`,
+    patternZh: (b, m) => `放学一键发语音报平安，家长地图实时掌控 ${b} ${m} 定位动态`,
+    category: "efficiency",
+    angleLabel: "Chat vocale & mappa live",
+    targetAudience: "Genitori impegnati",
+  },
+  // 3. Gadget & Classroom Mode
+  {
+    pattern: (b, m) => `Zero distrazioni tra i banchi: la Modalità Classe di ${b} ${m} blocca chiamate e internet durante le lezioni`,
+    patternZh: (b, m) => `上课专注不溜号：${b} ${m} 课堂模式上课时段自动屏蔽通话与网络`,
+    category: "gadget",
+    angleLabel: "Modalità Classe focus",
+    targetAudience: "Genitori e insegnanti",
+  },
+  {
+    pattern: (b, m) => `Il trucco per fargli fare i compiti volentieri: il sistema Premi d'Amore integrato in ${b} ${m}`,
+    patternZh: (b, m) => `让孩子主动完成作业和家务的秘诀：${b} ${m} 独家「爱的奖励」积分鼓励`,
+    category: "gadget",
+    angleLabel: "Premi d'Amore educativi",
+    targetAudience: "Genitori educazione positiva",
+  },
+  {
+    pattern: (b, m) => `Fotocamera integrata, contapassi divertente e monitor del sonno: i bambini adorano ${b} ${m}`,
+    patternZh: (b, m) => `内置拍照相机、趣味计步器加睡眠监测：孩子每天抢着戴的 ${b} ${m}`,
+    category: "gadget",
+    angleLabel: "Foto, passi & sonno",
+    targetAudience: "Bambini 5-12 anni",
+  },
+  // 4. Tech & Safety (ai_power)
+  {
+    pattern: (b, m) => `Tripla precisione GPS + LBS + WiFi: segui il percorso casa-scuola in diretta con ${b} ${m}`,
+    patternZh: (b, m) => `GPS+LBS+WiFi 三重精准定位：通过 ${b} ${m} 实时守护上下学每一步`,
+    category: "ai_power",
+    angleLabel: "Tripla precisione GPS",
+    targetAudience: "Genitori tech",
+  },
+  {
+    pattern: (b, m) => `Controllo parentale totale dallo smartphone: orari scolastici, SOS e rubrica sicura su ${b} ${m}`,
+    patternZh: (b, m) => `家长手机端全局守护：轻松管理 ${b} ${m} 的上课时间表、SOS 与安全通讯录`,
+    category: "ai_power",
+    angleLabel: "Controllo parentale app",
+    targetAudience: "Genitori moderni",
+  },
+  // 5. Spec Power
+  {
+    pattern: (b, m) => `4G veloce, impermeabilità IP68, fotocamera HD e schermo resistente: tutta la qualità di ${b} ${m}`,
+    patternZh: (b, m) => `4G 高速网络、IP68 深度防水、高清拍照与防刮大屏：${b} ${m} 硬核满配`,
+    category: "spec_power",
+    angleLabel: "4G + IP68 super resistente",
+    targetAudience: "Acquirenti esigenti",
+  },
+  {
+    pattern: (b, m) => `Pronto per pioggia, lavaggio mani e parco giochi: protezione IP68 certificata su ${b} ${m}`,
+    patternZh: (b, m) => `雨天、洗手、操场撒欢全不怕：${b} ${m} 专业 IP68 防水防尘认证`,
+    category: "spec_power",
+    angleLabel: "A prova di parco giochi",
+    targetAudience: "Famiglie attive",
+  },
+  // 6. Secret Hack
+  {
+    pattern: (b, m) => `Il segreto dei genitori italiani per dare autonomia ai figli senza comprare lo smartphone: ${b} ${m}`,
+    patternZh: (b, m) => `意大利智慧父母培养孩子独立性却不给智能手机的秘密法宝：${b} ${m}`,
+    category: "secret_hack",
+    angleLabel: "Autonomia senza telefono",
+    targetAudience: "Community genitori IT",
+  },
+  {
+    pattern: (b, m) => `Il regalo perfetto per compleanno o ritorno a scuola che fa felici i bimbi e tranquilli i genitori: ${b} ${m}`,
+    patternZh: (b, m) => `生日或开学季满分礼物：孩子戴上超开心、爸妈彻底放宽心的 ${b} ${m}`,
+    category: "secret_hack",
+    angleLabel: "Regalo scuola perfetto",
+    targetAudience: "Genitori e nonni",
+  },
+  // 7. Question
+  {
+    pattern: (b, m) => `Meglio lo smartphone o uno smartwatch sicuro 4G alle elementari? Tu sceglieresti ${b} ${m}?`,
+    patternZh: (b, m) => `小学阶段选智能手机还是 4G 安全儿童表？你会选择 ${b} ${m} 吗？`,
+    category: "question",
+    angleLabel: "Sondaggio telefono vs orologio",
+    targetAudience: "Genitori su TikTok IT",
+  },
+  {
+    pattern: (b, m) => `A che età regaleresti uno smartwatch con GPS e videochiamata come ${b} ${m} a tuo figlio?`,
+    patternZh: (b, m) => `你觉得几岁给孩子买一块像 ${b} ${m} 这样的 GPS 视频安全手表最合适？`,
+    category: "question",
+    angleLabel: "Dibattito età ideale",
+    targetAudience: "Community famiglie IT",
+  },
+];
+
+// Spanish, German, French and Italian emotional hook prefix pairs
 const T40_SPANISH_PREFIXES: [string, string][] = [
   ["【Tranquilidad Total】", "【家长彻底安心】"],
   ["【Seguridad Infantil】", "【儿童安全守护】"],
@@ -503,6 +793,32 @@ const T40_GERMAN_PREFIXES: [string, string][] = [
   ["【Für Familien】", "【全家安心之选】"],
 ];
 
+const T40_FRENCH_PREFIXES: [string, string][] = [
+  ["【Sécurité Enfant】", "【儿童安全守护】"],
+  ["【Parents Sereins】", "【家长彻底安心】"],
+  ["【Sans Smartphone】", "【告别手机沉迷】"],
+  ["【Visio 4G HD】", "【4G高清视频】"],
+  ["【GPS en Direct】", "【实时GPS定位】"],
+  ["【Bouton SOS】", "【一键SOS求救】"],
+  ["【Mode École】", "【课堂免打扰】"],
+  ["【Étanche IP68】", "【IP68级防水】"],
+  ["【Astuce Parents】", "【智慧育儿秘籍】"],
+  ["【Cadeau Rentrée】", "【开学满分好礼】"],
+];
+
+const T40_ITALIAN_PREFIXES: [string, string][] = [
+  ["【Sicurezza Bambini】", "【儿童安全守护】"],
+  ["【Genitori Sereni】", "【家长彻底安心】"],
+  ["【Senza Smartphone】", "【告别手机沉迷】"],
+  ["【Videochiamata 4G】", "【4G高清视频】"],
+  ["【GPS in Diretta】", "【实时GPS定位】"],
+  ["【Tasto SOS】", "【一键SOS求救】"],
+  ["【Modalità Classe】", "【课堂免打扰】"],
+  ["【Impermeabile IP68】", "【IP68级防水】"],
+  ["【Consiglio Genitori】", "【智慧父母秘籍】"],
+  ["【Regalo Perfetto】", "【开学满分好礼】"],
+];
+
 const T40_SPANISH_SUFFIXES: [string, string][] = [
   [" (Paz mental garantizada)", "（全程安心守护）"],
   [" ¡Pruébalo hoy!", "！今日必看体验！"],
@@ -529,6 +845,24 @@ const T40_GERMAN_SUFFIXES: [string, string][] = [
   [" Hättest du das gedacht?", "，你之前有想到吗？"],
 ];
 
+const T40_FRENCH_SUFFIXES: [string, string][] = [
+  [" (Sérénité garantie)", "（全程安心守护）"],
+  [" — Idéal pour la rentrée !", " —— 开学必备好物！"],
+  [" Sécurité 24h/24 !", "！24小时全天候守护！"],
+  [" (Alternative sûre au téléphone)", "（更安心的手机替代方案）"],
+  [" Les parents adorent !", "！广受法国家长好评！"],
+  [" À découvrir vite !", "！赶紧来了解一下！"],
+];
+
+const T40_ITALIAN_SUFFIXES: [string, string][] = [
+  [" (Tranquillità garantita)", "（全程安心守护）"],
+  [" — Perfetto per la scuola!", " —— 开学必备好物！"],
+  [" Sicurezza 24/7!", "！24小时全天候守护！"],
+  [" (Alternativa sicura al cellulare)", "（更安心的手机替代方案）"],
+  [" I genitori lo adorano!", "！广受意大利家长好评！"],
+  [" Da provare subito!", "！马上体验一下！"],
+];
+
 export function generateT40AlgorithmicTitles(
   category: AngleCategory = "all_mixed",
   customKeyword = "",
@@ -539,11 +873,37 @@ export function generateT40AlgorithmicTitles(
   const brand = "FOSMET";
   const model = "T40";
   const isGerman = language === "de";
+  const isFrench = language === "fr";
+  const isItalian = language === "it";
 
-  const templatesPool = isGerman ? T40_GERMAN_TEMPLATES : T40_SPANISH_TEMPLATES;
-  const prefixesPool = isGerman ? T40_GERMAN_PREFIXES : T40_SPANISH_PREFIXES;
-  const suffixesPool = isGerman ? T40_GERMAN_SUFFIXES : T40_SPANISH_SUFFIXES;
-  const defaultTags = isGerman ? T40_GERMAN_TAGS : T40_SPANISH_TAGS;
+  const templatesPool = isItalian
+    ? T40_ITALIAN_TEMPLATES
+    : isFrench
+    ? T40_FRENCH_TEMPLATES
+    : isGerman
+    ? T40_GERMAN_TEMPLATES
+    : T40_SPANISH_TEMPLATES;
+  const prefixesPool = isItalian
+    ? T40_ITALIAN_PREFIXES
+    : isFrench
+    ? T40_FRENCH_PREFIXES
+    : isGerman
+    ? T40_GERMAN_PREFIXES
+    : T40_SPANISH_PREFIXES;
+  const suffixesPool = isItalian
+    ? T40_ITALIAN_SUFFIXES
+    : isFrench
+    ? T40_FRENCH_SUFFIXES
+    : isGerman
+    ? T40_GERMAN_SUFFIXES
+    : T40_SPANISH_SUFFIXES;
+  const defaultTags = isItalian
+    ? T40_ITALIAN_TAGS
+    : isFrench
+    ? T40_FRENCH_TAGS
+    : isGerman
+    ? T40_GERMAN_TAGS
+    : T40_SPANISH_TAGS;
   const activeTags = (customTags && customTags.trim()) ? customTags.trim() : defaultTags;
 
   // Filter templates by category

@@ -55,16 +55,18 @@ export const TikTokPreviewModal: React.FC<TikTokPreviewModalProps> = ({
   const isR21 = !isE82 && (pid === "r21" || item.title.includes("R21"));
   const isCs2pro = !isE82 && !isR21 && (pid === "cs2pro" || item.title.includes("CS2PRO"));
   const isV18pro = !isE82 && !isR21 && !isCs2pro && (pid === "v18pro" || item.title.includes("V18 PRO") || item.title.includes("V18PRO"));
-  const isFos10 = !isR21 && !isV18pro && (pid === "fos10" || item.title.includes("FOS10"));
-  const isG2 = !isR21 && !isFos10 && (pid === "g2" || item.title.includes("G2"));
-  const isG58 = !isR21 && !isFos10 && !isG2 && (pid === "g58" || item.title.includes("G58"));
-  const isI228 = !isR21 && !isFos10 && !isG2 && !isG58 && (pid === "i228" || item.title.includes("I228"));
-  const isE09 = !isR21 && !isFos10 && !isG2 && !isG58 && !isI228 && (pid === "e09" || item.title.includes("E09"));
-  const isE05 = !isR21 && !isFos10 && !isG2 && !isG58 && !isI228 && !isE09 && (pid === "e05" || item.title.includes("E05"));
-  const isE12 = !isR21 && !isFos10 && !isG2 && !isG58 && !isI228 && !isE09 && !isE05 && (pid === "e12" || item.title.includes("E12"));
-  const isKt80 = !isR21 && !isFos10 && !isG2 && !isG58 && !isI228 && !isE09 && !isE05 && !isE12 && (pid === "kt80" || item.title.includes("KT80"));
-  const isT20 = !isR21 && !isFos10 && !isG2 && !isG58 && !isI228 && !isE09 && !isE05 && !isE12 && !isKt80 && (pid === "t20" || item.title.includes("T20"));
-  const isQs40 = !isR21 && !isFos10 && !isG2 && !isG58 && !isI228 && !isE09 && !isE05 && !isE12 && !isKt80 && !isT20 && (pid === "qs40" || item.title.includes("QS40"));
+  const isT40 = !isE82 && !isR21 && !isCs2pro && !isV18pro && (pid === "t40" || item.title.includes("T40"));
+  const isC32pro = !isE82 && !isR21 && !isCs2pro && !isV18pro && !isT40 && (pid === "c32pro" || item.title.includes("C32PRO"));
+  const isFos10 = !isR21 && !isV18pro && !isT40 && !isC32pro && (pid === "fos10" || item.title.includes("FOS10"));
+  const isG2 = !isR21 && !isFos10 && !isT40 && !isC32pro && (pid === "g2" || item.title.includes("G2"));
+  const isG58 = !isR21 && !isFos10 && !isG2 && !isT40 && !isC32pro && (pid === "g58" || item.title.includes("G58"));
+  const isI228 = !isR21 && !isFos10 && !isG2 && !isG58 && !isT40 && !isC32pro && (pid === "i228" || item.title.includes("I228"));
+  const isE09 = !isR21 && !isFos10 && !isG2 && !isG58 && !isI228 && !isT40 && !isC32pro && (pid === "e09" || item.title.includes("E09"));
+  const isE05 = !isR21 && !isFos10 && !isG2 && !isG58 && !isI228 && !isE09 && !isT40 && !isC32pro && (pid === "e05" || item.title.includes("E05"));
+  const isE12 = !isR21 && !isFos10 && !isG2 && !isG58 && !isI228 && !isE09 && !isE05 && !isT40 && !isC32pro && (pid === "e12" || item.title.includes("E12"));
+  const isKt80 = !isR21 && !isFos10 && !isG2 && !isG58 && !isI228 && !isE09 && !isE05 && !isE12 && !isT40 && !isC32pro && (pid === "kt80" || item.title.includes("KT80"));
+  const isT20 = !isR21 && !isFos10 && !isG2 && !isG58 && !isI228 && !isE09 && !isE05 && !isE12 && !isKt80 && !isT40 && !isC32pro && (pid === "t20" || item.title.includes("T20"));
+  const isQs40 = !isR21 && !isFos10 && !isG2 && !isG58 && !isI228 && !isE09 && !isE05 && !isE12 && !isKt80 && !isT20 && !isT40 && !isC32pro && (pid === "qs40" || item.title.includes("QS40"));
 
   const handleCopy = () => {
     onCopy(item.title);
@@ -145,6 +147,8 @@ export const TikTokPreviewModal: React.FC<TikTokPreviewModalProps> = ({
     if (isE82) return "FOSMET E82 三合一头戴式智能摄像耳机";
     if (isR21) return "FOSMET R21 零月费超轻薄智能戒指";
     if (isCs2pro) return "FOSMET CS2PRO 欧区四语时尚智能手表";
+    if (isT40) return "FOSMET T40 4G儿童安全定位智能手表";
+    if (isC32pro) return "FOSMET C32PRO 多星GNSS户外声波排水表";
     if (isV18pro) return "DyMona V18 PRO 65cm折叠绿光无线吸尘器";
     if (isFos10) return "FOSMET FOS10 14.9g超轻便携女性智能手表";
     if (isG2) return "FOSMET G2 多功能女性健康智能手表";
@@ -367,16 +371,12 @@ export const TikTokPreviewModal: React.FC<TikTokPreviewModalProps> = ({
               <span className="text-xs font-bold text-white">
                 {isE82 || isR21 || item.language === "en"
                   ? "@fosmet.us"
-                  : isCs2pro
+                  : isCs2pro || isKt80 || isI228 || isT40 || isC32pro || isG58
                   ? item.language === "it"
                     ? "@fosmet.italia"
                     : item.language === "fr"
                     ? "@fosmet.france"
                     : item.language === "de"
-                    ? "@fosmet.germany"
-                    : "@fosmet.spain"
-                  : isKt80
-                  ? item.language === "de"
                     ? "@fosmet.germany"
                     : "@fosmet.spain"
                   : "@fosmet.official"}
