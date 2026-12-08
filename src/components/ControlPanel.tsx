@@ -34,6 +34,7 @@ import {
   Calendar,
   Gift,
   Gem,
+  Moon,
 } from "lucide-react";
 import { PRODUCTS_CONFIG } from "../data/templates";
 import { parseTagsToArray, formatArrayToTagString, normalizeTagString, getDefaultTagsForProduct } from "../utils/tagUtils";
@@ -447,6 +448,17 @@ const CS2PRO_CATEGORIES_IT: { id: AngleCategory; label: string; desc: string; ic
   { id: "question", label: "Sondaggio Outfit TikTok IT", desc: "Team cinturino metallo o silicone? Quale dei 423+ quadranti DIY scegli per il tuo look?", icon: "💬" },
 ];
 
+const S01_CATEGORIES_EN: { id: AngleCategory; label: string; desc: string; icon: string }[] = [
+  { id: "all_mixed", label: "All-Scenario Balanced (Recommended)", desc: "White Noise & BT Audio / Forehead HR & Sleep Sensor / Breathable Fit / 3-Button Blind Op", icon: "✨" },
+  { id: "pain_point", label: "Pain Point & Better Sleep", desc: "Ditch painful side-sleeper earbuds, bulky wristwatches & stuffy masks for cool breathable rest", icon: "🎯" },
+  { id: "efficiency", label: "Night Routine & Audio Flow", desc: "Built-in white noise + Bluetooth music & audiobooks + effortless morning App sleep reports", icon: "⚡" },
+  { id: "gadget", label: "AI Sleep Mask & 3-Button Build", desc: "Sleek black all-in-one mask with front working LED, charging port & 3 physical blind-op buttons", icon: "🌙" },
+  { id: "ai_power", label: "Forehead Sensor & App Reports", desc: "Inner forehead HR indicator LED & sleep sensor—scan QR App, pair 'S01' for detailed sleep analytics", icon: "🤖" },
+  { id: "secret_hack", label: "Blind-Op & Bedtime Hacks", desc: "Eyes-closed 3-button controls (3s on, play/pause, 5s off, 10s reset, +/- vol & 3s track skip)", icon: "🤫" },
+  { id: "spec_power", label: "Certified Comfort & Specs", desc: "Soft breathable skin-friendly fabric, adjustable elastic strap, FCC/CE/RoHS certified", icon: "📊" },
+  { id: "question", label: "SleepTok Engagement Polls", desc: "White noise vs audiobooks? Smartwatch vs AI Sleep Eye Mask? Spark high US comment threads", icon: "💬" },
+];
+
 const TAG_SUGGESTIONS: Record<string, string[]> = {
   rec10: ["AIボイスレコーダー", "ChatGPT活用", "議事録自動化", "社会人ハック", "便利グッズ", "仕事効率化", "FOSMET"],
   qs40: ["スマートウォッチ", "ChatGPT連携", "ガジェット紹介", "高见え", "便利アイテム", "QOL向上", "FOSMET"],
@@ -467,6 +479,7 @@ const TAG_SUGGESTIONS: Record<string, string[]> = {
   r21: ["Smart Ring", "Health Management", "Smart Wearables", "ZeroSubscription", "SleepTracker", "WomensHealth", "FOSMET", "R21"],
   e82: ["Headphones", "camera", "earphone", "POVVlog", "AITranslator", "TravelTech", "FOSMET", "E82"],
   cs2pro: ["reloj inteligente", "ropa inteligente", "Atuendo", "AMOLED", "GloryFit", "FOSMET", "CS2PRO"],
+  s01: ["Smart Eye Mask", "Healthy Living", "Sleep", "SleepTok", "WhiteNoise", "BedtimeRoutine", "FOSMET", "S01"],
 };
 
 const KT80_GERMAN_SUGGESTIONS = ["smartwatch", "outdooruhr", "überleben", "taschenlampe", "technik2025", "männergeschenke", "FOSMET"];
@@ -498,8 +511,9 @@ export const ControlPanel: React.FC<ControlPanelProps> = ({
 }) => {
   const currentProductId = params.productId || "rec10";
   const currentProduct = PRODUCTS_CONFIG[currentProductId] || PRODUCTS_CONFIG.rec10;
-  const currentLang = params.language || (currentProductId === "r21" || currentProductId === "e82" ? "en" : currentProductId === "v17max" ? "de" : currentProductId === "i228" || currentProductId === "v18pro" || currentProductId === "t40" || currentProductId === "c32pro" || currentProductId === "cs2pro" ? "es" : "ja");
+  const currentLang = params.language || (currentProductId === "r21" || currentProductId === "e82" || currentProductId === "s01" ? "en" : currentProductId === "v17max" ? "de" : currentProductId === "i228" || currentProductId === "v18pro" || currentProductId === "t40" || currentProductId === "c32pro" || currentProductId === "cs2pro" ? "es" : "ja");
 
+  const isS01 = currentProductId === "s01";
   const isCs2pro = currentProductId === "cs2pro";
   const isE82 = currentProductId === "e82";
   const isR21 = currentProductId === "r21";
@@ -526,7 +540,9 @@ export const ControlPanel: React.FC<ControlPanelProps> = ({
   const isQs40 = currentProductId === "qs40";
 
   let categories = REC10_CATEGORIES;
-  if (isCs2pro) {
+  if (isS01) {
+    categories = S01_CATEGORIES_EN;
+  } else if (isCs2pro) {
     categories = isItalian ? CS2PRO_CATEGORIES_IT : isFrench ? CS2PRO_CATEGORIES_FR : isGerman ? CS2PRO_CATEGORIES_DE : CS2PRO_CATEGORIES_ES;
   } else if (isE82) {
     categories = E82_CATEGORIES_EN;
@@ -689,6 +705,7 @@ export const ControlPanel: React.FC<ControlPanelProps> = ({
   };
 
   const getProductColor = () => {
+    if (isS01) return "text-indigo-400";
     if (isCs2pro) return "text-amber-400";
     if (isE82) return "text-violet-400";
     if (isR21) return "text-rose-400";
@@ -838,6 +855,12 @@ export const ControlPanel: React.FC<ControlPanelProps> = ({
           { label: "DUAL STRAP & HEALTH", val: "双表带", unit: "标配", desc: "金属+硅胶双表带 · 周期/情绪/四阶段睡眠(GloryFit)", color: "liquid-metal-rose", icon: <Heart className="w-4 h-4 text-rose-400" /> },
           { label: "WATERPROOF & BATTERY", val: "5", unit: "ATM", desc: "113+运动 · 蓝牙5.3通话 · 300mAh兼容iOS/Android", color: "liquid-metal-cyan", icon: <ShieldCheck className="w-4 h-4 text-cyan-400" /> },
         ];
+      case "s01":
+        return [
+          { label: "DUAL SLEEP AUDIO", val: "BT", unit: "+白噪", desc: "内置白噪音助眠 · 蓝牙连手机听音乐与有声书", color: "liquid-metal-purple", icon: <Headphones className="w-4 h-4 text-indigo-400" /> },
+          { label: "FOREHEAD SENSOR", val: "S01", unit: "App", desc: "眉心心率指示灯与睡眠监测 · 专属App睡眠分析报告", color: "liquid-metal-cyan", icon: <Moon className="w-4 h-4 text-indigo-300" /> },
+          { label: "BLIND CONTROL & CERT", val: "3", unit: "键盲操", desc: "亲肤透气可调绑带 · 正面三实体键 · FCC/CE/RoHS", color: "liquid-metal-silver", icon: <ShieldCheck className="w-4 h-4 text-emerald-400" /> },
+        ];
       default: // qs40
         return [
           { label: "SLIM METALLIC BODY", val: "9.8", unit: "mm", desc: "洗练银翼金属质感 · 轻盈无感佩戴", color: "liquid-metal-silver", icon: <Watch className="w-4 h-4 text-white" /> },
@@ -921,6 +944,8 @@ export const ControlPanel: React.FC<ControlPanelProps> = ({
           : isGerman
           ? ["1,85\" AMOLED Anti-Fingerprint", "Metall- & Silikonarmband", "423+ DIY-Zifferblätter", "Zyklus, Stimmung & GloryFit", "5 ATM · 113+ Modi · BT 5.3"]
           : ["1.85\" AMOLED Anti-Huellas", "Doble Correa Metal+Silicona", "423+ Esferas DIY", "Ciclo, Ánimo y GloryFit", "5 ATM · 113+ Deportes · BT 5.3"];
+      case "s01":
+        return ["Built-In White Noise", "Bluetooth Music & Audiobooks", "Forehead HR & Sleep Sensor", "3-Button Blind Control", "Breathable Adjustable Fit"];
       default:
         return ["出海爆款", "痛点反转", "高转化", "神机实测"];
     }
@@ -942,7 +967,7 @@ export const ControlPanel: React.FC<ControlPanelProps> = ({
               <span>硬件矩阵 (Product Matrix)</span>
             </span>
             <span className="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-white/[0.08] text-white border border-white/[0.12] shadow-xs">
-              19款旗舰设备
+              20款旗舰设备
             </span>
           </div>
           <span className="text-[11.5px] text-white/50">
@@ -950,7 +975,7 @@ export const ControlPanel: React.FC<ControlPanelProps> = ({
           </span>
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 xl:grid-cols-9 gap-2.5">
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 xl:grid-cols-10 gap-2.5">
           {[
             { id: "t40" as ProductId, label: "T40", desc: "4G儿童安全表", icon: <ShieldCheck className="w-3.5 h-3.5" />, tag: "#Niños", lang: "es" as TargetLanguage },
             { id: "v18pro" as ProductId, label: "V18 PRO", desc: "折叠绿光吸尘", icon: <Wind className="w-3.5 h-3.5" />, tag: "#V18PRO", lang: "es" as TargetLanguage },
@@ -971,6 +996,7 @@ export const ControlPanel: React.FC<ControlPanelProps> = ({
             { id: "r21" as ProductId, label: "R21", desc: "零月费智能戒指", icon: <Gem className="w-3.5 h-3.5" />, tag: "#Smart Ring", lang: "en" as TargetLanguage },
             { id: "e82" as ProductId, label: "E82", desc: "AI摄像耳机", icon: <Headphones className="w-3.5 h-3.5" />, tag: "#Headphones", lang: "en" as TargetLanguage },
             { id: "cs2pro" as ProductId, label: "CS2PRO", desc: "四语AMOLED表", icon: <Watch className="w-3.5 h-3.5" />, tag: "#CS2PRO", lang: "es" as TargetLanguage },
+            { id: "s01" as ProductId, label: "S01", desc: "AI助眠眼罩", icon: <Moon className="w-3.5 h-3.5" />, tag: "#Smart Eye Mask", lang: "en" as TargetLanguage },
           ].map((prod) => {
             const isSelected = currentProductId === prod.id;
             return (

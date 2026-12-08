@@ -47,6 +47,7 @@ const CS2PRO_SPANISH_HASHTAGS = "#FOSMET #CS2PRO #reloj inteligente #ropa inteli
 const CS2PRO_GERMAN_HASHTAGS = "#FOSMET #CS2PRO #Smartwatch #Outfit #Frauengesundheit";
 const CS2PRO_FRENCH_HASHTAGS = "#FOSMET #CS2PRO #montreconnectee #tenue #sante";
 const CS2PRO_ITALIAN_HASHTAGS = "#FOSMET #CS2PRO #smartwatch #outfit #salutedonna";
+const S01_HASHTAGS = "#FOSMET #S01 #Smart Eye Mask #Healthy Living #Sleep";
 
 // Google Search Grounding tool quota circuit breaker to prevent repeated 429 errors
 let isGoogleSearchToolQuotaExceeded = true;
@@ -197,6 +198,7 @@ async function startServer() {
       const isR21 = productId === "r21";
       const isE82 = productId === "e82";
       const isCs2pro = productId === "cs2pro";
+      const isS01 = productId === "s01";
       const isV18pro = productId === "v18pro";
       const isV17max = productId === "v17max";
       const isG2 = productId === "g2";
@@ -215,10 +217,12 @@ async function startServer() {
       const isItalian = (isCs2pro || isKt80 || isI228 || isT40 || isC32pro) && language === "it";
 
       const targetBrand = isV18pro || isV17max ? "DyMona" : "FOSMET";
-      const targetModel = isCs2pro ? "CS2PRO" : isE82 ? "E82" : isR21 ? "R21" : isT40 ? "T40" : isC32pro ? "C32PRO" : isV18pro ? "V18 PRO" : isV17max ? "V17 MAX" : isFos10 ? "FOS10" : isG2 ? "G2" : isG58 ? "G58" : isI228 ? "I228" : isE09B ? "E09B" : isE09 ? "E09" : isE05 ? "E05" : isE12 ? "E12" : isKt80 ? "KT80" : isT20 ? "T20" : isQs40 ? "QS40" : "REC10";
+      const targetModel = isS01 ? "S01" : isCs2pro ? "CS2PRO" : isE82 ? "E82" : isR21 ? "R21" : isT40 ? "T40" : isC32pro ? "C32PRO" : isV18pro ? "V18 PRO" : isV17max ? "V17 MAX" : isFos10 ? "FOS10" : isG2 ? "G2" : isG58 ? "G58" : isI228 ? "I228" : isE09B ? "E09B" : isE09 ? "E09" : isE05 ? "E05" : isE12 ? "E12" : isKt80 ? "KT80" : isT20 ? "T20" : isQs40 ? "QS40" : "REC10";
 
       let defaultHashtags = REC10_HASHTAGS;
-      if (isCs2pro) {
+      if (isS01) {
+        defaultHashtags = S01_HASHTAGS;
+      } else if (isCs2pro) {
         defaultHashtags = isItalian
           ? CS2PRO_ITALIAN_HASHTAGS
           : isFrench
@@ -373,6 +377,47 @@ ${customKeyword ? `※ Required keyword to weave naturally into hooks: "${custom
         userPrompt = `Category: ${selectedCategoryDesc}
 Tone: ${tone}
 Task: Generate ${count} high-converting American English TikTok titles for FOSMET E82 ending with: ${targetHashtags}`;
+      } else if (isS01) {
+        categoryPromptMap = {
+          all_mixed: "Balanced full-scenario mix combining (1) built-in bedtime white noise + Bluetooth music & audiobooks, (2) inner forehead-center heart rate indicator LED & sleep monitoring sensor with QR-code App pairing ('S01') and detailed sleep analysis reports, (3) soft breathable skin-friendly material + adjustable elastic strap for cool, non-stuffy all-night comfort across all head sizes, and (4) front working LED, charging port & 3 intuitive physical buttons for blind lying-down control (Power: 3s hold on, short press play/pause, 5s hold off, 10s hold reset/reboot; Vol -/+: short press volume, 3s hold in music mode prev/next track), FCC/CE/RoHS certified",
+          pain_point: "Calling out racing bedtime thoughts, earbuds hurting your ears in bed, stuffy overheating eye masks, fumbling for your phone in the dark, and bulky wristwatches while sleeping",
+          efficiency: "One-mask bedtime wind-down: built-in white noise right out of the box or Bluetooth music/audiobooks, plus effortless blind 3-button tactile control while lying down",
+          gadget: "Sleek black AI Sleep Eye Mask made of soft, breathable skin-friendly fabric with an adjustable elastic strap for any head size, plus front working LED, charging port & 3 physical buttons",
+          ai_power: "Unobtrusive inner forehead-center heart rate indicator LED & sleep monitoring sensor—scan QR code for the dedicated App, connect 'S01' via Bluetooth, and check detailed sleep data & analysis reports anytime",
+          secret_hack: "US SleepTok bedside upgrade: replacing separate white noise machines, uncomfortable sleep earbuds, and wrist trackers with one lightweight all-in-one FOSMET S01",
+          question: "High-engagement US SleepTok questions (white noise vs audiobooks before bed? Do you hate sleeping with earbuds or watches? Ever tracked sleep from your forehead sensor?)",
+          spec_power: "Exact grounded hardware breakdown: soft breathable skin-friendly material, adjustable strap, built-in white noise + Bluetooth music/audiobooks, inner forehead HR LED & sleep sensor, QR App 'S01' sleep reports, 3 physical buttons (3s on, short play/pause, 5s off, 10s reset; +/- vol & 3s prev/next), FCC/CE/RoHS certified",
+        };
+
+        const selectedCategoryDesc = categoryPromptMap[category] || categoryPromptMap.all_mixed;
+
+        systemInstruction = `You are a top US TikTok Shop SleepTok & Wellness viral copywriter.
+Create high-converting American English TikTok video titles/hooks for the black AI Sleep Eye Mask "FOSMET S01".
+
+【FOSMET S01 Ground-Truth Product Brief】:
+- Brand: FOSMET | Model: S01 | Form Factor: Sleek black lightweight all-in-one AI Sleep Eye Mask combining sleep audio and unobtrusive sleep monitoring.
+- Comfort & Fit: Soft, breathable, skin-friendly material paired with an adjustable elastic strap to easily fit different head circumferences—cool, non-stuffy comfort all night long.
+- Dual-Mode Bedtime Audio: Plays built-in white noise directly before bed for instant relaxation, AND connects to your phone via Bluetooth to listen to music and audiobooks.
+- Unobtrusive Sleep Tracking & App: Built-in heart rate indicator LED and sleep monitoring sensor positioned inside at the center of the forehead. Power on, enable phone Bluetooth, scan the QR code to download the dedicated App, search & add device "S01" to pair, and view detailed sleep monitoring data and sleep analysis reports anytime.
+- Front Hardware & 3-Button Blind Tactile Controls (while lying down):
+  * Front features a working indicator LED, charging port, and 3 intuitive physical buttons.
+  * Middle Power Button: When off, long press 3s to power on. When on, short press to play/pause music, long press 5s to power off, long press 10s to reset & reboot.
+  * Side Volume "-" & "+" Buttons: When on, short press to decrease/increase volume; in music mode, long press 3s to switch to previous/next track.
+- Certifications & Quality: FCC (FC), CE, and RoHS certified (Made in China). Covers bedtime relaxation, Bluetooth listening, and daily sleep tracking in one lightweight design.
+
+【Strict Rules】:
+1. NEVER fabricate unverified specs! Do NOT invent battery life hours, heating/warm compress, eye massage, or blackout claims not listed above. Stick 100% to the ground-truth brief.
+2. Every hook MUST naturally include both "FOSMET" and "S01" in punchy, native American English (approx. 55-120 characters before hashtags).
+3. When category is "all_mixed", balance hooks evenly across sleep audio (white noise + Bluetooth music/audiobooks), unobtrusive forehead HR/sleep sensor + App reports, breathable adjustable comfort, and 3-button blind bedside controls.
+4. Every full title MUST end with these exact hashtags in exact order:
+   ${targetHashtags}
+5. Return exactly ${count} unique titles in JSON format with zero duplicates.
+6. Provide fluent, accurate Simplified Chinese translations in translationZh.
+${customKeyword ? `※ Required keyword to weave naturally into hooks: "${customKeyword}"` : ""}`;
+
+        userPrompt = `Category: ${selectedCategoryDesc}
+Tone: ${tone}
+Task: Generate ${count} high-converting American English TikTok titles for FOSMET S01 ending with: ${targetHashtags}`;
       } else if (isR21) {
         categoryPromptMap = {
           all_mixed: "Golden mix of zero monthly subscription fees ($0/mo 100% lifetime free App), ditching bulky smartwatches, 24/7 weightless wear (gym, swimming, sleep, everyday outfits), biometric decoding (heart rate, SpO2, sleep stages, stress, body temperature, women's physiological & ovulation cycle), fully waterproof jewelry-grade chassis, and 5+ days battery life",
@@ -1639,7 +1684,7 @@ ${customKeyword ? `※特別強調キーワード: 「${customKeyword}」を一�
 各タイトルは必ず「FOSMET」と「REC10」を含み、末尾は必ず「${targetHashtags}」で終わること。`;
       }
 
-      const currentLang: any = (isR21 || isE82) ? "en" : isItalian ? "it" : isFrench ? "fr" : (isCs2pro || isKt80 || isG58 || isI228 || isT40 || isV18pro || isV17max || isC32pro) ? (isGerman ? "de" : "es") : "ja";
+      const currentLang: any = (isR21 || isE82 || isS01) ? "en" : isItalian ? "it" : isFrench ? "fr" : (isCs2pro || isKt80 || isG58 || isI228 || isT40 || isV18pro || isV17max || isC32pro) ? (isGerman ? "de" : "es") : "ja";
       const holidayInfo = getHolidayById(holiday, currentLang);
 
       if (holidayInfo) {
@@ -1771,7 +1816,7 @@ ${customKeyword ? `※特別強調キーワード: 「${customKeyword}」を一�
         // Ensure brand and model in hook
         if (!hook.includes(targetBrand) || !hook.includes(targetModel)) {
           if (!hook.includes(targetBrand) && !hook.includes(targetModel)) {
-            hook = (isKt80 || isR21 || isE82 || isCs2pro) ? `【${targetBrand} ${targetModel}】 ${hook}` : `【${targetBrand} ${targetModel}】${hook}`;
+            hook = (isKt80 || isR21 || isE82 || isCs2pro || isS01) ? `【${targetBrand} ${targetModel}】 ${hook}` : `【${targetBrand} ${targetModel}】${hook}`;
           } else if (!hook.includes(targetBrand)) {
             hook = hook.replace(targetModel, `${targetBrand} ${targetModel}`);
           } else if (!hook.includes(targetModel)) {
@@ -1788,7 +1833,7 @@ ${customKeyword ? `※特別強調キーワード: 「${customKeyword}」を一�
         // Calculate dynamic viral CTR estimate score (88% - 99%)
         const hasNumber = /\d+/.test(hook);
         const hasQuestion = /[?？!！¿¡]/.test(hook);
-        const hasStrongHook = /神|激変|ヤバい|暴露|裏技|絶対|チート|secret|hack|truco|brutal|unglaublich|nie wieder|free|zero|\$0|ditch|pov|hands-free|40mm|8mp|160\+|cloud-soft|translate|incroyable|astuce|pépite|fini|zéro|amoled|423\+|113\+|5 atm|5atm|300mah|800\s*mah|gloryfit|pazzesco|imperdibile|cinturino|torcia|lampe|bambini|enfants|gnss|milanese|milanais|drainage|drenaggio/i.test(hook);
+        const hasStrongHook = /神|激変|ヤバい|暴露|裏技|絶対|チート|secret|hack|truco|brutal|unglaublich|nie wieder|free|zero|\$0|ditch|pov|hands-free|40mm|8mp|160\+|cloud-soft|translate|incroyable|astuce|pépite|fini|zéro|amoled|423\+|113\+|5 atm|5atm|300mah|800\s*mah|gloryfit|pazzesco|imperdibile|cinturino|torcia|lampe|bambini|enfants|gnss|milanese|milanais|drainage|drenaggio|white noise|sleep mask|blind|forehead|audiobook|sleeptok|fcc|rohs|breathable/i.test(hook);
         let baseCtr = 91 + (idx % 6);
         if (hasNumber) baseCtr += 2;
         if (hasQuestion) baseCtr += 1;
@@ -1800,8 +1845,8 @@ ${customKeyword ? `※特別強調キーワード: 「${customKeyword}」を一�
           productId,
           title: fullTitle,
           hook: hook || fullTitle.replace(targetHashtags, "").trim(),
-          angle: item.angle || (isE82 || isR21 ? "Viral Hook" : isItalian ? "Hook Virale IT" : isFrench ? "Hook Viral FR" : isGerman ? "Highlight" : (isCs2pro || isKt80 || isG58 || isI228 || isT40 || isV18pro || isV17max || isC32pro) ? "Destacado" : "AIおすすめ"),
-          targetAudience: item.targetAudience || (isE82 ? "US Creators, Commuters & Travelers" : isR21 ? "Fitness & Wellness Audience" : isItalian ? (isT40 ? "Genitori & Famiglie IT" : isKt80 || isC32pro ? "Outdoor & Sport IT" : isCs2pro || isI228 ? "Moda & Benessere IT" : "Community TikTok IT") : isFrench ? (isV18pro ? "Communauté CleanTok FR" : isT40 ? "Parents & Familles FR" : isKt80 || isC32pro ? "Outdoor & Trail FR" : isCs2pro || isI228 ? "Communauté Mode & Santé FR" : "Communauté TikTok FR") : isGerman ? (isT40 ? "Eltern & Familie" : "Zielgruppe") : (isCs2pro || isKt80 || isG58 || isI228 || isT40 || isV18pro || isV17max || isC32pro) ? (isT40 ? "Padres & Niños" : "Comunidad") : "ターゲット層"),
+          angle: item.angle || (isE82 || isR21 || isS01 ? "Viral Hook" : isItalian ? "Hook Virale IT" : isFrench ? "Hook Viral FR" : isGerman ? "Highlight" : (isCs2pro || isKt80 || isG58 || isI228 || isT40 || isV18pro || isV17max || isC32pro) ? "Destacado" : "AIおすすめ"),
+          targetAudience: item.targetAudience || (isS01 ? "US SleepTok, Side Sleepers & Wellness Buyers" : isE82 ? "US Creators, Commuters & Travelers" : isR21 ? "Fitness & Wellness Audience" : isItalian ? (isT40 ? "Genitori & Famiglie IT" : isKt80 || isC32pro ? "Outdoor & Sport IT" : isCs2pro || isI228 ? "Moda & Benessere IT" : "Community TikTok IT") : isFrench ? (isV18pro ? "Communauté CleanTok FR" : isT40 ? "Parents & Familles FR" : isKt80 || isC32pro ? "Outdoor & Trail FR" : isCs2pro || isI228 ? "Communauté Mode & Santé FR" : "Communauté TikTok FR") : isGerman ? (isT40 ? "Eltern & Familie" : "Zielgruppe") : (isCs2pro || isKt80 || isG58 || isI228 || isT40 || isV18pro || isV17max || isC32pro) ? (isT40 ? "Padres & Niños" : "Comunidad") : "ターゲット層"),
           translationZh: item.translationZh || "",
           charCount: fullTitle.length,
           language: currentLang,
@@ -1922,7 +1967,9 @@ ${customKeyword ? `※特別強調キーワード: 「${customKeyword}」を一�
                 ? "Pourquoi payer 500 € pour une montre GPS autonome ou craindre l'eau après la natation ?"
                 : "Marre de te casser le dos sous le canapé avec un aspirateur lourd qui laisse la poussière cachée ?")
             : language === "en"
-            ? (productId === "e82"
+            ? (productId === "s01"
+                ? "Tired of earbuds hurting your ears in bed, stuffy sleep masks, or reaching for your bright phone screen at 2 AM just to skip a track?"
+                : productId === "e82"
                 ? "Tired of juggling your phone to film bike rides, fighting language barriers abroad, or wearing tight over-ear headphones that only play music?"
                 : "Tired of bulky smartwatches hurting your wrist at night—or paying monthly subscription fees just to read your own sleep data?")
             : language === "es"
@@ -1956,7 +2003,7 @@ ${customKeyword ? `※特別強調キーワード: 「${customKeyword}」を一�
                 ? "❌ Fini les montres GPS à 500 €"
                 : "❌ Zéro mal de dos & poussière cachée")
             : language === "en"
-            ? (productId === "e82" ? "❌ Shaky Phones & Single-Use Headphones" : "❌ Bulky Watches & Monthly Fees")
+            ? (productId === "s01" ? "❌ Sore Ears, Stuffy Masks & Phone Glare" : productId === "e82" ? "❌ Shaky Phones & Single-Use Headphones" : "❌ Bulky Watches & Monthly Fees")
             : "❌ 传统方式太折磨了",
         },
         {
@@ -1990,7 +2037,9 @@ ${customKeyword ? `※特別強調キーワード: 「${customKeyword}」を一�
                 ? "FOSMET C32PRO intègre GNSS multi-satellites autonome, drainage sonique d'eau haute fréquence, boussole, baromètre 24h, altimètre, 3 boutons physiques et 100+ sports !"
                 : "Un clic et le bras 65 cm se plie : lumière verte 2.0, 50 kPa de puissance, 1,4 kg ultra-léger et seulement 60 dB !")
             : language === "en"
-            ? (productId === "e82"
+            ? (productId === "s01"
+                ? "FOSMET S01 blends soft breathable fabric, adjustable strap, built-in white noise + Bluetooth music/audiobooks, 3 blind physical buttons, and an inner forehead heart rate & sleep sensor that syncs full sleep reports to your App!"
+                : productId === "e82"
                 ? "FOSMET E82 hides a stabilized 8MP POV camera, 40mm cinema bass with dual-mic noise reduction, cloud-soft cushions, plus a built-in AI assistant for instant visual ID and 160+ language live translation."
                 : "Ultra-thin jewelry-grade fit, fully waterproof for gym and swim, 5+ days battery, plus a 100% FREE lifetime App decoding heart rate, SpO₂, sleep, stress, body temp & cycle.")
             : language === "es"
@@ -2024,7 +2073,7 @@ ${customKeyword ? `※特別強調キーワード: 「${customKeyword}」を一�
                 ? "⚡ Multi-GNSS · Drainage Sonique · Boussole & Baromètre"
                 : "⚡ Bras pliable 65 cm · Lumière Verte 2.0 · 50 kPa")
             : language === "en"
-            ? (productId === "e82" ? "⚡ Hidden 8MP POV · 160+ Lang AI · 40mm Bass" : "⚡ $0/mo Free App · 24/7 Biometrics")
+            ? (productId === "s01" ? "⚡ White Noise + BT Audio · Forehead Sleep Sensor · 3-Button Blind Control" : productId === "e82" ? "⚡ Hidden 8MP POV · 160+ Lang AI · 40mm Bass" : "⚡ $0/mo Free App · 24/7 Biometrics")
             : productId === "cs2pro"
             ? "⚡ AMOLED 1.85\" · Doble Correa · 423+ DIY · 5 ATM"
             : "⚡ 一键黑科技 真实实测",
@@ -2042,7 +2091,9 @@ ${customKeyword ? `※特別強調キーワード: 「${customKeyword}」を一�
             : language === "fr"
             ? "Clique vite sur le panier orange en bas à gauche avant la rupture de stock TikTok Shop !"
             : language === "en"
-            ? (productId === "e82"
+            ? (productId === "s01"
+                ? "Tap the orange cart in the bottom left to upgrade your bedtime routine with the FOSMET S01 AI Sleep Eye Mask!"
+                : productId === "e82"
                 ? "Tap the orange cart in the bottom left to grab your FOSMET E82 before TikTok Shop sells out!"
                 : "Tap the orange cart in the bottom left before your ring size sells out!")
             : language === "es"
@@ -2054,7 +2105,7 @@ ${customKeyword ? `※特別強調キーワード: 「${customKeyword}」を一�
             : language === "fr"
             ? "🛒 Clique sur le panier orange en bas à gauche"
             : language === "en"
-            ? (productId === "e82" ? "🛒 Tap the cart for FOSMET E82" : "🛒 Tap the cart before sizes sell out")
+            ? (productId === "s01" ? "🛒 Tap the cart for FOSMET S01" : productId === "e82" ? "🛒 Tap the cart for FOSMET E82" : "🛒 Tap the cart before sizes sell out")
             : "🛒 点击左下角小黄车 抢专属好礼",
         },
       ];
@@ -2200,6 +2251,7 @@ ${customKeyword ? `※特別強調キーワード: 「${customKeyword}」を一�
         { brand: "FOSMET", model: "R21", name: "FOSMET R21 零月费智能戒指", regex: /r21|智能戒指|smart ring/i },
         { brand: "FOSMET", model: "E82", name: "FOSMET E82 头戴式智能摄像耳机", regex: /e82|头戴式智能摄像耳机|头戴摄像耳机|云朵耳套/i },
         { brand: "FOSMET", model: "CS2PRO", name: "FOSMET CS2PRO 欧区四语时尚智能手表", regex: /cs2pro|cs2\s*pro|gloryfit/i },
+        { brand: "FOSMET", model: "S01", name: "FOSMET S01 智能睡眠眼罩", regex: /\bs01\b|智能眼罩|睡眠眼罩|助眠眼罩|sleep eye mask|白噪音眼罩/i },
       ];
 
       let activeBrand = "";
@@ -2402,6 +2454,8 @@ ${customKeyword ? `※特別強調キーワード: 「${customKeyword}」を一�
    - 集高端无线蓝牙头戴耳机、隐藏式便携防抖相机与随身AI于一体 / 极简高颜值外观与云朵般轻柔亲肤耳套全天零压迫 / 40毫米大动圈深沉低音与影院级沉浸音质＋双麦克风降噪清晰免提通话 / 机身巧妙隐藏支持视频防抖的800万像素(8MP)高清摄像头，免手持随时拍照或录平稳POV Vlog / 内置AI语音助手、拍照即时识物与超过160种语言实时翻译 / 覆盖通勤、骑行、散步、健身、户外记录与跨境旅行全场景 / 固定标签：#FOSMET #E82 #Headphones #camera #earphone。
 18. FOSMET CS2PRO（欧区 西/德/法/意四语时尚智能手表）:
    - 1.85英寸AMOLED高清屏（防指纹涂层），423+款表盘可DIY，标配金属+硅胶双表带 / 蓝牙5.3通话与社交消息提醒 / 女性生理周期预测，24小时心率/血氧/压力/情绪监测，四阶段睡眠分析（GloryFit App） / 113+运动模式，5 ATM级防水，300mAh电池，兼容Android 4.4+及iOS 9.0+ / 四语自动本土化标签（ES: #FOSMET #CS2PRO #reloj inteligente #ropa inteligente #Atuendo）。
+19. FOSMET S01（美区 黑色智能睡眠眼罩 / AI Sleep Eye Mask）:
+   - 集助眠音频与无感监测于一体的轻量化黑色智能睡眠眼罩 / 柔软透气亲肤材质＋可调节松紧绑带适配不同头围，整晚清爽不闷热 / 支持内置白噪音直接播放与蓝牙连接手机收听音乐及有声书 / 眼罩内侧眉心内置心率指示灯与睡眠监测传感器，开机后开蓝牙、扫码下载专属App并搜索添加设备“S01”即可随时查看睡眠数据监测与睡眠分析报告 / 正面配备工作指示灯、充电口与三枚实体按键支持躺卧盲操（电源键：关机长按3秒开机，开机短按播放/暂停、长按5秒关机、长按10秒重置并重启；音量“-”/“+”键：短按调音量，音乐模式长按3秒切换上一曲/下一曲） / 通过FC(FCC)、CE、RoHS认证（中国制造） / 固定标签：#FOSMET #S01 #Smart Eye Mask #Healthy Living #Sleep。
 `;
 
       const relevanceDirectives = entityMatched

@@ -182,6 +182,18 @@ export const INSPIRATION_CARDS_POOL: InspirationCard[] = [
     sampleCopy: "Un reloj para tu atuendo de oficina y tus 113+ deportes: FOSMET CS2PRO incluye doble correa metal+silicona, pantalla AMOLED 1.85\" anti-huellas, 423+ esferas DIY, llamadas Bluetooth 5.3 y 5 ATM. #FOSMET #CS2PRO #reloj inteligente #ropa inteligente #Atuendo",
     keywords: "1.85 AMOLED Anti-Fingerprint 423+ DIY Dual Strap GloryFit 5 ATM BT 5.3",
   },
+  {
+    id: "gacha_s01_1",
+    productId: "s01",
+    productName: "FOSMET S01 智能助眠监测眼罩",
+    category: "all_mixed",
+    theme: "内置白噪音＋蓝牙听书 × 眉心无感心率睡眠监测 × 亲肤透气三键躺卧盲操",
+    hookIdea: "【Stop sleeping with earbuds digging into your ears & bulky watches on your wrist】",
+    targetPainPoint: "侧睡戴耳机硌耳朵、戴手表测睡眠太笨重、半夜调音量摸黑看刺眼手机屏、普通眼罩闷热不透气",
+    sceneDescription: "柔软透气黑色 FOSMET S01 轻戴上眼，特写内侧眉心心率指示灯与睡眠传感器，长按3秒开机放内置白噪音或蓝牙听有声书，躺卧闭眼三键盲操切歌，清晨打开专属 App(搜“S01”)查看睡眠数据分析报告",
+    sampleCopy: "Ditch painful bedtime earbuds and bulky sleep trackers: FOSMET S01 fuses built-in white noise, Bluetooth music/audiobooks, forehead HR & sleep monitoring with App reports, and 3-button blind control in a cool breathable black mask. #FOSMET #S01 #Smart Eye Mask #Healthy Living #Sleep",
+    keywords: "Built-In White Noise Bluetooth Audiobooks Forehead Sleep Sensor 3-Button Blind Control FCC CE RoHS",
+  },
 ];
 
 export function getRandomInspiration(productId?: ProductId): InspirationCard {

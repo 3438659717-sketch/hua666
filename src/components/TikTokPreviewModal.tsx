@@ -51,9 +51,10 @@ export const TikTokPreviewModal: React.FC<TikTokPreviewModalProps> = ({
   if (!isOpen || !item) return null;
 
   const pid = item.productId;
-  const isE82 = pid === "e82" || item.title.includes("E82");
-  const isR21 = !isE82 && (pid === "r21" || item.title.includes("R21"));
-  const isCs2pro = !isE82 && !isR21 && (pid === "cs2pro" || item.title.includes("CS2PRO"));
+  const isS01 = pid === "s01" || item.title.includes("S01");
+  const isE82 = !isS01 && (pid === "e82" || item.title.includes("E82"));
+  const isR21 = !isS01 && !isE82 && (pid === "r21" || item.title.includes("R21"));
+  const isCs2pro = !isS01 && !isE82 && !isR21 && (pid === "cs2pro" || item.title.includes("CS2PRO"));
   const isV18pro = !isE82 && !isR21 && !isCs2pro && (pid === "v18pro" || item.title.includes("V18 PRO") || item.title.includes("V18PRO"));
   const isT40 = !isE82 && !isR21 && !isCs2pro && !isV18pro && (pid === "t40" || item.title.includes("T40"));
   const isC32pro = !isE82 && !isR21 && !isCs2pro && !isV18pro && !isT40 && (pid === "c32pro" || item.title.includes("C32PRO"));
@@ -144,6 +145,7 @@ export const TikTokPreviewModal: React.FC<TikTokPreviewModalProps> = ({
   };
 
   const getProductModelTitle = () => {
+    if (isS01) return "FOSMET S01 智能助眠监测眼罩";
     if (isE82) return "FOSMET E82 三合一头戴式智能摄像耳机";
     if (isR21) return "FOSMET R21 零月费超轻薄智能戒指";
     if (isCs2pro) return "FOSMET CS2PRO 欧区四语时尚智能手表";
@@ -369,7 +371,7 @@ export const TikTokPreviewModal: React.FC<TikTokPreviewModalProps> = ({
           <div className="relative z-10 text-white space-y-2 max-w-[80%] pb-1 mt-auto">
             <div className="flex items-center gap-2">
               <span className="text-xs font-bold text-white">
-                {isE82 || isR21 || item.language === "en"
+                {isS01 || isE82 || isR21 || item.language === "en"
                   ? "@fosmet.us"
                   : isCs2pro || isKt80 || isI228 || isT40 || isC32pro || isG58
                   ? item.language === "it"

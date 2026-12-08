@@ -84,6 +84,9 @@ export function getDefaultTagsForProduct(productId: string = "rec10", language: 
     if (language === "it") return "#FOSMET #CS2PRO #smartwatch #outfit #salutedonna";
     return "#FOSMET #CS2PRO #reloj inteligente #ropa inteligente #Atuendo";
   }
+  if (productId === "s01") {
+    return "#FOSMET #S01 #Smart Eye Mask #Healthy Living #Sleep";
+  }
   if (productId === "e82") {
     return "#FOSMET #E82 #Headphones #camera #earphone";
   }

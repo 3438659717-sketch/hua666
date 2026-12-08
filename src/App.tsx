@@ -122,6 +122,8 @@ export default function App() {
       case "qs40":
       case "e82":
         return "purple";
+      case "s01":
+        return "indigo";
       default:
         return "blue";
     }
@@ -162,6 +164,8 @@ export default function App() {
         return "text-violet-300";
       case "cs2pro":
         return "text-amber-300";
+      case "s01":
+        return "text-indigo-300";
       default:
         return "text-blue-300";
     }
@@ -187,7 +191,7 @@ export default function App() {
         } else {
           setLastAction({ type: "generate", timestamp: Date.now(), data: { count: result.titles.length } });
           const langLabel =
-            targetProd === "r21" || targetProd === "e82" || activeParams.language === "en"
+            targetProd === "r21" || targetProd === "e82" || targetProd === "s01" || activeParams.language === "en"
               ? "美式英语"
               : activeParams.language === "it"
               ? "意大利语"
@@ -278,7 +282,7 @@ export default function App() {
         productId,
         category: "all_mixed",
         language:
-          productId === "r21" || productId === "e82"
+          productId === "r21" || productId === "e82" || productId === "s01"
             ? "en"
             : productId === "v17max"
             ? "de"
@@ -419,6 +423,8 @@ export default function App() {
             : params.language === "de"
             ? "【FOSMET CS2PRO】1,85\" AMOLED Anti-Fingerprint, 423+ DIY-Zifferblätter, Metall- & Silikonarmband, BT-5.3-Calls & 5 ATM!"
             : "【FOSMET CS2PRO】Pantalla AMOLED 1.85\" anti-huellas, 423+ esferas DIY, doble correa metal+silicona, llamadas BT 5.3 y 5 ATM.";
+      } else if (currentProductId === "s01") {
+        hookText = "Can't sleep with bulky earbuds or smartwatches? FOSMET S01 combines built-in white noise, Bluetooth music, forehead HR & sleep tracking, and 3-button blind control in one breathable black eye mask.";
       }
 
       const fullTitle = currentActiveTags ? `${hookText} ${currentActiveTags}` : hookText;
@@ -578,7 +584,7 @@ export default function App() {
           <div className="flex items-center gap-2">
             <span className="font-bold text-white/90 font-mono">FOSMET Matrix</span>
             <span className="text-white/20">/</span>
-            <span>TikTok 跨境短视频高转化内容工坊 (10 大核心爆款矩阵全覆盖)</span>
+            <span>TikTok 跨境短视频高转化内容工坊 (20 款核心爆款矩阵全覆盖)</span>
           </div>
           <div className={`font-mono text-xs ${getProductColor()} select-all`}>
             {activeTags}

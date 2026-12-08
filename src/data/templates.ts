@@ -17,6 +17,7 @@ import { generateC32proAlgorithmicTitles, C32PRO_SPANISH_TAGS, C32PRO_GERMAN_TAG
 import { generateR21AlgorithmicTitles, R21_ENGLISH_TAGS } from "./r21Templates";
 import { generateE82AlgorithmicTitles, E82_ENGLISH_TAGS } from "./e82Templates";
 import { generateCs2proAlgorithmicTitles, CS2PRO_SPANISH_TAGS } from "./cs2proTemplates";
+import { generateS01AlgorithmicTitles, S01_ENGLISH_TAGS } from "./s01Templates";
 import { getChineseTranslation } from "../utils/translator";
 import { getHolidayById } from "./holidays";
 
@@ -598,6 +599,34 @@ export const PRODUCTS_CONFIG: Record<ProductId, ProductConfig> = {
       "蓝牙 5.3 通话与社交消息提醒 + 113+ 运动模式 + 5 ATM 级专业防水 + 300mAh 电池，兼容 Android 4.4+ 与 iOS 9.0+",
     ],
   },
+  s01: {
+    id: "s01",
+    brand: "FOSMET",
+    model: "S01",
+    name: "FOSMET S01",
+    japaneseType: "AI Sleep Eye Mask / 智能助眠监测眼罩",
+    shortDesc: "黑色智能睡眠眼罩（AI Sleep Eye Mask）・内置白噪音助眠 + 蓝牙连手机听音乐与有声书・内侧眉心心率指示灯与睡眠监测传感器（扫码下载App搜“S01”查看睡眠数据与分析报告）・柔软透气亲肤材质＋可调节松紧绑带・正面三枚实体按键支持躺卧盲操・通过FC(FCC)/CE/RoHS认证",
+    fixedTags: S01_ENGLISH_TAGS,
+    defaultLanguage: "en",
+    supportedLanguages: ["en"],
+    badge: "AI助眠睡眠眼罩",
+    accentColor: "#6366F1",
+    tiktokFormula: "全场景均衡混排（内置白噪音/蓝牙听音助眠 ✕ 眉心心率睡眠传感器与App分析报告 ✕ 亲肤透气可调绑带 ✕ 正面三键躺卧盲操）",
+    specs: [
+      { label: "产品定位与外观", value: "黑色轻量化一体化智能睡眠眼罩（AI Sleep Eye Mask），完整覆盖睡前放松、蓝牙听音与日常睡眠追踪" },
+      { label: "材质与佩戴体验", value: "柔软透气的亲肤材质 + 可调节松紧绑带，轻松适配不同头围，整晚清爽不闷热" },
+      { label: "双模式助眠音频", value: "睡前直接播放内置白噪音营造放松氛围，也可通过蓝牙连接手机收听音乐与有声书" },
+      { label: "无感睡眠监测", value: "眼罩内侧眉心处内置心率指示灯与睡眠监测传感器，开机连蓝牙、扫码下专属 App 搜索添加“S01”即可查看睡眠监测数据与分析报告" },
+      { label: "正面三键躺卧盲操", value: "正面配备工作指示灯、充电口及三枚实体按键——电源键：关机长按3秒开机，开机短按播放/暂停、长按5秒关机、长按10秒重置重启；音量-/+键：开机短按调音量，音乐模式长按3秒切换上/下一曲" },
+      { label: "权威认证与产地", value: "通过 FC（FCC）、CE、RoHS 等认证（中国制造）" },
+      { label: "固定标签 (美式英语)", value: "#FOSMET #S01 #Smart Eye Mask #Healthy Living #Sleep" },
+    ],
+    highlights: [
+      "内置白噪音 + 蓝牙音乐/有声书双模式助眠：躺卧不硌耳，轻松营造沉浸式睡前放松氛围",
+      "内侧眉心心率指示灯与睡眠监测传感器：开机蓝牙搜“S01”连接专属 App，随时查看睡眠数据与分析报告",
+      "柔软透气亲肤材质 + 可调节松紧绑带 + 正面三枚实体按键躺卧盲操，通过 FCC/CE/RoHS 认证安心整晚佩戴",
+    ],
+  },
 };
 
 // Highly varied Japanese TikTok formula patterns for FOSMET REC10
@@ -1098,6 +1127,8 @@ export function generateAlgorithmicTitles(
     rawResults = generateE82AlgorithmicTitles(category, customKeyword, customTags, batchSeed, language);
   } else if (productId === "cs2pro") {
     rawResults = generateCs2proAlgorithmicTitles(category, customKeyword, customTags, batchSeed, language || "es");
+  } else if (productId === "s01") {
+    rawResults = generateS01AlgorithmicTitles(category, customKeyword, customTags, batchSeed, language || "en");
   } else {
     const brand = "FOSMET";
     const model = "REC10";
@@ -1209,7 +1240,7 @@ export function generateAlgorithmicTitles(
   }
 
   const isJapaneseProduct = ["rec10", "qs40", "t20", "e12", "e05", "e09", "e09b", "g2", "fos10"].includes(productId);
-  const effectiveLang: TargetLanguage = (productId === "r21" || productId === "e82") ? "en" : isJapaneseProduct ? "ja" : (language || "es");
+  const effectiveLang: TargetLanguage = (productId === "r21" || productId === "e82" || productId === "s01") ? "en" : isJapaneseProduct ? "ja" : (language || "es");
   const holidayItem = getHolidayById(holiday, effectiveLang);
 
   // Ensure 100% of generated titles have accurate, fluent Chinese translation and festive decorators when selected

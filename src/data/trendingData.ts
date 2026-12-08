@@ -1772,6 +1772,79 @@ export const PRODUCT_RADAR_DATA: Record<ProductId, Partial<Record<TargetLanguage
       ],
     },
   },
+  s01: {
+    en: {
+      productId: "s01",
+      language: "en",
+      productName: "FOSMET S01 AI Sleep Eye Mask",
+      updatedAt: "2026-12-07T09:00:00Z",
+      hotwords: [
+        {
+          word: "Built-In White Noise + BT Audio",
+          category: "viral_buzz",
+          growthRate: "+480%",
+          heatScore: 99,
+          sampleHook: "Ditch earbuds that dig into your ears—FOSMET S01 plays built-in white noise AND Bluetooth music/audiobooks inside a soft breathable eye mask.",
+          suggestedPrompt: "Highlight side-sleeper relief with dual-mode built-in white noise and Bluetooth phone audiobooks",
+        },
+        {
+          word: "Forehead HR & Sleep Sensor",
+          category: "ai_power",
+          growthRate: "+435%",
+          heatScore: 97,
+          sampleHook: "Hate wearing a bulky smartwatch to bed? FOSMET S01 hides a heart rate LED & sleep sensor inside the forehead—pair 'S01' in the App for full sleep reports.",
+          suggestedPrompt: "Zoom in on the inner forehead heart rate indicator LED & sleep sensor syncing detailed reports to the App",
+        },
+        {
+          word: "3-Button Lying-Down Blind Control",
+          category: "gadget",
+          growthRate: "+390%",
+          heatScore: 95,
+          sampleHook: "Never blind yourself with a bright phone screen at 2 AM: 3 physical buttons on FOSMET S01 control play/pause, volume, and track skips eyes closed.",
+          suggestedPrompt: "Demo 3s hold power on, short press play/pause, +/- volume, and 3s hold next track completely eyes closed",
+        },
+        {
+          word: "Breathable Cool Adjustable Fit",
+          category: "pain_point",
+          growthRate: "+350%",
+          heatScore: 93,
+          sampleHook: "Soft breathable skin-friendly fabric + adjustable elastic strap that fits every head size without getting hot or stuffy all night.",
+          suggestedPrompt: "Show tactile softness, elastic strap adjustment, and cool non-stuffy all-night wearability",
+        },
+        {
+          word: "FCC / CE / RoHS Certified Sleep Tech",
+          category: "spec",
+          growthRate: "+290%",
+          heatScore: 90,
+          sampleHook: "Lightweight all-in-one black AI Sleep Eye Mask with FCC, CE, and RoHS certifications—covering bedtime relaxation, Bluetooth audio, and sleep tracking.",
+          suggestedPrompt: "Build trust for US TikTok Shop buyers with FCC/CE/RoHS safety certifications and clean minimalist design",
+        },
+      ],
+      hashtags: [
+        { tag: "#FOSMET", postsCount: "4.9M", growth: "+35.4%", relevance: 100, isCore: true },
+        { tag: "#S01", postsCount: "620K", growth: "+94.8%", relevance: 100, isCore: true },
+        { tag: "#Smart Eye Mask", postsCount: "18.4M", growth: "+56.2%", relevance: 100, isCore: true },
+        { tag: "#Healthy Living", postsCount: "86.5M", growth: "+28.9%", relevance: 98, isCore: true },
+        { tag: "#Sleep", postsCount: "145.0M", growth: "+34.1%", relevance: 98, isCore: true },
+        { tag: "#SleepTok", postsCount: "42.8M", growth: "+74.5%", relevance: 95, isCore: false },
+        { tag: "#WhiteNoise", postsCount: "29.6M", growth: "+48.3%", relevance: 92, isCore: false },
+      ],
+      topCompetitorAngles: [
+        {
+          competitor: "Generic $20 Bluetooth Sleep Masks (Audio Only)",
+          hookPattern: "Only play phone Bluetooth audio—no built-in white noise and zero sleep tracking",
+          viewBenchmark: "1.5M+",
+          ourCounterHook: "Regular Bluetooth masks only play music—FOSMET S01 adds built-in white noise, forehead HR & sleep monitoring with App reports, and FCC/CE/RoHS safety.",
+        },
+        {
+          competitor: "Bulky Smartwatches & Earbuds Worn to Bed",
+          hookPattern: "Hurting ears for side sleepers and heavy wrist straps disrupting deep rest",
+          viewBenchmark: "1.2M+",
+          ourCounterHook: "Replace bedtime earbuds and bulky wrist trackers with one soft breathable black mask: FOSMET S01 with 3-button blind controls.",
+        },
+      ],
+    },
+  },
 };
 
 function generateGenericRadar(productId: ProductId, productName: string): Partial<Record<TargetLanguage, CompetitorRadarData>> {

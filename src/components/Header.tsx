@@ -22,6 +22,7 @@ import {
   ShieldCheck,
   Radar,
   Gem,
+  Moon,
 } from "lucide-react";
 import { ProductId, TargetLanguage } from "../types";
 import { PRODUCTS_CONFIG } from "../data/templates";
@@ -208,12 +209,20 @@ export const Header: React.FC<HeaderProps> = ({
       activeClass: "bg-amber-500 text-black font-extrabold shadow-[0_4px_20px_rgba(245,158,11,0.5)] border-amber-300/60",
       themeColor: "text-amber-400",
     },
+    {
+      id: "s01",
+      label: "S01",
+      subLabel: "AI助眠眼罩",
+      icon: <Moon className="w-3.5 h-3.5" />,
+      activeClass: "bg-indigo-500 text-white shadow-[0_4px_20px_rgba(99,102,241,0.5)] border-indigo-300/50",
+      themeColor: "text-indigo-400",
+    },
   ];
 
   const currentNav = productNavList.find((p) => p.id === currentProductId) || productNavList[0];
 
   const getMarketLabel = () => {
-    if (currentProductId === "r21" || currentProductId === "e82" || currentLanguage === "en") {
+    if (currentProductId === "r21" || currentProductId === "e82" || currentProductId === "s01" || currentLanguage === "en") {
       return "TikTok 美区英文营销";
     }
     if (currentProductId === "cs2pro" || currentProductId === "t40" || currentProductId === "v18pro" || currentProductId === "v17max" || currentProductId === "kt80" || currentProductId === "g58" || currentProductId === "i228" || currentProductId === "c32pro") {

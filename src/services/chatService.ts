@@ -291,6 +291,40 @@ export function getProductSuggestedPrompts(
     ];
   }
 
+  // 0c. S01 AI Sleep Eye Mask (US Market)
+  if (pId.includes("s01") || model.includes("S01")) {
+    if (persona === "tiktok_strategist") {
+      return [
+        `为 ${name} 设计 3 套美区 SleepTok 15 秒爆款分镜：均衡切入内置白噪音/蓝牙听书、眉心睡眠监测与三键躺卧盲操`,
+        `如何用「告别侧睡硌耳耳机 + 笨重手表测睡眠」做高共鸣前 3 秒痛点钩子？`,
+        `针对失眠人群、倒班党与有声书爱好者，写 5 条美区高转化置顶神评与挂车话术`,
+        `如何把正面三枚实体键（3秒开机/短按暂停/5秒关机/10秒重置/音量与长按3秒切歌）拍成丝滑 ASMR 卖点？`,
+      ];
+    }
+    if (persona === "market_scout") {
+      return [
+        `调研美国 TikTok Shop「Smart Sleep Mask / SleepTok」赛道与普通蓝牙眼罩的差异化机会点`,
+        `北美失眠与健康管理人群选购智能睡眠眼罩时最在意的 3 大核心痛点（透气闷热/监测准度/安全认证）`,
+        `分析「Forehead HR & Sleep Sensor + App 报告」叠加内置白噪音对客单价与转化率的拉升作用`,
+        `如何借 FCC、CE、RoHS 认证背书打消美区消费者对贴面电子助眠产品的安全顾虑？`,
+      ];
+    }
+    if (persona === "localization_master") {
+      return [
+        `把 ${name} 的「内置白噪音 + 蓝牙听书 + 眉心无感监测 + 三键盲操」改写成 5 句地道美式英语 SleepTok 钩子`,
+        `美式英语中表达「清爽不闷热亲肤材质 / 躺卧闭眼盲操 / 醒来看 App 睡眠报告」最自然的 UGC 说法`,
+        `如何用舒缓、不推销的美国夜猫子/养生博主口吻介绍扫码下 App 搜索“S01”配对流程？`,
+        `优化 S01 的美区短视频屏幕花字（Text Overlay）与评论区投票互动文案`,
+      ];
+    }
+    return [
+      `用 FABE 模型深度拆解 ${name} 的内置白噪音、蓝牙听音、眉心心率睡眠传感器与 App 分析报告`,
+      `完整梳理 ${name} 正面三枚实体按键逻辑（电源键 3s/短按/5s/10s 与音量键短按/3s 切歌）及配对步骤`,
+      `对比普通蓝牙眼罩与智能手表测睡眠，讲清 ${name}「柔软透气可调绑带 + 无感眉心监测」的工程优势`,
+      `面向北美睡眠测评与养生博主，整理一份涵盖 FCC/CE/RoHS 认证与全场景体验的测评要点`,
+    ];
+  }
+
   // 0. T40 Children's Smart Watch
   if (pId.includes("t40") || model.includes("T40")) {
     if (persona === "tiktok_strategist") {

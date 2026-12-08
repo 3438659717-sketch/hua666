@@ -47,6 +47,7 @@ export type TargetCategory =
   | "smart_ring_r21"
   | "smart_headphones_e82"
   | "smartwatch_cs2pro"
+  | "sleep_mask_s01"
   | "general_help";
 
 export type UserIntent =
@@ -119,6 +120,7 @@ export function detectQueryCategory(
   const hasE82 = q.includes("e82") || q.includes("头戴式智能摄像耳机") || q.includes("头戴摄像耳机") || q.includes("云朵耳套") || q.includes("40mm") || q.includes("160种语言");
   const hasR21 = q.includes("r21") || q.includes("智能戒指") || q.includes("smart ring") || q.includes("零月费");
   const hasCs2pro = q.includes("cs2pro") || q.includes("cs2 pro") || q.includes("gloryfit") || q.includes("423+") || q.includes("113+运动");
+  const hasS01 = /\bs01\b/.test(q) || q.includes("智能眼罩") || q.includes("睡眠眼罩") || q.includes("助眠眼罩") || q.includes("sleep eye mask") || q.includes("白噪音眼罩");
   const hasGlasses = q.includes("e05") || q.includes("e09") || q.includes("e09b") || q.includes("半框") || q.includes("半框眼镜") || q.includes("电致变色") || q.includes("变色眼镜") || q.includes("拍摄眼镜");
   const hasFashion = q.includes("g58") || q.includes("g2") || q.includes("fos10") || q.includes("i228") || q.includes("女表") || q.includes("女性手表");
 
@@ -172,6 +174,7 @@ export function detectQueryCategory(
   if (hasKt80) return "smartwatch_kt80";
   if (hasE82) return "smart_headphones_e82";
   if (hasCs2pro) return "smartwatch_cs2pro";
+  if (hasS01) return "sleep_mask_s01";
   if (hasE12) return "camera_earphone";
   if (hasR21) return "smart_ring_r21";
   if (hasGlasses) return "smart_glasses";
@@ -183,6 +186,7 @@ export function detectQueryCategory(
   if (ctx && ctx.id && ctx.id !== "all" && !ctx.isUniversalMode) {
     const cid = (ctx.id || "").toLowerCase();
     if (cid.includes("cs2pro")) return "smartwatch_cs2pro";
+    if (cid.includes("s01")) return "sleep_mask_s01";
     if (cid.includes("e82")) return "smart_headphones_e82";
     if (cid.includes("r21")) return "smart_ring_r21";
     if (cid.includes("e09b") || cid.includes("e09") || cid.includes("e05")) return "smart_glasses";
@@ -255,6 +259,7 @@ export function detectQueryCategory(
       if (histText.includes("e05") || histText.includes("e09") || histText.includes("e09b") || histText.includes("半框") || histText.includes("变色眼镜") || histText.includes("拍摄眼镜")) return "smart_glasses";
       if (histText.includes("e82") || histText.includes("头戴式智能摄像耳机") || histText.includes("云朵耳套")) return "smart_headphones_e82";
       if (histText.includes("cs2pro") || histText.includes("gloryfit")) return "smartwatch_cs2pro";
+      if (/\bs01\b/.test(histText) || histText.includes("睡眠眼罩") || histText.includes("助眠眼罩") || histText.includes("智能眼罩")) return "sleep_mask_s01";
       if (histText.includes("r21") || histText.includes("智能戒指") || histText.includes("smart ring")) return "smart_ring_r21";
       if (histText.includes("g58") || histText.includes("g2") || histText.includes("女表")) return "smartwatch_fashion";
     }
@@ -263,6 +268,7 @@ export function detectQueryCategory(
   // 10. If the user explicitly asks about hardware specs / battery / suction without naming a product, bind to current screen context ONLY if query explicitly asks for specs
   if (q.includes("吸力") || q.includes("续航") || q.includes("电池") || q.includes("防水") || q.includes("参数") || q.includes("尺寸") || q.includes("重量")) {
     if (c.includes("cs2pro")) return "smartwatch_cs2pro";
+    if (c.includes("s01")) return "sleep_mask_s01";
     if (c.includes("e82")) return "smart_headphones_e82";
     if (c.includes("r21")) return "smart_ring_r21";
     if (c.includes("t40")) return "smartwatch_t40";
@@ -477,6 +483,16 @@ export function generateOfflineKnowledgeReply(options: OfflineReplyOptions): {
       return { text, groundingSources };
     }
 
+    if (activePid.includes("s01")) {
+      const text = `### 🌙 FOSMET S01 智能睡眠眼罩 (AI Sleep Eye Mask) · 美区 TikTok 爆款策略
+
+针对你的咨询：**「${userQuery}」**：
+- **前 3 秒钩子**：“Ditch painful earbuds in bed—this breathable FOSMET S01 AI Sleep Eye Mask plays built-in white noise or Bluetooth audiobooks AND tracks your sleep from your forehead!”
+- **全场景均衡卖点**：① 睡前内置白噪音放松＋蓝牙连接手机听音乐与有声书；② 眼罩内侧眉心内置心率指示灯与睡眠监测传感器，开机开蓝牙、扫码下载专属 App 搜索添加设备“S01”即可随时查看睡眠监测数据与分析报告；③ 柔软透气亲肤材质＋可调节松紧绑带适配不同头围，整晚清爽不闷热；④ 正面工作指示灯、充电口与 3 枚实体按键支持躺卧盲操（电源键 3s 开机 / 短按播放暂停 / 5s 关机 / 10s 重置重启；音量 -/+ 短按调音量 / 音乐模式长按 3s 上一曲下一曲）；⑤ 通过 FC、CE、RoHS 认证（中国制造）。
+- **固定标签**：\`#FOSMET #S01 #Smart Eye Mask #Healthy Living #Sleep\``;
+      return { text, groundingSources };
+    }
+
     if (activePid.includes("r21")) {
       const text = `### 💍 FOSMET R21 超轻薄零月费智能戒指 · 美区 TikTok 爆款策略
 
@@ -626,7 +642,8 @@ TikTok 算法的核心生命线在于**前 3 秒留存率与完播率**。针对
 11. **FOSMET E05（4 档指尖电致变色智能音频眼镜）**：4 档指尖滑动电致变色镜片（室内透明/室外墨镜 1 秒切换） / ENC 双麦降噪 / 8 小时听歌续航。
 12. **FOSMET E09（40g 极轻防蓝光 POV 拍摄眼镜）**：仅重 40g / SONY 800万摄像头 1080P 录像 / 一键拍摄日常 Vlog。
 13. **FOSMET E09B（45g 半框极轻 AI 识物与多语翻译拍摄眼镜）**：经典半框轻奢设计 / 仅重 45g / SONY 800万摄像头 1080P 录像 / AI 拍照识物 / 实时多语同传翻译 / 开放式双扬声器。
-14. **FOSMET E82（美区三合一头戴式智能摄像耳机）**：极简高颜值与云朵亲肤耳套全天无压迫 / 40mm 大动圈影院级深沉低音＋双麦降噪免提通话 / 隐藏式防抖 800 万像素 POV 摄像头 / 内置 AI 语音助手＋拍照即时识物＋160+ 种语言实时翻译，全面覆盖通勤、骑行、散步、健身、户外记录与跨境旅行。`;
+14. **FOSMET E82（美区三合一头戴式智能摄像耳机）**：极简高颜值与云朵亲肤耳套全天无压迫 / 40mm 大动圈影院级深沉低音＋双麦降噪免提通话 / 隐藏式防抖 800 万像素 POV 摄像头 / 内置 AI 语音助手＋拍照即时识物＋160+ 种语言实时翻译，全面覆盖通勤、骑行、散步、健身、户外记录与跨境旅行。
+15. **FOSMET S01（美区黑色智能睡眠眼罩 / AI Sleep Eye Mask）**：柔软透气亲肤材质＋可调节松紧绑带整晚清爽不闷热 / 睡前内置白噪音＋蓝牙连手机听音乐与有声书 / 内侧眉心心率指示灯与睡眠监测传感器＋扫码专属 App 搜索“S01”查看睡眠分析报告 / 正面 3 枚实体按键支持躺卧盲操 / 通过 FC、CE、RoHS 认证（中国制造）。`;
     return { text, groundingSources };
   }
 
@@ -903,6 +920,25 @@ TikTok 算法的核心生命线在于**前 3 秒留存率与完播率**。针对
   - 🇩🇪 德语：\`#FOSMET #CS2PRO #Smartwatch #Outfit #Frauengesundheit\`
   - 🇫🇷 法语：\`#FOSMET #CS2PRO #montreconnectee #tenue #sante\`
   - 🇮🇹 意语：\`#FOSMET #CS2PRO #smartwatch #outfit #salutedonna\``;
+    return { text, groundingSources };
+  }
+
+  // 15A. SPECIFIC PRODUCT: FOSMET S01 (US AI Sleep Eye Mask)
+  if (targetCategory === "sleep_mask_s01") {
+    const text = `### 🌙 FOSMET S01 黑色智能睡眠眼罩 (AI Sleep Eye Mask) 全维出海方案
+
+针对你的问题：**「${userQuery}」**：
+
+- ⚡ **核心卖点与实机规格**：
+  - **亲肤透气舒适佩戴**：采用柔软透气的亲肤材质并搭配可调节松紧绑带，轻松适配不同头围，整晚清爽不闷热。
+  - **双模助眠音频**：既支持睡前直接播放内置白噪音营造放松氛围，也可通过蓝牙连接手机收听音乐与有声书。
+  - **眉心无感监测与 App 报告**：眼罩内侧眉心处内置心率指示灯与睡眠监测传感器；开机后打开手机蓝牙，扫码下载专属 App 并搜索添加设备 **“S01”** 即可智能连接，随时查看具体睡眠数据监测与睡眠数据分析报告。
+  - **正面三键躺卧盲操**：正面配备工作指示灯、充电口与三枚直观实体按键——
+    - **中间电源键**：关机长按 **3 秒** 开机；开机短按播放/暂停音乐，长按 **5 秒** 关机，长按 **10 秒** 重置并重启设备；
+    - **两侧音量“-”/“+”键**：开机短按减小/增大音量；音乐模式下长按 **3 秒** 分别切换上一曲/下一曲。
+  - **合规认证与定位**：通过 **FC (FCC)、CE、RoHS** 认证（中国制造），轻量化一体化设计完整覆盖睡前放松、蓝牙听音与日常睡眠追踪需求。
+- 🎯 **美区定位（美式英语）**：全场景均衡混排（助眠白噪音/有声书 + 眉心无感监测 + 亲肤透气 + 三键躺卧盲操），切中美区 SleepTok 与助眠健康赛道。
+- 🏷️ **固定标签**：\`#FOSMET #S01 #Smart Eye Mask #Healthy Living #Sleep\``;
     return { text, groundingSources };
   }
 

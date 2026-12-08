@@ -288,6 +288,19 @@ const InteractiveAtmosphereComponent: React.FC<InteractiveAtmosphereProps> = ({
           stream2: "linear-gradient(240deg, rgba(20, 184, 166, 0.10) 0%, rgba(147, 51, 234, 0.06) 60%, transparent 85%)",
           glowGlow: "#14b8a6",
         };
+      case "indigo": // S01 Midnight Sleep Tech
+        return {
+          primarySpot: "rgba(99, 102, 241, 0.16)",
+          secondarySpot: "rgba(129, 140, 248, 0.11)",
+          ringCore: "rgba(99, 102, 241, 0.52)",
+          ringOuter: "rgba(165, 180, 252, 0.28)",
+          particles: ["#818cf8", "#a5b4fc", "#6366f1", "#ffffff", "#c7d2fe"],
+          nebula1: "rgba(99, 102, 241, 0.09)",
+          nebula2: "rgba(67, 56, 202, 0.07)",
+          stream1: "linear-gradient(120deg, rgba(99, 102, 241, 0.14) 0%, rgba(129, 140, 248, 0.09) 50%, transparent 80%)",
+          stream2: "linear-gradient(240deg, rgba(79, 70, 229, 0.11) 0%, rgba(56, 189, 248, 0.07) 60%, transparent 85%)",
+          glowGlow: "#6366f1",
+        };
       default: // REC10
         return {
           primarySpot: "rgba(96, 165, 250, 0.14)",

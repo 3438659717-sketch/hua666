@@ -23,6 +23,7 @@ import {
   MessageSquareQuote,
   Share2,
   Gem,
+  Moon,
 } from "lucide-react";
 import { PRODUCTS_CONFIG } from "../data/templates";
 import { ProductId } from "../types";
@@ -105,6 +106,8 @@ export const ProductCheatsheetModal: React.FC<ProductCheatsheetModalProps> = ({
         return <Watch className="w-4 h-4" />;
       case "r21":
         return <Gem className="w-4 h-4" />;
+      case "s01":
+        return <Moon className="w-4 h-4" />;
       default:
         return <Mic className="w-4 h-4" />;
     }
@@ -130,6 +133,7 @@ export const ProductCheatsheetModal: React.FC<ProductCheatsheetModalProps> = ({
     "r21",
     "e82",
     "cs2pro",
+    "s01",
   ];
 
   // Dynamic Storyboards per product
@@ -227,7 +231,7 @@ export const ProductCheatsheetModal: React.FC<ProductCheatsheetModalProps> = ({
                 </span>
               </div>
               <p className="text-xs text-white/50 mt-0.5">
-                {selectedProductId === "r21" || selectedProductId === "e82"
+                {selectedProductId === "r21" || selectedProductId === "e82" || selectedProductId === "s01"
                   ? "TikTok 美区英语出海营销爆款全维武器库 (分镜/对比/规格/神评)"
                   : isG58 || isKt80 || selectedProductId === "cs2pro" || selectedProductId === "c32pro" || selectedProductId === "t40" || selectedProductId === "i228" || selectedProductId === "v18pro" || selectedProductId === "v17max"
                   ? "TikTok 欧美/拉美出海营销爆款全维武器库 (分镜/对比/规格/神评)"
