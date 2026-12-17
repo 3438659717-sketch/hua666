@@ -325,6 +325,40 @@ export function getProductSuggestedPrompts(
     ];
   }
 
+  // 0d. HM10 Japan Outdoor Dual-Band GPS Smartwatch (X2Pro)
+  if (pId.includes("hm10") || model.includes("HM10")) {
+    if (persona === "tiktok_strategist") {
+      return [
+        `为 ${name} 设计 3 套日区硬核实测神性价比 15 秒爆款分镜：均衡切入 L1+L5 双频离线地图、500mAh 12天续航与本地音乐直连耳机`,
+        `如何用「无信号深山也能看离线地图+GPX轨迹+气压高度计+地磁罗盘」做出前 3 秒参数暴击钩子？`,
+        `针对日本登山、越野跑与马拉松人群，写 5 条高转化置顶神评（含 5ATM 游泳合规说明，提醒禁热水澡/桑拿/潜水）`,
+        `如何拍出「三颗物理按键盲操（右上SOS/右下自定义/左下运动与秒表）+ 49.5mm 钛岩灰金属表圈」的高质感实测镜头？`,
+      ];
+    }
+    if (persona === "market_scout") {
+      return [
+        `调研日本 TikTok 与 Amazon/乐天户外 GPS 智能手表（对比 Garmin / Amazfit / Coros 等数万日元竞品）的神コスパ破局点`,
+        `日本登山客、トレラン越野跑者与露营党选购户外手表时最看重的 3 大痛点（离线地图/GPX/12天续航）`,
+        `分析「L1+L5 双频 GPS + 2Gb 本地音乐直连耳机脱手机跑步」在日区数码实测赛道的完播与种草潜力`,
+        `拆解 GloryFitPro 生态、LINE/Instagram 通知与 28 国表端语言（含原生日语）对日本买家的转化加成`,
+      ];
+    }
+    if (persona === "localization_master") {
+      return [
+        `把 ${name} 的「L1+L5 双频离线地图 + 500mAh 12天续航 + VO2max 赛维 P08 算法 + 本地音乐直连」改写成 5 句硬核实测风日语标题`,
+        `日语户外数码博主常说的「ガチ検証 / 価格破壊 / 神コスパ / 圏外でも安心 / 手ぶらラン」怎么用最自然？`,
+        `如何用地道严谨的日语说明 5ATM 防水适用范围（日常防水与游泳OK，明确标注不可用于温泉/热水澡/桑拿/潜水）？`,
+        `优化 HM10 的日区短视频屏幕花字（テロップ）与高互动评论区提问文案`,
+      ];
+    }
+    return [
+      `用 FABE 模型深度拆解 ${name}（X2Pro）的 ATS3085S 主控、芯宇物 L1+L5 双频 GPS、歌尔气压计与美新地磁罗盘`,
+      `完整梳理 ${name} 的三颗物理按键映射、1.43" 466×466 AMOLED 屏幕、500mAh 12天续航与 5ATM 防水边界`,
+      `深度讲解 LSM6DS0W 六轴 + 赛维 P08 运动算法（VO2max/有氧无氧训练负荷/恢复时间）及 VC9213A 活体心率红光红外血氧`,
+      `面向日本户外数码实测博主，整理一份涵盖离线地图/GPX导入、本地音乐直连耳机与离腕锁屏密码的实测 QA 清单`,
+    ];
+  }
+
   // 0. T40 Children's Smart Watch
   if (pId.includes("t40") || model.includes("T40")) {
     if (persona === "tiktok_strategist") {
@@ -493,8 +527,8 @@ export function getProductSuggestedPrompts(
     ];
   }
 
-  // 4. Fashion Smartwatch (g58, g2, i228, fos10)
-  if (pId.includes("g58") || pId.includes("g2") || pId.includes("i228") || pId.includes("fos10")) {
+  // 4. Fashion Smartwatch (g58, i109, g2, i228, fos10)
+  if (pId.includes("g58") || pId.includes("i109") || pId.includes("g2") || pId.includes("i228") || pId.includes("fos10")) {
     if (persona === "tiktok_strategist") {
       return [
         `为 ${name} 设计 3 套突出女性优雅穿搭与生理周期关怀的 15 秒 TikTok 分镜`,

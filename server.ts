@@ -19,6 +19,8 @@ const KT80_FRENCH_HASHTAGS = "#FOSMET #KT80 #montreconnectee #outdoor #survie";
 const KT80_ITALIAN_HASHTAGS = "#FOSMET #KT80 #smartwatch #outdoor #torciaLED";
 const G58_SPANISH_HASHTAGS = "#FOSMET #G58 #reloj inteligente #Atuendo #Salud de la mujer";
 const G58_GERMAN_HASHTAGS = "#FOSMET #G58 #Smartwatch #Outfit #Frauengesundheit";
+const I109_SPANISH_HASHTAGS = "#FOSMET #I109 #reloj inteligente #Atuendo #Salud de la mujer";
+const I109_GERMAN_HASHTAGS = "#FOSMET #I109 #Smartwatch #Outfit #Frauengesundheit";
 const I228_SPANISH_HASHTAGS = "#FOSMET #I228 #Salud de la mujer #Atuendo #reloj inteligente";
 const I228_GERMAN_HASHTAGS = "#FOSMET #I228 #Frauengesundheit #Outfit #Smartwatch";
 const I228_FRENCH_HASHTAGS = "#FOSMET #I228 #santefemme #tenue #montreconnectee";
@@ -48,6 +50,7 @@ const CS2PRO_GERMAN_HASHTAGS = "#FOSMET #CS2PRO #Smartwatch #Outfit #Frauengesun
 const CS2PRO_FRENCH_HASHTAGS = "#FOSMET #CS2PRO #montreconnectee #tenue #sante";
 const CS2PRO_ITALIAN_HASHTAGS = "#FOSMET #CS2PRO #smartwatch #outfit #salutedonna";
 const S01_HASHTAGS = "#FOSMET #S01 #Smart Eye Mask #Healthy Living #Sleep";
+const HM10_HASHTAGS = "#FOSMET #HM10 #スマートウォッチ #アウトドア用品 #アウトドアスポーツ";
 
 // Google Search Grounding tool quota circuit breaker to prevent repeated 429 errors
 let isGoogleSearchToolQuotaExceeded = true;
@@ -199,6 +202,7 @@ async function startServer() {
       const isE82 = productId === "e82";
       const isCs2pro = productId === "cs2pro";
       const isS01 = productId === "s01";
+      const isHm10 = productId === "hm10";
       const isV18pro = productId === "v18pro";
       const isV17max = productId === "v17max";
       const isG2 = productId === "g2";
@@ -207,20 +211,23 @@ async function startServer() {
       const isT20 = productId === "t20";
       const isKt80 = productId === "kt80";
       const isG58 = productId === "g58";
+      const isI109 = productId === "i109";
       const isI228 = productId === "i228";
       const isE12 = productId === "e12";
       const isE05 = productId === "e05";
       const isE09 = productId === "e09";
       const isE09B = productId === "e09b";
-      const isGerman = (isCs2pro || isKt80 || isG58 || isI228 || isV18pro || isV17max || isT40 || isC32pro) && (language === "de" || (isV17max && language !== "es"));
+      const isGerman = (isCs2pro || isKt80 || isG58 || isI109 || isI228 || isV18pro || isV17max || isT40 || isC32pro) && (language === "de" || (isV17max && language !== "es"));
       const isFrench = (isV18pro || isCs2pro || isKt80 || isI228 || isT40 || isC32pro) && language === "fr";
       const isItalian = (isCs2pro || isKt80 || isI228 || isT40 || isC32pro) && language === "it";
 
       const targetBrand = isV18pro || isV17max ? "DyMona" : "FOSMET";
-      const targetModel = isS01 ? "S01" : isCs2pro ? "CS2PRO" : isE82 ? "E82" : isR21 ? "R21" : isT40 ? "T40" : isC32pro ? "C32PRO" : isV18pro ? "V18 PRO" : isV17max ? "V17 MAX" : isFos10 ? "FOS10" : isG2 ? "G2" : isG58 ? "G58" : isI228 ? "I228" : isE09B ? "E09B" : isE09 ? "E09" : isE05 ? "E05" : isE12 ? "E12" : isKt80 ? "KT80" : isT20 ? "T20" : isQs40 ? "QS40" : "REC10";
+      const targetModel = isHm10 ? "HM10" : isS01 ? "S01" : isCs2pro ? "CS2PRO" : isE82 ? "E82" : isR21 ? "R21" : isT40 ? "T40" : isC32pro ? "C32PRO" : isV18pro ? "V18 PRO" : isV17max ? "V17 MAX" : isFos10 ? "FOS10" : isG2 ? "G2" : isG58 ? "G58" : isI109 ? "I109" : isI228 ? "I228" : isE09B ? "E09B" : isE09 ? "E09" : isE05 ? "E05" : isE12 ? "E12" : isKt80 ? "KT80" : isT20 ? "T20" : isQs40 ? "QS40" : "REC10";
 
       let defaultHashtags = REC10_HASHTAGS;
-      if (isS01) {
+      if (isHm10) {
+        defaultHashtags = HM10_HASHTAGS;
+      } else if (isS01) {
         defaultHashtags = S01_HASHTAGS;
       } else if (isCs2pro) {
         defaultHashtags = isItalian
@@ -268,6 +275,8 @@ async function startServer() {
           : I228_SPANISH_HASHTAGS;
       } else if (isG58) {
         defaultHashtags = isGerman ? G58_GERMAN_HASHTAGS : G58_SPANISH_HASHTAGS;
+      } else if (isI109) {
+        defaultHashtags = isGerman ? I109_GERMAN_HASHTAGS : I109_SPANISH_HASHTAGS;
       } else if (isE09 || isE09B) {
         defaultHashtags = E09_HASHTAGS;
       } else if (isE05) {
@@ -418,6 +427,45 @@ ${customKeyword ? `※ Required keyword to weave naturally into hooks: "${custom
         userPrompt = `Category: ${selectedCategoryDesc}
 Tone: ${tone}
 Task: Generate ${count} high-converting American English TikTok titles for FOSMET S01 ending with: ${targetHashtags}`;
+      } else if (isHm10) {
+        categoryPromptMap = {
+          all_mixed: "全能アウトドア均衡ミックス：①芯宇物L1+L5デュアルGPS・オフライン地図・GPXルート導入・気圧高度計・電子コンパス、②500mAh最大12日駆動＆5ATM日常/水泳防水（温水シャワー・サウナ・潜水不可）、③100+種運動・自動認識・VO2max/有酸素無酸素効果/負荷/回復時間＆生体心拍/赤・赤外血中酸素/睡眠ステージ、④1.43インチ466×466 AMOLED・49.5mmガンメタルベゼル・物理3ボタン(SOS/運動/タイマー)・2Gbローカル音楽のBluetoothイヤホン直結再生・Bluetooth通話/LINE通知・離腕ロック",
+          pain_point: "【硬核実測×価格破壊】圏外の登山道で迷う不安、毎日充電のストレス、数万〜十万円する高級GPS時計への不満をFOSMET HM10のガチ実測スペックで撃破",
+          gadget: "【49.5mmチタン岩灰質感×物理3ボタン】錆色/銀灰金属質感ベゼル(49.5mm/13.7mm/76g)・22mmシリコンバンド・1.43インチ466×466 AMOLED(常時表示AOD/覆い消灯/10種文字盤+DIY)・物理3ボタン（右上SOS/右下カスタム＆タイマー/左下運動＆ストップウォッチ）",
+          spec_power: "【L1+L5デュアルGPS×オフライン地図＆気圧コンパス】ATS3085S＋2Gbメモリ＋BLE5.3/BT5.0、L1+L5デュアルGPS(CC0258B)、オフライン地域地図・GPXルート・星暦更新、Goertek SPL07-003気圧高度計＆MEMSIC MMC5603NJ電子コンパス",
+          efficiency: "【100+種運動×VO2max＆5ATM水泳】6軸センサー(LSM6DS0W)＋P08アルゴリズムでランニング・登山・トレラン・自転車・水泳・マラソン・ゴルフ等100+種対応、自動認識、VO2max・有酸素/無酸素効果・負荷・回復時間・心拍ゾーン、5ATM水泳防水（温水/サウナ/潜水不可）",
+          ai_power: "【生体心拍＆赤・赤外血中酸素×24時間健康管理】VC9213A+VP60A5+2*LED生体心拍＆赤/赤外SpO2、24h心拍トレンド、睡眠ステージ（深睡/浅睡/覚醒回数）、ストレス、呼吸トレ、女性健康、GloryFitPro連携",
+          secret_hack: "【2Gbローカル音楽直結×脱スマホ神コスパ】時計本体に音楽保存してBluetoothイヤホンへ直結再生、1507防水スピーカー＆MEMSマイクでBluetooth通話・LINE/Instagram通知・録音・音声アシスタント・SOS・離腕パスワードロック完備",
+          question: "【日本アウトドア層コミュニティ質問】登山・トレランで必須なのはオフライン地図＋GPX？500mAh最大12日？それとも脱スマホのローカル音楽再生？コメント欄でガチ投票を誘発",
+        };
+
+        const selectedCategoryDesc = categoryPromptMap[category] || categoryPromptMap.all_mixed;
+
+        systemInstruction = `あなたは日本市場（TikTok Japan）トップクラスのガジェット・アウトドアギア専門ショート動画コピーライターです。
+メンズ向けアウトドアGPSスマートウォッチ「FOSMET HM10」（仕様書コード X2Pro）のために、「硬核実測×神コスパ（スペック分解×価格破壊）」トーンの自然な日本語TikTokタイトル/フックを作成してください。
+
+【FOSMET HM10 正確な公式スペック（厳守）】:
+- ブランド：FOSMET ｜ モデル：HM10（内部コード X2Pro）
+- デザイン＆サイズ：錆色/銀灰色の金属質感ベゼル＋複合素材ボディ、径49.5mm・厚さ13.7mm（心拍突起除く）・正味重量76g（梱包総重量198.5g、箱165×95×33mm）、22mm幅・全長270.5mmシリコンベルト。同梱品：本体・2PIN磁気充電ケーブル・多言語説明書。
+- 物理3ボタン：右上（電源ON/OFF・点灯・文字盤戻り・長押しSOS）、右下（短押しカスタム・長押しタイマー）、左下（短押し運動リスト・長押しストップウォッチ）。
+- ディスプレイ：1.43インチAMOLED丸型高精細タッチ画面（466×466）、手首上げ点灯、輝度/点灯時間調整、常時表示（AOD）、覆い消灯。内蔵10種文字盤＋アプリ配信＆カスタム文字盤。
+- 独立ナビ＆チップ：ATS3085S＋2Gbメモリ＋BLE5.3/BT5.0デュアルBluetooth。芯宇物L1+L5デュアルバンド独立GPS（CC0258B）内蔵、オフライン地域地図事前ダウンロード、GPXルート取込ナビ、星暦データ更新対応。Goertek SPL07-003気圧高度計＆MEMSIC MMC5603NJ地磁気電子コンパス搭載でスマホ圏外でもルートと標高変化を独立記録。
+- スポーツ＆ヘルス：LSM6DS0W 6軸センサー＋P08運動アルゴリズム、ランニング・登山・トレラン・自転車・水泳・マラソン・ゴルフなど100+種運動モード＆自動運動認識、VO2max（最大酸素摂取量）・有酸素/無酸素トレーニング効果・トレーニング負荷・回復時間・心拍ゾーン算出。VC9213A+VP60A5+2*LED生体心拍＆赤/赤外線血中酸素センサー、24h心拍トレンド、SpO2、睡眠ステージ（深睡/浅睡/覚醒回数）、ストレス、呼吸トレーニング、女性健康、アクティブ指標。
+- バッテリー＆防水：500mAhリチウムポリマー電池、2PIN磁気充電、典型使用最大12日間。5ATM防水（日常防水・水泳対応。※温水シャワー・サウナ・潜水には使用不可）。
+- システム＆日常機能：iOS 9.0+ / Android 9.0+対応、専用アプリ「GloryFitPro」、時計UI 28言語（日本語対応）/アプリ16言語。1507防水スピーカー＆MEMSマイク内蔵、Bluetooth通話（ダイヤル/連絡先/履歴/着信拒否）、LINE/WeChat/SMS/Instagram通知、ローカル音楽保存＆Bluetoothイヤホン直結独立再生、録音、音声アシスタント、SOS緊急発信、離腕ロックパスワード、天気、世界時計、カレンダー、電卓、アラーム、ストップウォッチ、タイマー、スマホ探索、おやすみモード、省電力モード。
+
+【厳守ルール】:
+1. 仕様書に記載のない架空スペックを絶対に捏造しないこと（特に防水は5ATM日常・水泳対応のみとし、温水・サウナ・潜水・ダイビング対応とは絶対に書かないこと）。
+2. 全フックに必ず「FOSMET」と「HM10」を自然に組み込み、硬核実測・スペック分解・神コスパの口調で45〜95文字の引きの強い日本語にすること。
+3. 「all_mixed」時は、ナビ（L1+L5/オフライン地図/GPX/気圧コンパス）、バッテリー＆防水（500mAh最大12日/5ATM）、運動＆健康（100+種/VO2max/生体心拍SpO2）、AMOLED＆ローカル音楽・物理3ボタンをバランスよく混在させること。
+4. 全タイトルの末尾は必ず以下の5タグを完全一致の順番で付けること：
+   ${targetHashtags}
+5. 重複ゼロでちょうど${count}件をJSON形式で返し、自然で正確な簡体字中国語訳（translationZh）を付けること。
+${customKeyword ? `※ フックに自然に盛り込む必須キーワード：「${customKeyword}」` : ""}`;
+
+        userPrompt = `カテゴリ：${selectedCategoryDesc}
+トーン：${tone}（硬核実測×神コスパ）
+タスク：FOSMET HM10向けに、末尾が「${targetHashtags}」で終わる高CTRの日本語TikTokタイトルを${count}件生成してください。`;
       } else if (isR21) {
         categoryPromptMap = {
           all_mixed: "Golden mix of zero monthly subscription fees ($0/mo 100% lifetime free App), ditching bulky smartwatches, 24/7 weightless wear (gym, swimming, sleep, everyday outfits), biometric decoding (heart rate, SpO2, sleep stages, stress, body temperature, women's physiological & ovulation cycle), fully waterproof jewelry-grade chassis, and 5+ days battery life",
@@ -796,7 +844,7 @@ ${customKeyword ? `※ Besonderes Keyword zum Einbauen: "${customKeyword}"` : ""
 Tonalität: ${tone}
 Aufgabe: Erstelle 50 packende deutsche TikTok-Titel für DyMona V17 MAX mit den Hashtags: ${targetHashtags}`;
         }
-      } else if (isG58) {
+      } else if (isG58 || isI109) {
         if (isGerman) {
           categoryPromptMap = {
             all_mixed: "Modisches Damen-Design, 1,27\" 390x390 HD Touchscreen mit 98% Screen-to-Body, Milanaise- und Silikon-Doppelarmband für jedes Outfit, präzises Frauengesundheits- & Zyklus-Tracking, Bluetooth 5.3 HD Telefonie, 120+ Sportmodi und IP68 wasserdicht",
@@ -812,10 +860,10 @@ Aufgabe: Erstelle 50 packende deutsche TikTok-Titel für DyMona V17 MAX mit den 
           const selectedCategoryDesc = categoryPromptMap[category] || categoryPromptMap.all_mixed;
 
           systemInstruction = `Du bist ein professioneller deutscher TikTok & E-Commerce Marketing-Direktor für Damenmode und Smart Wearables.
-Erstelle hochkonvertierende deutsche TikTok-Videotitel / Hooks für die neue modische Damen-Smartwatch "FOSMET G58".
+Erstelle hochkonvertierende deutsche TikTok-Videotitel / Hooks für die neue modische Damen-Smartwatch "FOSMET ${targetModel}".
 
-【Produktdaten FOSMET G58】:
-- Marke: FOSMET | Modell: G58
+【Produktdaten FOSMET ${targetModel}】:
+- Marke: FOSMET | Modell: ${targetModel}
 - Zielgruppe & Positionierung: Elegante Damen-Smartwatch, verbindet modisches Schmuckdesign mit intelligenter Frauengesundheit
 - Display: 1,27 Zoll HD-Touchscreen, 390×390 hohe Auflösung, ca. 98% Screen-to-Body-Verhältnis, gehärtetes Glas mit Anti-Fingerprint-Beschichtung
 - Doppelarmband: Milanaise-Edelstahlarmband + weiches Silikonarmband im Lieferumfang für schnellen Style-Wechsel (Business vs. Sport)
@@ -826,7 +874,7 @@ Erstelle hochkonvertierende deutsche TikTok-Videotitel / Hooks für die neue mod
 - Smart Tools: Doppelklick-Sprachassistent, SOS-Notruf (langer Tastendruck), Foto-Fernauslöser per Handgelenkschütteln, Musiksteuerung, Wetter, IP68 wasserdicht, GloryFit App
 
 【Regeln】:
-1. Jeder Titel MUSS zwingend "FOSMET" und "G58" natürlich und ansprechend enthalten.
+1. Jeder Titel MUSS zwingend "FOSMET" und "${targetModel}" natürlich und ansprechend enthalten.
 2. Formuliere packende, virale deutsche TikTok-Hooks (ca. 40-75 Zeichen), die Frauen sofort ansprechen (Stil, Gesundheit, Komfort).
 3. Jeder Titel MUSS am Ende EXAKT die folgenden Hashtags enthalten:
    ${targetHashtags}
@@ -835,9 +883,9 @@ ${customKeyword ? `※ Besonderes Keyword zum Einbauen: "${customKeyword}"` : ""
 
           userPrompt = `Kategorie: ${selectedCategoryDesc}
 Tonalität: ${tone}
-Aufgabe: Erstelle 50 packende, abwechslungsreiche deutsche TikTok-Titel für FOSMET G58 mit den Hashtags: ${targetHashtags}`;
+Aufgabe: Erstelle 50 packende, abwechslungsreiche deutsche TikTok-Titel für FOSMET ${targetModel} mit den Hashtags: ${targetHashtags}`;
         } else {
-          // Spanish (Default for G58)
+          // Spanish (Default for G58 / I109)
           categoryPromptMap = {
             all_mixed: "Diseño elegante y femenino, pantalla táctil HD de 1.27\" 390×390 con 98% de ratio, doble correa milanesa y silicona para cualquier atuendo, gestión completa del ciclo menstrual y salud de la mujer, llamadas Bluetooth 5.3, 120+ deportes e impermeabilidad IP68",
             pain_point: "【Dolor y Estilo】Cansada de relojes inteligentes toscos que arruinan tu outfit, olvidos del ciclo menstrual, no escuchar llamadas en el bolso, gastar fortunas en marcas sin funciones",
@@ -852,10 +900,10 @@ Aufgabe: Erstelle 50 packende, abwechslungsreiche deutsche TikTok-Titel für FOS
           const selectedCategoryDesc = categoryPromptMap[category] || categoryPromptMap.all_mixed;
 
           systemInstruction = `Eres un estratega experto en marketing de contenidos y creador de títulos virales para TikTok especializado en moda femenina, estilo de vida y tecnología.
-Crea títulos de alto impacto y ganchos (hooks) en español para el nuevo reloj inteligente femenino "FOSMET G58".
+Crea títulos de alto impacto y ganchos (hooks) en español para el nuevo reloj inteligente femenino "FOSMET ${targetModel}".
 
-【Información del producto FOSMET G58】:
-- Marca: FOSMET | Modelo: G58
+【Información del producto FOSMET ${targetModel}】:
+- Marca: FOSMET | Modelo: ${targetModel}
 - Posicionamiento: Reloj inteligente de moda diseñado exclusivamente para mujeres, combinando elegancia femenina, salud y vida inteligente
 - Pantalla: Táctil HD de 1.27 pulgadas, resolución 390×390, ratio pantalla-cuerpo del 98%, cristal de alta dureza con revestimiento antihuellas
 - Correas intercambiables: Incluye 2 correas (Malla Milanesa de acero inoxidable + Silicona suave) para adaptarse a cualquier atuendo (Atuendo / OOTD)
@@ -866,7 +914,7 @@ Crea títulos de alto impacto y ganchos (hooks) en español para el nuevo reloj 
 - Funciones prácticas: Asistente de voz con doble clic en la corona, botón de emergencia SOS (pulsación larga), control remoto de fotos del móvil (agitar o tocar), música, tiempo, IP68 impermeable, GloryFit App
 
 【Reglas estrictas】:
-1. Cada título DEBE incluir obligatoriamente "FOSMET" y "G58" de forma natural y atractiva.
+1. Cada título DEBE incluir obligatoriamente "FOSMET" y "${targetModel}" de forma natural y atractiva.
 2. Crea ganchos breves, dinámicos e irresistibles en español (aprox. 40-75 caracteres antes de los hashtags), orientados a moda, estilo, salud femenina y practicidad diaria.
 3. Cada título DEBE terminar obligatoriamente con estos 5 hashtags exactos:
    ${targetHashtags}
@@ -875,7 +923,7 @@ ${customKeyword ? `※ Palabra clave a destacar: "${customKeyword}"` : ""}`;
 
           userPrompt = `Categoría: ${selectedCategoryDesc}
 Tono: ${tone}
-Petición: Genera 50 títulos virales en español para FOSMET G58 en TikTok que terminen en: ${targetHashtags}`;
+Petición: Genera 50 títulos virales en español para FOSMET ${targetModel} en TikTok que terminen en: ${targetHashtags}`;
         }
       } else if (isI228) {
         if (isItalian) {
@@ -1684,7 +1732,7 @@ ${customKeyword ? `※特別強調キーワード: 「${customKeyword}」を一�
 各タイトルは必ず「FOSMET」と「REC10」を含み、末尾は必ず「${targetHashtags}」で終わること。`;
       }
 
-      const currentLang: any = (isR21 || isE82 || isS01) ? "en" : isItalian ? "it" : isFrench ? "fr" : (isCs2pro || isKt80 || isG58 || isI228 || isT40 || isV18pro || isV17max || isC32pro) ? (isGerman ? "de" : "es") : "ja";
+      const currentLang: any = (isR21 || isE82 || isS01) ? "en" : isItalian ? "it" : isFrench ? "fr" : (isCs2pro || isKt80 || isG58 || isI109 || isI228 || isT40 || isV18pro || isV17max || isC32pro) ? (isGerman ? "de" : "es") : "ja";
       const holidayInfo = getHolidayById(holiday, currentLang);
 
       if (holidayInfo) {
@@ -1833,7 +1881,7 @@ ${customKeyword ? `※特別強調キーワード: 「${customKeyword}」を一�
         // Calculate dynamic viral CTR estimate score (88% - 99%)
         const hasNumber = /\d+/.test(hook);
         const hasQuestion = /[?？!！¿¡]/.test(hook);
-        const hasStrongHook = /神|激変|ヤバい|暴露|裏技|絶対|チート|secret|hack|truco|brutal|unglaublich|nie wieder|free|zero|\$0|ditch|pov|hands-free|40mm|8mp|160\+|cloud-soft|translate|incroyable|astuce|pépite|fini|zéro|amoled|423\+|113\+|5 atm|5atm|300mah|800\s*mah|gloryfit|pazzesco|imperdibile|cinturino|torcia|lampe|bambini|enfants|gnss|milanese|milanais|drainage|drenaggio|white noise|sleep mask|blind|forehead|audiobook|sleeptok|fcc|rohs|breathable/i.test(hook);
+        const hasStrongHook = /神|激変|ヤバい|暴露|裏技|絶対|チート|ガチ検証|価格破壊|l1\+l5|オフライン地図|gpx|vo2max|500mah|12日間|gloryfitpro|ローカル音楽|気圧高度計|電子コンパス|secret|hack|truco|brutal|unglaublich|nie wieder|free|zero|\$0|ditch|pov|hands-free|40mm|8mp|160\+|cloud-soft|translate|incroyable|astuce|pépite|fini|zéro|amoled|423\+|113\+|5 atm|5atm|300mah|800\s*mah|gloryfit|pazzesco|imperdibile|cinturino|torcia|lampe|bambini|enfants|gnss|milanese|milanais|drainage|drenaggio|white noise|sleep mask|blind|forehead|audiobook|sleeptok|fcc|rohs|breathable/i.test(hook);
         let baseCtr = 91 + (idx % 6);
         if (hasNumber) baseCtr += 2;
         if (hasQuestion) baseCtr += 1;
@@ -1845,8 +1893,8 @@ ${customKeyword ? `※特別強調キーワード: 「${customKeyword}」を一�
           productId,
           title: fullTitle,
           hook: hook || fullTitle.replace(targetHashtags, "").trim(),
-          angle: item.angle || (isE82 || isR21 || isS01 ? "Viral Hook" : isItalian ? "Hook Virale IT" : isFrench ? "Hook Viral FR" : isGerman ? "Highlight" : (isCs2pro || isKt80 || isG58 || isI228 || isT40 || isV18pro || isV17max || isC32pro) ? "Destacado" : "AIおすすめ"),
-          targetAudience: item.targetAudience || (isS01 ? "US SleepTok, Side Sleepers & Wellness Buyers" : isE82 ? "US Creators, Commuters & Travelers" : isR21 ? "Fitness & Wellness Audience" : isItalian ? (isT40 ? "Genitori & Famiglie IT" : isKt80 || isC32pro ? "Outdoor & Sport IT" : isCs2pro || isI228 ? "Moda & Benessere IT" : "Community TikTok IT") : isFrench ? (isV18pro ? "Communauté CleanTok FR" : isT40 ? "Parents & Familles FR" : isKt80 || isC32pro ? "Outdoor & Trail FR" : isCs2pro || isI228 ? "Communauté Mode & Santé FR" : "Communauté TikTok FR") : isGerman ? (isT40 ? "Eltern & Familie" : "Zielgruppe") : (isCs2pro || isKt80 || isG58 || isI228 || isT40 || isV18pro || isV17max || isC32pro) ? (isT40 ? "Padres & Niños" : "Comunidad") : "ターゲット層"),
+          angle: item.angle || (isE82 || isR21 || isS01 ? "Viral Hook" : isItalian ? "Hook Virale IT" : isFrench ? "Hook Viral FR" : isGerman ? "Highlight" : (isCs2pro || isKt80 || isG58 || isI109 || isI228 || isT40 || isV18pro || isV17max || isC32pro) ? "Destacado" : "AIおすすめ"),
+          targetAudience: item.targetAudience || (isHm10 ? "日本の登山・トレラン・アウトドア好き" : isS01 ? "US SleepTok, Side Sleepers & Wellness Buyers" : isE82 ? "US Creators, Commuters & Travelers" : isR21 ? "Fitness & Wellness Audience" : isItalian ? (isT40 ? "Genitori & Famiglie IT" : isKt80 || isC32pro ? "Outdoor & Sport IT" : isCs2pro || isI228 ? "Moda & Benessere IT" : "Community TikTok IT") : isFrench ? (isV18pro ? "Communauté CleanTok FR" : isT40 ? "Parents & Familles FR" : isKt80 || isC32pro ? "Outdoor & Trail FR" : isCs2pro || isI228 ? "Communauté Mode & Santé FR" : "Communauté TikTok FR") : isGerman ? (isT40 ? "Eltern & Familie" : "Zielgruppe") : (isCs2pro || isKt80 || isG58 || isI109 || isI228 || isT40 || isV18pro || isV17max || isC32pro) ? (isT40 ? "Padres & Niños" : "Comunidad") : "ターゲット層"),
           translationZh: item.translationZh || "",
           charCount: fullTitle.length,
           language: currentLang,
@@ -1943,7 +1991,9 @@ ${customKeyword ? `※特別強調キーワード: 「${customKeyword}」を一�
           stageTitle: "痛点切入共鸣 (Pain Point)",
           visualPrompt: "中景切换：演示日常最令人头疼的现实尴尬场景，对比传统方案的笨重与费时",
           scriptSpoken: language === "ja"
-            ? "「いつも会議の議事録や手作業で何時間も無駄にしてない？」「これまでのやり方はもう限界！」"
+            ? (productId === "hm10"
+                ? "「圏外の山道でスマホの地図が落ちた…毎日充電もダルいし、高級GPS時計は10万円近くする！もう限界じゃない？」"
+                : "「いつも会議の議事録や手作業で何時間も無駄にしてない？」「これまでのやり方はもう限界！」")
             : language === "it"
             ? (productId === "kt80"
                 ? "Stanco di ricaricare lo smartwatch ogni sera e restare senza luce al buio in campeggio?"
@@ -1980,7 +2030,9 @@ ${customKeyword ? `※特別強調キーワード: 「${customKeyword}」を一�
                 ? "Genervt von Fingerabdrücken auf dem Display und klobigen Sportuhren zum schicken Outfit?"
                 : "Genervt von klobiger Technik und leerem Akku genau im falschen Moment?"),
           audioBgm: "紧张悬念音效逐渐升温，引出解决欲望",
-          textOverlay: language === "it"
+          textOverlay: language === "ja" && productId === "hm10"
+            ? "❌ 圏外迷子・毎日充電・高額GPS時計"
+            : language === "it"
             ? (productId === "kt80"
                 ? "❌ Basta batteria scarica & buio outdoor"
                 : productId === "i228"
@@ -2013,7 +2065,9 @@ ${customKeyword ? `※特別強調キーワード: 「${customKeyword}」を一�
           stageTitle: "硬核功能展示 (Feature & Wow)",
           visualPrompt: "高清微距与功能演示：实机实操，一键触发核心黑科技，呈现不可思议的直观效果",
           scriptSpoken: language === "ja"
-            ? "「ワンタップでAIが即要約！」「薄型軽量でどこでも持てる」「この圧倒的な手軽さは異次元」"
+            ? (productId === "hm10"
+                ? "「FOSMET HM10はL1+L5デュアルGPS・オフライン地図・GPXルート・気圧高度計・電子コンパス完備！500mAh最大12日、100+種運動＆VO2max、2Gbローカル音楽のイヤホン直結再生、1.43インチAMOLED＋物理3ボタンSOSまで全部入り！」"
+                : "「ワンタップでAIが即要約！」「薄型軽量でどこでも持てる」「この圧倒的な手軽さは異次元」")
             : language === "it"
             ? (productId === "kt80"
                 ? "FOSMET KT80 unisce batteria da 800 mAh, torcia LED laterale con un clic, impermeabilità 5ATM subacquea, cassa in metallo argento 1,46\" HD, chiamate Bluetooth e 100+ sport!"
@@ -2050,7 +2104,9 @@ ${customKeyword ? `※特別強調キーワード: 「${customKeyword}」を一�
                 ? "FOSMET CS2PRO bietet 1,85\" AMOLED Anti-Fingerprint, 423+ DIY-Zifferblätter, Metall- & Silikonarmband, BT-5.3-Calls, Zyklus/Stimmung/4-Phasen-Schlaf (GloryFit), 113+ Modi & 5 ATM!"
                 : "Ein Knopfdruck genügt: Mega Power, deutsche Zuverlässigkeit und unzerstörbare Bauweise."),
           audioBgm: "节奏上扬欢快电音，增强科技爽感与获得感",
-          textOverlay: language === "it"
+          textOverlay: language === "ja" && productId === "hm10"
+            ? "⚡ L1+L5デュアルGPS・オフライン地図・500mAh最大12日・ローカル音楽再生"
+            : language === "it"
             ? (productId === "kt80"
                 ? "⚡ 800 mAh · Torcia LED · 5ATM · 1,46\" HD"
                 : productId === "i228"
@@ -2245,6 +2301,7 @@ ${customKeyword ? `※特別強調キーワード: 「${customKeyword}」を一�
         { brand: "FOSMET", model: "E09", name: "FOSMET E09 拍摄眼镜", regex: /e09(?!b)|40g眼镜|拍摄眼镜/i },
         { brand: "FOSMET", model: "E09B", name: "FOSMET E09B 半框AI识物翻译眼镜", regex: /e09b|半框(眼镜)?|45g眼镜/i },
         { brand: "FOSMET", model: "G58", name: "FOSMET G58 女性手表", regex: /g58|女性时尚表/i },
+        { brand: "FOSMET", model: "I109", name: "FOSMET I109 女性手表", regex: /i109/i },
         { brand: "FOSMET", model: "G2", name: "FOSMET G2 手表", regex: /\bg2\b/i },
         { brand: "FOSMET", model: "FOS10", name: "FOSMET FOS10 手环", regex: /fos10/i },
         { brand: "FOSMET", model: "I228", name: "FOSMET I228 腕表", regex: /i228/i },
@@ -2252,6 +2309,7 @@ ${customKeyword ? `※特別強調キーワード: 「${customKeyword}」を一�
         { brand: "FOSMET", model: "E82", name: "FOSMET E82 头戴式智能摄像耳机", regex: /e82|头戴式智能摄像耳机|头戴摄像耳机|云朵耳套/i },
         { brand: "FOSMET", model: "CS2PRO", name: "FOSMET CS2PRO 欧区四语时尚智能手表", regex: /cs2pro|cs2\s*pro|gloryfit/i },
         { brand: "FOSMET", model: "S01", name: "FOSMET S01 智能睡眠眼罩", regex: /\bs01\b|智能眼罩|睡眠眼罩|助眠眼罩|sleep eye mask|白噪音眼罩/i },
+        { brand: "FOSMET", model: "HM10", name: "FOSMET HM10 日区户外双频GPS智能手表", regex: /\bhm10\b|x2pro|离线地图|l1\+l5|gloryfitpro|本地音乐手表/i },
       ];
 
       let activeBrand = "";
@@ -2417,7 +2475,7 @@ ${customKeyword ? `※特別強調キーワード: 「${customKeyword}」を一�
       }
 
       const ALL_PRODUCTS_CATALOG_SUMMARY = `
-【FOSMET & DyMona 全矩阵 14 款产品官方参数与定位数据库】:
+【FOSMET & DyMona 全矩阵 22 款产品官方参数与定位数据库】:
 1. DyMona V17 MAX（德国/欧洲 旗舰大户型复式吸尘器）:
    - 650W无刷电机 / 58 kPa怪兽极限吸力 / 双电池150分钟续航 / 2L大容量尘桶(3个月免倾倒) / HEPA H14医疗级过滤 / 25.5cm防缠绕V型地刷。主打大户型、养宠深度清洁。
 2. DyMona V18 PRO（西班牙/德国/法国 灵活折叠显尘吸尘器）:
@@ -2440,7 +2498,7 @@ ${customKeyword ? `※特別強調キーワード: 「${customKeyword}」を一�
    - 裸机仅40g超轻 / SONY 800万摄像头1080P 30fps录像 / 透明防蓝光镜片 / 专属物理按键一键拍摄与最高10分钟录像 / 开放式双喇叭。
 11. FOSMET E09B（日本 45g半框极轻AI识物与多语翻译拍摄眼镜）:
    - 经典半框轻奢设计 / 仅重45g超轻 / SONY 800万摄像头1080P录像 / AI拍照识物 / 实时多语同传翻译 / 开放式双扬声器。
-12. FOSMET G58（西语/德语 女性时尚优雅智能手表）:
+12. FOSMET G58 / FOSMET I109（西语/德语 女性时尚优雅智能手表，I109与G58规格及功能完全一致）:
    - 1.27" 390x390高清屏(98%高屏占比) / 米兰尼斯金属+亲肤硅胶双表带 / 女性生理周期与排卵预测管理 / 24/7心率血氧睡眠 / 蓝牙5.3通话。
 13. FOSMET G2（日本 女性健康全能智能手表）:
    - 优雅轻奢曲面 / 女性生理周期追踪 / 120+运动模式 / 蓝牙5.3通话 / FitCloudPro App / IP68防尘防水。
@@ -2456,6 +2514,13 @@ ${customKeyword ? `※特別強調キーワード: 「${customKeyword}」を一�
    - 1.85英寸AMOLED高清屏（防指纹涂层），423+款表盘可DIY，标配金属+硅胶双表带 / 蓝牙5.3通话与社交消息提醒 / 女性生理周期预测，24小时心率/血氧/压力/情绪监测，四阶段睡眠分析（GloryFit App） / 113+运动模式，5 ATM级防水，300mAh电池，兼容Android 4.4+及iOS 9.0+ / 四语自动本土化标签（ES: #FOSMET #CS2PRO #reloj inteligente #ropa inteligente #Atuendo）。
 19. FOSMET S01（美区 黑色智能睡眠眼罩 / AI Sleep Eye Mask）:
    - 集助眠音频与无感监测于一体的轻量化黑色智能睡眠眼罩 / 柔软透气亲肤材质＋可调节松紧绑带适配不同头围，整晚清爽不闷热 / 支持内置白噪音直接播放与蓝牙连接手机收听音乐及有声书 / 眼罩内侧眉心内置心率指示灯与睡眠监测传感器，开机后开蓝牙、扫码下载专属App并搜索添加设备“S01”即可随时查看睡眠数据监测与睡眠分析报告 / 正面配备工作指示灯、充电口与三枚实体按键支持躺卧盲操（电源键：关机长按3秒开机，开机短按播放/暂停、长按5秒关机、长按10秒重置并重启；音量“-”/“+”键：短按调音量，音乐模式长按3秒切换上一曲/下一曲） / 通过FC(FCC)、CE、RoHS认证（中国制造） / 固定标签：#FOSMET #S01 #Smart Eye Mask #Healthy Living #Sleep。
+20. FOSMET HM10（日区 男士户外双频独立GPS智能手表 / 内部代号 X2Pro）:
+   - 锖色/银灰色金属质感表圈＋复合材质机身，表径49.5mm、厚13.7mm（不含心率凸起）、净重76g（毛重198.5g，包装165×95×33mm），22mm宽、270.5mm硅胶表带；三颗实体按键（右上：开关机/亮屏/返回表盘/长按SOS；右下：自定义短按/长按计时器；左下：短按运动列表/长按秒表）；包装含腕表、2PIN磁吸充电线、多语言说明书。
+   - 1.43英寸AMOLED高清圆形触控屏（466×466），支持抬手亮屏、息屏时钟(AOD)、覆盖息屏、10款内置表盘＋APP推送与自定义表盘。
+   - ATS3085S主控＋2Gb内存＋BLE5.3/BT5.0双模蓝牙；内置芯宇物L1+L5双频独立GPS（CC0258B），支持离线区域地图预先下载、GPX轨迹导入导航、星历更新；集成歌尔SPL07-003气压高度计＋美新MMC5603NJ地磁电子罗盘，无信号户外独立记录路线与海拔。
+   - LSM6DS0W六轴计步＋赛维P08运动算法，支持跑步/登山/越野/骑行/游泳/马拉松/高尔夫等100+运动模式与自动运动识别，输出VO2max、有氧/无氧训练效果、训练负荷、恢复时间、心率区间；维客昕源VC9213A+VP60A5+2*LED活体心率及红光/红外光血氧，24h心率趋势、血氧、睡眠分期（深/浅/清醒次数）、压力、呼吸训练、女性健康与健康活跃指标。
+   - 500mAh聚合物锂电池，2PIN磁吸充电，官方典型续航最长12天；5ATM防水（支持日常防水及游泳，不可用于热水澡、桑拿或潜水）。
+   - 兼容iOS 9.0+及Android 9.0+，配套GloryFitPro App（手表28种语言含日语、APP 16种语言）；内置1507防水喇叭＋敏芯硅唛麦克风，支持蓝牙通话与LINE/微信/短信/Instagram提醒、本地音乐存储直连蓝牙耳机独立播放、录音、语音助手、SOS、离腕锁屏密码等 / 固定标签：#FOSMET #HM10 #スマートウォッチ #アウトドア用品 #アウトドアスポーツ。
 `;
 
       const relevanceDirectives = entityMatched
@@ -2504,7 +2569,7 @@ ${liveWebContext || "已成功连接全球实时检索网络，严密对照海�
    - 你是「AI 智能搜索」出海洞察与爆款智库，每一次回答都必须基于客观现实世界（包括 2025-2026 年最新海外市场竞争格局、真实社媒趋势、真实消费者偏好、真实竞品官方售价与规格参数）。
    - 严禁闭门造车或给出脱离物理现实、脱离行业常识的虚假推论。
 2. 【全品类通用与开放搜索（极其重要）】：
-   - 无论用户当前处于哪个产品模块（哪怕正在看吸尘器、录音笔或手表），用户都可以自由询问、对比、搜索【全矩阵其他任何产品】（包括 REC10、QS40、T20、KT80、E12、E05、E09、E09B、G58、G2、FOS10、I228、V17 MAX、V18 PRO）或【全球外部竞品与实时行业大盘】！
+   - 无论用户当前处于哪个产品模块（哪怕正在看吸尘器、录音笔或手表），用户都可以自由询问、对比、搜索【全矩阵其他任何产品】（包括 REC10、QS40、T20、KT80、E12、E05、E09、E09B、G58、I109、G2、FOS10、I228、V17 MAX、V18 PRO、CS2PRO、R21、E82、S01、HM10、T40、C32PRO）或【全球外部竞品与实时行业大盘】！
    - 只要用户的提问提到了其他具体产品（例如在吸尘器模块询问 REC10 录音卡，或者在手表模块询问吸尘器/智能眼镜，或者对比两款产品），你必须【完全放开限制，准确调取对应产品的真实参数、卖点、分镜与营销方案】！
    - 绝对严禁拒绝回答！绝对严禁回复“我只能回答当前产品”！
    - 绝对严禁将用户询问的另一个产品强行套用到当前模块的产品中！例如用户在吸尘器模块问“REC10的续航是多久？”，必须准确回答“REC10 具备 35 小时连续录音与 400mAh 电池”，绝不能回答成吸尘器！

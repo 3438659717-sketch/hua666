@@ -35,6 +35,7 @@ import {
   Gift,
   Gem,
   Moon,
+  Mountain,
 } from "lucide-react";
 import { PRODUCTS_CONFIG } from "../data/templates";
 import { parseTagsToArray, formatArrayToTagString, normalizeTagString, getDefaultTagsForProduct } from "../utils/tagUtils";
@@ -459,6 +460,17 @@ const S01_CATEGORIES_EN: { id: AngleCategory; label: string; desc: string; icon:
   { id: "question", label: "SleepTok Engagement Polls", desc: "White noise vs audiobooks? Smartwatch vs AI Sleep Eye Mask? Spark high US comment threads", icon: "💬" },
 ];
 
+const HM10_CATEGORIES: { id: AngleCategory; label: string; desc: string; icon: string }[] = [
+  { id: "all_mixed", label: "全能户外均衡混排 (推荐)", desc: "L1+L5双频GPS离线地图 / 500mAh 12天+5ATM / 100+运动VO2max / 本地音乐直连耳机 均衡输出", icon: "✨" },
+  { id: "pain_point", label: "硬核实测・破除高价痛点", desc: "告别无信号迷路、一天一充与高价户外表溢价，L1+L5双频GPS+12天续航实测拆解", icon: "🎯" },
+  { id: "gadget", label: "钛岩灰硬核机身・三键操控", desc: "49.5mm锖色金属表圈、1.43\" 466×466 AMOLED息屏时钟、右上SOS/右下自定义/左下运动三物理键", icon: "🏔️" },
+  { id: "spec_power", label: "L1+L5双频GPS ✕ 离线地图", desc: "芯宇物L1+L5独立双频GPS、离线区域地图、GPX轨迹导入、歌尔气压高度计+美新地磁罗盘", icon: "🧭" },
+  { id: "efficiency", label: "100+运动 ✕ VO2max专业算法", desc: "六轴传感+赛维P08算法，自动运动识别，输出VO2max/有氧无氧训练负荷/恢复时间与5ATM游泳", icon: "⚡" },
+  { id: "ai_power", label: "活体心率血氧 ✕ 全天健康", desc: "VC9213A+VP60A5活体心率与红光/红外血氧、深浅睡分期、压力与呼吸训练、GloryFitPro深度同步", icon: "❤️" },
+  { id: "secret_hack", label: "本地音乐直连 ✕ 神性价比", desc: "2Gb内存本地存歌直连蓝牙耳机脱手机跑步、蓝牙通话+LINE通知、录音/离腕锁屏密码全能拉满", icon: "🤫" },
+  { id: "question", label: "日区户外党・硬核互动问答", desc: "登山/越野/马拉松必选参数投票：离线地图+GPX、12天续航、还是本地音乐脱手机？", icon: "💬" },
+];
+
 const TAG_SUGGESTIONS: Record<string, string[]> = {
   rec10: ["AIボイスレコーダー", "ChatGPT活用", "議事録自動化", "社会人ハック", "便利グッズ", "仕事効率化", "FOSMET"],
   qs40: ["スマートウォッチ", "ChatGPT連携", "ガジェット紹介", "高见え", "便利アイテム", "QOL向上", "FOSMET"],
@@ -466,6 +478,7 @@ const TAG_SUGGESTIONS: Record<string, string[]> = {
   kt80: ["smartwatch", "relojinteligente", "gadgets2025", "supervivencia", "tecnologia", "linternaLED", "FOSMET"],
   c32pro: ["smartwatch", "outdoor", "táctico", "GPS", "senderismo", "FOSMET", "C32PRO"],
   g58: ["smartwatchmujer", "relojfemenino", "saludfemenina", "modamujer", "regalosparamujer", "estiloelegante", "FOSMET"],
+  i109: ["smartwatchmujer", "relojfemenino", "saludfemenina", "modamujer", "regalosparamujer", "estiloelegante", "FOSMET"],
   i228: ["smartwatchmujer", "relojfemenino", "saludfemenina", "modamujer", "regalosparamujer", "estiloelegante", "FOSMET"],
   v18pro: ["aspiradora", "limpiezahogar", "hogarlimpio", "limpiezadecasa", "tiktokshop", "DyMona"],
   v17max: ["staubsauger", "putztipps", "haushaltshelfer", "großraumwohnung", "tiktokshop", "DyMona"],
@@ -480,6 +493,7 @@ const TAG_SUGGESTIONS: Record<string, string[]> = {
   e82: ["Headphones", "camera", "earphone", "POVVlog", "AITranslator", "TravelTech", "FOSMET", "E82"],
   cs2pro: ["reloj inteligente", "ropa inteligente", "Atuendo", "AMOLED", "GloryFit", "FOSMET", "CS2PRO"],
   s01: ["Smart Eye Mask", "Healthy Living", "Sleep", "SleepTok", "WhiteNoise", "BedtimeRoutine", "FOSMET", "S01"],
+  hm10: ["スマートウォッチ", "アウトドア用品", "アウトドアスポーツ", "登山ギア", "トレラン", "オフライン地図", "FOSMET", "HM10"],
 };
 
 const KT80_GERMAN_SUGGESTIONS = ["smartwatch", "outdooruhr", "überleben", "taschenlampe", "technik2025", "männergeschenke", "FOSMET"];
@@ -511,20 +525,22 @@ export const ControlPanel: React.FC<ControlPanelProps> = ({
 }) => {
   const currentProductId = params.productId || "rec10";
   const currentProduct = PRODUCTS_CONFIG[currentProductId] || PRODUCTS_CONFIG.rec10;
-  const currentLang = params.language || (currentProductId === "r21" || currentProductId === "e82" || currentProductId === "s01" ? "en" : currentProductId === "v17max" ? "de" : currentProductId === "i228" || currentProductId === "v18pro" || currentProductId === "t40" || currentProductId === "c32pro" || currentProductId === "cs2pro" ? "es" : "ja");
+  const currentLang = params.language || (currentProductId === "r21" || currentProductId === "e82" || currentProductId === "s01" ? "en" : currentProductId === "v17max" ? "de" : currentProductId === "g58" || currentProductId === "i109" || currentProductId === "i228" || currentProductId === "v18pro" || currentProductId === "t40" || currentProductId === "c32pro" || currentProductId === "cs2pro" ? "es" : "ja");
 
+  const isHm10 = currentProductId === "hm10";
   const isS01 = currentProductId === "s01";
   const isCs2pro = currentProductId === "cs2pro";
   const isE82 = currentProductId === "e82";
   const isR21 = currentProductId === "r21";
   const isKt80 = currentProductId === "kt80";
   const isG58 = currentProductId === "g58";
+  const isI109 = currentProductId === "i109";
   const isI228 = currentProductId === "i228";
   const isV18pro = currentProductId === "v18pro";
   const isV17max = currentProductId === "v17max";
   const isT40 = currentProductId === "t40";
   const isC32pro = currentProductId === "c32pro";
-  const isMultilingual = isCs2pro || isKt80 || isG58 || isI228 || isV18pro || isV17max || isT40 || isC32pro;
+  const isMultilingual = isCs2pro || isKt80 || isG58 || isI109 || isI228 || isV18pro || isV17max || isT40 || isC32pro;
   const isGerman = currentLang === "de";
   const isSpanish = currentLang === "es";
   const isFrench = currentLang === "fr";
@@ -540,7 +556,9 @@ export const ControlPanel: React.FC<ControlPanelProps> = ({
   const isQs40 = currentProductId === "qs40";
 
   let categories = REC10_CATEGORIES;
-  if (isS01) {
+  if (isHm10) {
+    categories = HM10_CATEGORIES;
+  } else if (isS01) {
     categories = S01_CATEGORIES_EN;
   } else if (isCs2pro) {
     categories = isItalian ? CS2PRO_CATEGORIES_IT : isFrench ? CS2PRO_CATEGORIES_FR : isGerman ? CS2PRO_CATEGORIES_DE : CS2PRO_CATEGORIES_ES;
@@ -564,7 +582,7 @@ export const ControlPanel: React.FC<ControlPanelProps> = ({
   else if (isE09B) categories = E09B_CATEGORIES;
   else if (isE05) categories = E05_CATEGORIES;
   else if (isE12) categories = E12_CATEGORIES;
-  else if (isG58) {
+  else if (isG58 || isI109) {
     categories = isGerman ? G58_CATEGORIES_DE : G58_CATEGORIES_ES;
   } else if (isKt80) {
     categories = isItalian ? KT80_CATEGORIES_IT : isFrench ? KT80_CATEGORIES_FR : isGerman ? KT80_CATEGORIES_DE : KT80_CATEGORIES_ES;
@@ -705,6 +723,7 @@ export const ControlPanel: React.FC<ControlPanelProps> = ({
   };
 
   const getProductColor = () => {
+    if (isHm10) return "text-slate-300";
     if (isS01) return "text-indigo-400";
     if (isCs2pro) return "text-amber-400";
     if (isE82) return "text-violet-400";
@@ -714,7 +733,7 @@ export const ControlPanel: React.FC<ControlPanelProps> = ({
     if (isV17max) return "text-amber-400";
     if (isFos10) return "text-teal-400";
     if (isG2) return "text-purple-400";
-    if (isG58 || isI228) return "text-pink-400";
+    if (isG58 || isI109 || isI228) return "text-pink-400";
     if (isE09) return "text-sky-400";
     if (isE09B) return "text-cyan-400";
     if (isE05) return "text-rose-400";
@@ -738,7 +757,7 @@ export const ControlPanel: React.FC<ControlPanelProps> = ({
     ? (isSpanish ? V17MAX_SPANISH_SUGGESTIONS : TAG_SUGGESTIONS.v17max)
     : isI228
     ? (isItalian ? I228_ITALIAN_SUGGESTIONS : isFrench ? I228_FRENCH_SUGGESTIONS : isGerman ? I228_GERMAN_SUGGESTIONS : TAG_SUGGESTIONS.i228)
-    : isG58
+    : isG58 || isI109
     ? (isGerman ? G58_GERMAN_SUGGESTIONS : TAG_SUGGESTIONS.g58)
     : isKt80
     ? (isItalian ? KT80_ITALIAN_SUGGESTIONS : isFrench ? KT80_FRENCH_SUGGESTIONS : isGerman ? KT80_GERMAN_SUGGESTIONS : TAG_SUGGESTIONS.kt80)
@@ -814,6 +833,7 @@ export const ControlPanel: React.FC<ControlPanelProps> = ({
           { label: "AI VISION & TRANS", val: "AI", unit: "识物", desc: "看图识物+多语实时同传 · 物理键10分录像", color: "liquid-metal-gold", icon: <Bot className="w-4 h-4 text-amber-400" /> },
         ];
       case "g58":
+      case "i109":
         return [
           { label: "DISPLAY RESOLUTION", val: "390", unit: "px", desc: "1.27\"全彩高清触控 · 98%极窄屏占比", color: "liquid-metal-rose", icon: <Sparkles className="w-4 h-4 text-pink-400" /> },
           { label: "WOMEN HEALTH SUITE", val: "24/7", unit: "守护", desc: "生理周期/排卵智能预测 · 经期关怀", color: "liquid-metal-gold", icon: <Heart className="w-4 h-4 text-rose-400" /> },
@@ -860,6 +880,12 @@ export const ControlPanel: React.FC<ControlPanelProps> = ({
           { label: "DUAL SLEEP AUDIO", val: "BT", unit: "+白噪", desc: "内置白噪音助眠 · 蓝牙连手机听音乐与有声书", color: "liquid-metal-purple", icon: <Headphones className="w-4 h-4 text-indigo-400" /> },
           { label: "FOREHEAD SENSOR", val: "S01", unit: "App", desc: "眉心心率指示灯与睡眠监测 · 专属App睡眠分析报告", color: "liquid-metal-cyan", icon: <Moon className="w-4 h-4 text-indigo-300" /> },
           { label: "BLIND CONTROL & CERT", val: "3", unit: "键盲操", desc: "亲肤透气可调绑带 · 正面三实体键 · FCC/CE/RoHS", color: "liquid-metal-silver", icon: <ShieldCheck className="w-4 h-4 text-emerald-400" /> },
+        ];
+      case "hm10":
+        return [
+          { label: "DUAL-BAND GPS & MAPS", val: "L1+L5", unit: "GPX", desc: "芯宇物双频独立GPS · 离线地图/GPX轨迹/气压罗盘", color: "liquid-metal-silver", icon: <Compass className="w-4 h-4 text-slate-300" /> },
+          { label: "ENDURANCE & SWIMPROOF", val: "500", unit: "mAh", desc: "典型续航最长12天 · 5ATM游泳防水(禁热水/桑拿/潜水)", color: "liquid-metal-cyan", icon: <Battery className="w-4 h-4 text-cyan-300" /> },
+          { label: "AMOLED & LOCAL MUSIC", val: "1.43", unit: "\"", desc: "466×466高清屏 · 2Gb本地音乐直连耳机 · 三键SOS", color: "liquid-metal-gold", icon: <Mountain className="w-4 h-4 text-slate-200" /> },
         ];
       default: // qs40
         return [
@@ -919,6 +945,7 @@ export const ControlPanel: React.FC<ControlPanelProps> = ({
       case "e09b":
         return ["半框轻奢智能镜", "AI看图识物", "多语实时翻译", "极轻45g佩戴", "SONY 800万POV录像"];
       case "g58":
+      case "i109":
         return ["1.27\"通透高清屏", "女生专属生理期追踪", "米兰尼斯轻奢双表带", "高颜值穿搭神器"];
       case "i228":
         return isItalian
@@ -946,6 +973,8 @@ export const ControlPanel: React.FC<ControlPanelProps> = ({
           : ["1.85\" AMOLED Anti-Huellas", "Doble Correa Metal+Silicona", "423+ Esferas DIY", "Ciclo, Ánimo y GloryFit", "5 ATM · 113+ Deportes · BT 5.3"];
       case "s01":
         return ["Built-In White Noise", "Bluetooth Music & Audiobooks", "Forehead HR & Sleep Sensor", "3-Button Blind Control", "Breathable Adjustable Fit"];
+      case "hm10":
+        return ["L1+L5デュアルGPS", "オフライン地図＆GPX", "500mAh最大12日", "ローカル音楽直結再生", "VO2max＆5ATM水泳"];
       default:
         return ["出海爆款", "痛点反转", "高转化", "神机实测"];
     }
@@ -967,7 +996,7 @@ export const ControlPanel: React.FC<ControlPanelProps> = ({
               <span>硬件矩阵 (Product Matrix)</span>
             </span>
             <span className="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-white/[0.08] text-white border border-white/[0.12] shadow-xs">
-              20款旗舰设备
+              22款旗舰设备
             </span>
           </div>
           <span className="text-[11.5px] text-white/50">
@@ -975,7 +1004,7 @@ export const ControlPanel: React.FC<ControlPanelProps> = ({
           </span>
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 xl:grid-cols-10 gap-2.5">
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 xl:grid-cols-8 2xl:grid-cols-11 gap-2.5">
           {[
             { id: "t40" as ProductId, label: "T40", desc: "4G儿童安全表", icon: <ShieldCheck className="w-3.5 h-3.5" />, tag: "#Niños", lang: "es" as TargetLanguage },
             { id: "v18pro" as ProductId, label: "V18 PRO", desc: "折叠绿光吸尘", icon: <Wind className="w-3.5 h-3.5" />, tag: "#V18PRO", lang: "es" as TargetLanguage },
@@ -986,6 +1015,7 @@ export const ControlPanel: React.FC<ControlPanelProps> = ({
             { id: "c32pro" as ProductId, label: "C32PRO", desc: "硬核户外探险", icon: <Compass className="w-3.5 h-3.5" />, tag: "#C32PRO", lang: "es" as TargetLanguage },
             { id: "kt80" as ProductId, label: "KT80", desc: "800mAh战术", icon: <Flashlight className="w-3.5 h-3.5" />, tag: "#smartwatch", lang: "es" as TargetLanguage },
             { id: "g58" as ProductId, label: "G58", desc: "女性时尚表", icon: <Sparkles className="w-3.5 h-3.5" />, tag: "#SaludMujer", lang: "es" as TargetLanguage },
+            { id: "i109" as ProductId, label: "I109", desc: "女性时尚表", icon: <Sparkles className="w-3.5 h-3.5" />, tag: "#SaludMujer", lang: "es" as TargetLanguage },
             { id: "i228" as ProductId, label: "I228", desc: "女性便携表", icon: <Heart className="w-3.5 h-3.5" />, tag: "#I228", lang: "es" as TargetLanguage },
             { id: "e12" as ProductId, label: "E12", desc: "POV相机耳机", icon: <Headphones className="w-3.5 h-3.5" />, tag: "#POV動画", lang: "ja" as TargetLanguage },
             { id: "e05" as ProductId, label: "E05", desc: "4档调光镜", icon: <Glasses className="w-3.5 h-3.5" />, tag: "#スマートグラス", lang: "ja" as TargetLanguage },
@@ -997,6 +1027,7 @@ export const ControlPanel: React.FC<ControlPanelProps> = ({
             { id: "e82" as ProductId, label: "E82", desc: "AI摄像耳机", icon: <Headphones className="w-3.5 h-3.5" />, tag: "#Headphones", lang: "en" as TargetLanguage },
             { id: "cs2pro" as ProductId, label: "CS2PRO", desc: "四语AMOLED表", icon: <Watch className="w-3.5 h-3.5" />, tag: "#CS2PRO", lang: "es" as TargetLanguage },
             { id: "s01" as ProductId, label: "S01", desc: "AI助眠眼罩", icon: <Moon className="w-3.5 h-3.5" />, tag: "#Smart Eye Mask", lang: "en" as TargetLanguage },
+            { id: "hm10" as ProductId, label: "HM10", desc: "L1+L5户外表", icon: <Mountain className="w-3.5 h-3.5" />, tag: "#HM10", lang: "ja" as TargetLanguage },
           ].map((prod) => {
             const isSelected = currentProductId === prod.id;
             return (

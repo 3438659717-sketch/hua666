@@ -839,6 +839,7 @@ export const PRODUCT_RADAR_DATA: Record<ProductId, Partial<Record<TargetLanguage
   e05: generateGenericRadar("e05", "FOSMET E05 電致変色スマートグラス"),
   e09: generateGenericRadar("e09", "FOSMET E09 超軽量40g撮影グラス"),
   g58: generateGenericRadar("g58", "FOSMET G58 女性向けスマートウォッチ"),
+  i109: generateGenericRadar("i109", "FOSMET I109 女性向けスマートウォッチ"),
   g2: generateGenericRadar("g2", "FOSMET G2 女性健康スマートウォッチ"),
   fos10: generateGenericRadar("fos10", "FOSMET FOS10 14.9g超軽量スマートウォッチ"),
   i228: {
@@ -1845,10 +1846,83 @@ export const PRODUCT_RADAR_DATA: Record<ProductId, Partial<Record<TargetLanguage
       ],
     },
   },
+  hm10: {
+    ja: {
+      productId: "hm10",
+      language: "ja",
+      productName: "FOSMET HM10 アウトドアGPSスマートウォッチ",
+      updatedAt: "2026-12-10T02:00:00Z",
+      hotwords: [
+        {
+          word: "L1+L5デュアルGPS＆オフライン地図",
+          category: "spec",
+          growthRate: "+510%",
+          heatScore: 99,
+          sampleHook: "【ガチ検証】圏外の深山でも迷わない！L1+L5デュアルGPS・オフライン地図・GPXルート・気圧高度計・電子コンパス全部入りのFOSMET HM10が価格破壊すぎる",
+          suggestedPrompt: "スマホ圏外の登山・トレランでオフライン地図とGPXナビが独立動作する実機検証フック",
+        },
+        {
+          word: "500mAh最大12日＆5ATM水泳防水",
+          category: "pain_point",
+          growthRate: "+445%",
+          heatScore: 97,
+          sampleHook: "毎日充電の時計に疲れた人へ。500mAh最大12日間タフ駆動＋5ATM水泳対応（温水・サウナ・潜水不可）のFOSMET HM10が神コスパ！",
+          suggestedPrompt: "縦走登山やキャンプでも充電切れ不安ゼロの500mAhバッテリー＆5ATM日常・水泳防水の明確解説",
+        },
+        {
+          word: "ローカル音楽直結＆脱スマホラン",
+          category: "viral_buzz",
+          growthRate: "+420%",
+          heatScore: 96,
+          sampleHook: "スマホ置いて手ぶらで走れる！2Gb内蔵ローカル音楽をBluetoothイヤホンへ直接再生できるFOSMET HM10がランナーの神ギア",
+          suggestedPrompt: "2Gbメモリに音楽を入れてBluetoothイヤホンへ直結再生し、脱スマホランニングする爽快デモ",
+        },
+        {
+          word: "100+種運動＆VO2max本格解析",
+          category: "ai_power",
+          growthRate: "+380%",
+          heatScore: 94,
+          sampleHook: "VO2max・有酸素/無酸素効果・トレーニング負荷・回復時間まで算出！6軸センサー＆生体心拍・赤/赤外血中酸素対応のFOSMET HM10",
+          suggestedPrompt: "登山・トレラン・マラソン・ゴルフ・水泳など100+スポーツとVO2max・回復時間のデータ画面紹介",
+        },
+        {
+          word: "1.43\" AMOLED＆物理3ボタンSOS",
+          category: "gadget",
+          growthRate: "+350%",
+          heatScore: 92,
+          sampleHook: "49.5mmガンメタル質感が男前すぎる！1.43インチ466×466 AMOLED＆物理3ボタン（SOS/運動/タイマー）搭載FOSMET HM10",
+          suggestedPrompt: "錆色金属ベゼル49.5mm・76gのタフ質感と手袋でも押せる3物理キー・Bluetooth通話・LINE通知",
+        },
+      ],
+      hashtags: [
+        { tag: "#FOSMET", postsCount: "4.9M", growth: "+36.2%", relevance: 100, isCore: true },
+        { tag: "#HM10", postsCount: "540K", growth: "+96.4%", relevance: 100, isCore: true },
+        { tag: "#スマートウォッチ", postsCount: "31.2M", growth: "+22.4%", relevance: 100, isCore: true },
+        { tag: "#アウトドア用品", postsCount: "24.8M", growth: "+34.5%", relevance: 98, isCore: true },
+        { tag: "#アウトドアスポーツ", postsCount: "19.6M", growth: "+38.1%", relevance: 98, isCore: true },
+        { tag: "#登山ギア", postsCount: "12.4M", growth: "+41.2%", relevance: 94, isCore: false },
+        { tag: "#トレラン", postsCount: "8.9M", growth: "+45.0%", relevance: 92, isCore: false },
+      ],
+      topCompetitorAngles: [
+        {
+          competitor: "ハイエンドGPS登山時計 (Garmin Fenix / Instinct 5〜12万円帯)",
+          hookPattern: "オフライン地図＋L1+L5デュアルGPS＋VO2max搭載モデルが高額すぎて手が出ない",
+          viewBenchmark: "1.3M+",
+          ourCounterHook: "10万円級の装備をスペック分解！L1+L5デュアルGPS・オフライン地図・GPX・気圧高度計・VO2max・ローカル音楽再生まで積んだFOSMET HM10が神コスパすぎる。",
+        },
+        {
+          competitor: "毎日充電が必要な汎用スマートウォッチ (Apple Watch等)",
+          hookPattern: "1日1回の充電ストレスと圏外登山時のマップ非対応・物理ボタン不足",
+          viewBenchmark: "1.1M+",
+          ourCounterHook: "500mAh最大12日駆動＆物理3ボタン（SOS・運動・タイマー）＋オフライン地図対応のFOSMET HM10なら、圏外の山でもバッテリー不安ゼロ。",
+        },
+      ],
+    },
+  },
 };
 
 function generateGenericRadar(productId: ProductId, productName: string): Partial<Record<TargetLanguage, CompetitorRadarData>> {
-  const isSpanish = productId === "g58" || productId === "i228" || productId === "t40";
+  const isSpanish = productId === "g58" || productId === "i109" || productId === "i228" || productId === "t40";
   const isGerman = productId === "t40";
 
   return {

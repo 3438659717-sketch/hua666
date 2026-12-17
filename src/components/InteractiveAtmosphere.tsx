@@ -301,6 +301,19 @@ const InteractiveAtmosphereComponent: React.FC<InteractiveAtmosphereProps> = ({
           stream2: "linear-gradient(240deg, rgba(79, 70, 229, 0.11) 0%, rgba(56, 189, 248, 0.07) 60%, transparent 85%)",
           glowGlow: "#6366f1",
         };
+      case "slate": // HM10 Gunmetal Titanium Outdoor Slate
+        return {
+          primarySpot: "rgba(148, 163, 184, 0.18)",
+          secondarySpot: "rgba(203, 213, 225, 0.11)",
+          ringCore: "rgba(203, 213, 225, 0.52)",
+          ringOuter: "rgba(100, 116, 139, 0.30)",
+          particles: ["#cbd5e1", "#94a3b8", "#e2e8f0", "#ffffff", "#7dd3fc"],
+          nebula1: "rgba(148, 163, 184, 0.09)",
+          nebula2: "rgba(71, 85, 105, 0.08)",
+          stream1: "linear-gradient(120deg, rgba(203, 213, 225, 0.14) 0%, rgba(100, 116, 139, 0.09) 50%, transparent 80%)",
+          stream2: "linear-gradient(240deg, rgba(148, 163, 184, 0.11) 0%, rgba(56, 189, 248, 0.06) 60%, transparent 85%)",
+          glowGlow: "#94a3b8",
+        };
       default: // REC10
         return {
           primarySpot: "rgba(96, 165, 250, 0.14)",

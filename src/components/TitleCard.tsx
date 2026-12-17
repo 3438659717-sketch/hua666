@@ -20,7 +20,7 @@ interface TitleCardProps {
   isFavorite: boolean;
 }
 
-const HIGHLIGHT_REGEX = /(FOSMET|DyMona|V18 PRO|V17 MAX|REC10|QS40|T20|C32PRO|CS2PRO|KT80|R21|E82|S01|E12|E05|E09B|E09|G58|I228|G2|FOS10|50 kPa|58 kPa|650W|65cm|65 cm|60 dB|800mAh|300mAh|300 mAh|5ATM|5 ATM|1\.85"|1,85"|AMOLED|423\+|113\+|GloryFit|Bluetooth 5\.3|BT 5\.3|AI Sleep Eye Mask|White Noise|white noise|3-Button|3 physical|FCC\/CE\/RoHS|FCC|RoHS|Heart Rate|heart rate|SleepTok|1080P|SONY|45g|40g|14\.9g|10\.66mm|390×390|120\+|160\+|40mm|8MP|POV|Cloud-Soft|cloud-soft|Dual-Mic|dual-mic|FitCloudPro|Smart Ring|Zero Subscription|\$0\/mo|\$0|5\+ Days|SpO₂|AI搭載|AI識物|AI翻訳|神コスパ|神機能|ヤバい|爆売れ|限定|話題|圧倒的|衝撃|必須|プロ級|禁断|驚愕|linterna LED|supervivencia|4K|16mm|TR90|64GB|30h|GNSS|GPS|1\.85インチ|1\.27インチ)/g;
+const HIGHLIGHT_REGEX = /(FOSMET|DyMona|V18 PRO|V17 MAX|REC10|QS40|T20|C32PRO|CS2PRO|KT80|HM10|X2Pro|R21|E82|S01|E12|E05|E09B|E09|G58|I109|I228|G2|FOS10|50 kPa|58 kPa|650W|65cm|65 cm|60 dB|800mAh|500mAh|300mAh|300 mAh|5ATM|5 ATM|1\.85"|1,85"|1\.43インチ|1\.43"|466×466|49\.5mm|L1\+L5|オフライン地図|GPX|VO2max|12日間|GloryFitPro|気圧高度計|電子コンパス|ローカル音楽|ガチ検証|価格破壊|AMOLED|423\+|113\+|GloryFit|Bluetooth 5\.3|BT 5\.3|AI Sleep Eye Mask|White Noise|white noise|3-Button|3 physical|FCC\/CE\/RoHS|FCC|RoHS|Heart Rate|heart rate|SleepTok|1080P|SONY|45g|40g|14\.9g|10\.66mm|390×390|120\+|160\+|40mm|8MP|POV|Cloud-Soft|cloud-soft|Dual-Mic|dual-mic|FitCloudPro|Smart Ring|Zero Subscription|\$0\/mo|\$0|5\+ Days|SpO₂|AI搭載|AI識物|AI翻訳|神コスパ|神機能|ヤバい|爆売れ|限定|話題|圧倒的|衝撃|必須|プロ級|禁断|驚愕|linterna LED|supervivencia|4K|16mm|TR90|64GB|30h|GNSS|GPS|SOS|1\.85インチ|1\.27インチ)/g;
 
 const TitleCardComponent: React.FC<TitleCardProps> = ({
   item,
@@ -115,6 +115,7 @@ const TitleCardComponent: React.FC<TitleCardProps> = ({
       case "e09b":
         return "sky";
       case "g58":
+      case "i109":
       case "i228":
         return "pink";
       case "g2":
@@ -129,6 +130,8 @@ const TitleCardComponent: React.FC<TitleCardProps> = ({
         return "amber";
       case "s01":
         return "indigo";
+      case "hm10":
+        return "slate";
       default:
         return "blue";
     }
@@ -187,7 +190,7 @@ const TitleCardComponent: React.FC<TitleCardProps> = ({
           </span>
         );
       }
-      if (["CS2PRO", "E82", "S01", "E12", "E09", "E09B", "E05", "KT80", "REC10", "QS40", "G58", "I228", "G2", "T20", "C32PRO", "FOS10", "R21", "V18 PRO", "V17 MAX"].includes(part)) {
+      if (["CS2PRO", "E82", "S01", "HM10", "X2Pro", "E12", "E09", "E09B", "E05", "KT80", "REC10", "QS40", "G58", "I109", "I228", "G2", "T20", "C32PRO", "FOS10", "R21", "V18 PRO", "V17 MAX"].includes(part)) {
         return (
           <span
             key={i}
@@ -196,6 +199,8 @@ const TitleCardComponent: React.FC<TitleCardProps> = ({
                 ? "bg-amber-500/30 border border-amber-400/60 text-amber-200"
                 : part === "S01"
                 ? "bg-indigo-500/35 border border-indigo-400/60 text-indigo-100"
+                : part === "HM10" || part === "X2Pro"
+                ? "bg-slate-400/30 border border-slate-300/60 text-slate-100"
                 : part === "E82"
                 ? "bg-violet-500/30 border border-violet-400/60"
                 : "bg-blue-500/25 border border-blue-400/50"
@@ -205,14 +210,16 @@ const TitleCardComponent: React.FC<TitleCardProps> = ({
           </span>
         );
       }
-      // Core hard specs: 800mAh, 5ATM, 1080P, SONY, 14.9g, 45g, 40mm, 8MP, POV, 160+, 1.85", AMOLED, 423+, 113+, 5 ATM, 300mAh, GloryFit, S01 sleep specs, etc.
-      if (["50 kPa", "58 kPa", "650W", "65cm", "65 cm", "60 dB", "800mAh", "300mAh", "300 mAh", "5ATM", "5 ATM", "1.85\"", "1,85\"", "AMOLED", "423+", "113+", "GloryFit", "Bluetooth 5.3", "BT 5.3", "AI Sleep Eye Mask", "White Noise", "white noise", "3-Button", "3 physical", "FCC/CE/RoHS", "FCC", "RoHS", "Heart Rate", "heart rate", "SleepTok", "45g", "40g", "14.9g", "10.66mm", "390×390", "120+", "160+", "40mm", "8MP", "POV", "Cloud-Soft", "cloud-soft", "Dual-Mic", "dual-mic", "1080P", "4K", "16mm", "64GB", "30h", "GNSS", "GPS", "1.85インチ", "1.27インチ", "Smart Ring", "Zero Subscription", "$0/mo", "$0", "5+ Days", "SpO₂"].includes(part)) {
+      // Core hard specs: 800mAh, 500mAh, 5ATM, 1080P, SONY, 14.9g, 45g, 40mm, 8MP, POV, 160+, 1.85", AMOLED, L1+L5, GPX, VO2max, etc.
+      if (["50 kPa", "58 kPa", "650W", "65cm", "65 cm", "60 dB", "800mAh", "500mAh", "300mAh", "300 mAh", "5ATM", "5 ATM", "1.85\"", "1,85\"", "1.43インチ", "1.43\"", "466×466", "49.5mm", "L1+L5", "オフライン地図", "GPX", "VO2max", "12日間", "GloryFitPro", "気圧高度計", "電子コンパス", "ローカル音楽", "SOS", "AMOLED", "423+", "113+", "GloryFit", "Bluetooth 5.3", "BT 5.3", "AI Sleep Eye Mask", "White Noise", "white noise", "3-Button", "3 physical", "FCC/CE/RoHS", "FCC", "RoHS", "Heart Rate", "heart rate", "SleepTok", "45g", "40g", "14.9g", "10.66mm", "390×390", "120+", "160+", "40mm", "8MP", "POV", "Cloud-Soft", "cloud-soft", "Dual-Mic", "dual-mic", "1080P", "4K", "16mm", "64GB", "30h", "GNSS", "GPS", "1.85インチ", "1.27インチ", "Smart Ring", "Zero Subscription", "$0/mo", "$0", "5+ Days", "SpO₂"].includes(part)) {
         return (
           <span
             key={i}
             className={`font-bold px-2 py-0.5 rounded-[6px] mx-0.5 font-mono text-[13.5px] inline-block ${
               ["1.85\"", "1,85\"", "AMOLED", "423+", "113+", "5 ATM", "300mAh", "300 mAh", "GloryFit", "Bluetooth 5.3", "BT 5.3"].includes(part)
                 ? "bg-amber-500/20 border border-amber-400/50 text-amber-200"
+                : ["500mAh", "1.43インチ", "1.43\"", "466×466", "49.5mm", "L1+L5", "オフライン地図", "GPX", "VO2max", "12日間", "GloryFitPro", "気圧高度計", "電子コンパス", "ローカル音楽", "SOS"].includes(part)
+                ? "bg-slate-400/25 border border-slate-300/55 text-slate-100"
                 : ["AI Sleep Eye Mask", "White Noise", "white noise", "3-Button", "3 physical", "FCC/CE/RoHS", "FCC", "RoHS", "Heart Rate", "heart rate", "SleepTok"].includes(part)
                 ? "bg-indigo-500/25 border border-indigo-400/50 text-indigo-200"
                 : ["40mm", "8MP", "POV", "160+", "Cloud-Soft", "cloud-soft", "Dual-Mic", "dual-mic"].includes(part)
@@ -224,7 +231,7 @@ const TitleCardComponent: React.FC<TitleCardProps> = ({
           </span>
         );
       }
-      if (["神コスパ", "神機能", "圧倒的", "プロ級"].includes(part)) {
+      if (["神コスパ", "神機能", "圧倒的", "プロ級", "ガチ検証", "価格破壊"].includes(part)) {
         return (
           <span key={i} className="font-bold px-1.5 py-0.5 rounded-[6px] bg-amber-500/20 border border-amber-400/50 text-amber-300 mx-0.5 inline-block">
             {part}

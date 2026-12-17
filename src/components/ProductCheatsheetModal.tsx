@@ -24,6 +24,7 @@ import {
   Share2,
   Gem,
   Moon,
+  Mountain,
 } from "lucide-react";
 import { PRODUCTS_CONFIG } from "../data/templates";
 import { ProductId } from "../types";
@@ -57,7 +58,7 @@ export const ProductCheatsheetModal: React.FC<ProductCheatsheetModalProps> = ({
   if (!isOpen) return null;
 
   const currentProduct = PRODUCTS_CONFIG[selectedProductId] || PRODUCTS_CONFIG.rec10;
-  const isG58 = selectedProductId === "g58";
+  const isG58 = selectedProductId === "g58" || selectedProductId === "i109";
   const isKt80 = selectedProductId === "kt80";
 
   const handleCopyTags = () => {
@@ -87,6 +88,7 @@ export const ProductCheatsheetModal: React.FC<ProductCheatsheetModalProps> = ({
       case "i228":
         return <Heart className="w-4 h-4" />;
       case "g58":
+      case "i109":
         return <Sparkles className="w-4 h-4" />;
       case "e09b":
       case "e09":
@@ -108,6 +110,8 @@ export const ProductCheatsheetModal: React.FC<ProductCheatsheetModalProps> = ({
         return <Gem className="w-4 h-4" />;
       case "s01":
         return <Moon className="w-4 h-4" />;
+      case "hm10":
+        return <Mountain className="w-4 h-4" />;
       default:
         return <Mic className="w-4 h-4" />;
     }
@@ -125,6 +129,7 @@ export const ProductCheatsheetModal: React.FC<ProductCheatsheetModalProps> = ({
     "c32pro",
     "kt80",
     "g58",
+    "i109",
     "i228",
     "g2",
     "fos10",
@@ -134,6 +139,7 @@ export const ProductCheatsheetModal: React.FC<ProductCheatsheetModalProps> = ({
     "e82",
     "cs2pro",
     "s01",
+    "hm10",
   ];
 
   // Dynamic Storyboards per product

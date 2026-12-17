@@ -12,7 +12,8 @@ export type CardThemeColor =
   | "pink"
   | "teal"
   | "orange"
-  | "indigo";
+  | "indigo"
+  | "slate";
 
 interface TiltGlassCardProps {
   children: React.ReactNode;
@@ -101,6 +102,8 @@ export const TiltGlassCard: React.FC<TiltGlassCardProps> = ({
         return "radial-gradient(480px circle at var(--spot-x, 50%) var(--spot-y, 50%), rgba(45, 212, 191, 0.22), rgba(20, 184, 166, 0.08) 45%, transparent 75%)";
       case "indigo":
         return "radial-gradient(480px circle at var(--spot-x, 50%) var(--spot-y, 50%), rgba(99, 102, 241, 0.25), rgba(129, 140, 248, 0.09) 45%, transparent 75%)";
+      case "slate":
+        return "radial-gradient(480px circle at var(--spot-x, 50%) var(--spot-y, 50%), rgba(148, 163, 184, 0.28), rgba(203, 213, 225, 0.10) 45%, transparent 75%)";
       default:
         return "radial-gradient(480px circle at var(--spot-x, 50%) var(--spot-y, 50%), rgba(0, 119, 250, 0.22), rgba(56, 189, 248, 0.08) 45%, transparent 75%)";
     }

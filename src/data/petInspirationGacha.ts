@@ -123,6 +123,18 @@ export const INSPIRATION_CARDS_POOL: InspirationCard[] = [
     keywords: "ローズゴールド レディース ジュエリー 生理周期",
   },
   {
+    id: "gacha_i109_1",
+    productId: "i109",
+    productName: "I109 奢华玫瑰金时尚表",
+    category: "gadget",
+    theme: "千元质感百元价格的穿搭顶流",
+    hookIdea: "【高級ブランドに見えて実は高機能スマートウォッチ？】",
+    targetPainPoint: "常规智能手表塑料感重，搭配职业装或晚礼服显得突兀掉档次",
+    sceneDescription: "精工雕刻钻石表圈与米兰尼斯玫瑰金钢带，抬腕亮屏瞬间展现健康心率监测",
+    sampleCopy: "【アクセ感覚で身につける】上品なローズゴールドと輝くベゼルで女子力UP！FOSMET I109は生理周期管理も通知もバッチリ対応。自分へのご褒美やプレゼントにも最適！ #I109 #FOSMET #大人女子 #オフィスカジュアル",
+    keywords: "ローズゴールド レディース ジュエリー 生理周期",
+  },
+  {
     id: "gacha_t40_1",
     productId: "t40",
     productName: "FOSMET T40 4G儿童安全手表",
@@ -193,6 +205,18 @@ export const INSPIRATION_CARDS_POOL: InspirationCard[] = [
     sceneDescription: "柔软透气黑色 FOSMET S01 轻戴上眼，特写内侧眉心心率指示灯与睡眠传感器，长按3秒开机放内置白噪音或蓝牙听有声书，躺卧闭眼三键盲操切歌，清晨打开专属 App(搜“S01”)查看睡眠数据分析报告",
     sampleCopy: "Ditch painful bedtime earbuds and bulky sleep trackers: FOSMET S01 fuses built-in white noise, Bluetooth music/audiobooks, forehead HR & sleep monitoring with App reports, and 3-button blind control in a cool breathable black mask. #FOSMET #S01 #Smart Eye Mask #Healthy Living #Sleep",
     keywords: "Built-In White Noise Bluetooth Audiobooks Forehead Sleep Sensor 3-Button Blind Control FCC CE RoHS",
+  },
+  {
+    id: "gacha_hm10_1",
+    productId: "hm10",
+    productName: "FOSMET HM10 日区户外双频GPS智能手表",
+    category: "all_mixed",
+    theme: "L1+L5双频独立GPS离线地图 × 500mAh最大12日+5ATM游泳 × 本地音乐直连耳机神性价比",
+    hookIdea: "【ガチ検証】L1+L5デュアルGPS・オフライン地図・GPXルート・500mAh最大12日でこの価格！？",
+    targetPainPoint: "登山越野山区没信号怕迷路、高端户外表动辄数万日元、跑步带手机听歌笨重、一天一充续航焦虑",
+    sceneDescription: "锖色金属表圈49.5mm硬核特写，1.43英寸466×466 AMOLED亮屏展示离线区域地图与GPX轨迹、气压高度计与地磁罗盘，左下键一按进100+运动测VO2max，手表直连蓝牙耳机脱手机畅跑",
+    sampleCopy: "【ガチ検証】L1+L5デュアルGPS・オフライン地図・GPXルート導入・気圧高度計・電子コンパス・500mAh最大12日・ローカル音楽直結再生まで全部入り！FOSMET HM10がアウトドア時計の価格破壊レベル #FOSMET #HM10 #スマートウォッチ #アウトドア用品 #アウトドアスポーツ",
+    keywords: "L1+L5デュアルGPS オフライン地図 GPXルート 500mAh最大12日 ローカル音楽直結 VO2max",
   },
 ];
 

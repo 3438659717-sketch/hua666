@@ -84,6 +84,9 @@ export function getDefaultTagsForProduct(productId: string = "rec10", language: 
     if (language === "it") return "#FOSMET #CS2PRO #smartwatch #outfit #salutedonna";
     return "#FOSMET #CS2PRO #reloj inteligente #ropa inteligente #Atuendo";
   }
+  if (productId === "hm10") {
+    return "#FOSMET #HM10 #スマートウォッチ #アウトドア用品 #アウトドアスポーツ";
+  }
   if (productId === "s01") {
     return "#FOSMET #S01 #Smart Eye Mask #Healthy Living #Sleep";
   }
@@ -128,6 +131,11 @@ export function getDefaultTagsForProduct(productId: string = "rec10", language: 
     return language === "de"
       ? "#FOSMET #G58 #Smartwatch #Outfit #Frauengesundheit"
       : "#FOSMET #G58 #RelojInteligente #ModaFemenina #SaludMujer";
+  }
+  if (productId === "i109") {
+    return language === "de"
+      ? "#FOSMET #I109 #Smartwatch #Outfit #Frauengesundheit"
+      : "#FOSMET #I109 #RelojInteligente #ModaFemenina #SaludMujer";
   }
   if (productId === "i228") {
     if (language === "de") return "#FOSMET #I228 #Frauengesundheit #Outfit #Smartwatch";

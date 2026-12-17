@@ -23,6 +23,7 @@ import {
   Radar,
   Gem,
   Moon,
+  Mountain,
 } from "lucide-react";
 import { ProductId, TargetLanguage } from "../types";
 import { PRODUCTS_CONFIG } from "../data/templates";
@@ -138,6 +139,14 @@ export const Header: React.FC<HeaderProps> = ({
       themeColor: "text-pink-400",
     },
     {
+      id: "i109",
+      label: "I109",
+      subLabel: "时尚腕表",
+      icon: <Sparkles className="w-3.5 h-3.5" />,
+      activeClass: "bg-pink-500 text-white shadow-[0_4px_20px_rgba(244,114,182,0.5)] border-pink-300/50",
+      themeColor: "text-pink-400",
+    },
+    {
       id: "i228",
       label: "I228",
       subLabel: "女性便携",
@@ -217,6 +226,14 @@ export const Header: React.FC<HeaderProps> = ({
       activeClass: "bg-indigo-500 text-white shadow-[0_4px_20px_rgba(99,102,241,0.5)] border-indigo-300/50",
       themeColor: "text-indigo-400",
     },
+    {
+      id: "hm10",
+      label: "HM10",
+      subLabel: "L1+L5户外表",
+      icon: <Mountain className="w-3.5 h-3.5" />,
+      activeClass: "bg-slate-300 text-slate-950 font-extrabold shadow-[0_4px_20px_rgba(148,163,184,0.5)] border-slate-200/70",
+      themeColor: "text-slate-300",
+    },
   ];
 
   const currentNav = productNavList.find((p) => p.id === currentProductId) || productNavList[0];
@@ -225,7 +242,7 @@ export const Header: React.FC<HeaderProps> = ({
     if (currentProductId === "r21" || currentProductId === "e82" || currentProductId === "s01" || currentLanguage === "en") {
       return "TikTok 美区英文营销";
     }
-    if (currentProductId === "cs2pro" || currentProductId === "t40" || currentProductId === "v18pro" || currentProductId === "v17max" || currentProductId === "kt80" || currentProductId === "g58" || currentProductId === "i228" || currentProductId === "c32pro") {
+    if (currentProductId === "cs2pro" || currentProductId === "t40" || currentProductId === "v18pro" || currentProductId === "v17max" || currentProductId === "kt80" || currentProductId === "g58" || currentProductId === "i109" || currentProductId === "i228" || currentProductId === "c32pro") {
       if (currentLanguage === "it") return "TikTok 意大利语区营销";
       if (currentLanguage === "fr") return "TikTok 法语区营销";
       return currentLanguage === "de" ? "TikTok 德语区营销" : "TikTok 西语区营销";

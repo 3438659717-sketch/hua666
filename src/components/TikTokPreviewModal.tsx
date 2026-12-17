@@ -51,23 +51,25 @@ export const TikTokPreviewModal: React.FC<TikTokPreviewModalProps> = ({
   if (!isOpen || !item) return null;
 
   const pid = item.productId;
-  const isS01 = pid === "s01" || item.title.includes("S01");
-  const isE82 = !isS01 && (pid === "e82" || item.title.includes("E82"));
-  const isR21 = !isS01 && !isE82 && (pid === "r21" || item.title.includes("R21"));
-  const isCs2pro = !isS01 && !isE82 && !isR21 && (pid === "cs2pro" || item.title.includes("CS2PRO"));
+  const isHm10 = pid === "hm10" || item.title.includes("HM10");
+  const isS01 = !isHm10 && (pid === "s01" || item.title.includes("S01"));
+  const isE82 = !isHm10 && !isS01 && (pid === "e82" || item.title.includes("E82"));
+  const isR21 = !isHm10 && !isS01 && !isE82 && (pid === "r21" || item.title.includes("R21"));
+  const isCs2pro = !isHm10 && !isS01 && !isE82 && !isR21 && (pid === "cs2pro" || item.title.includes("CS2PRO"));
   const isV18pro = !isE82 && !isR21 && !isCs2pro && (pid === "v18pro" || item.title.includes("V18 PRO") || item.title.includes("V18PRO"));
   const isT40 = !isE82 && !isR21 && !isCs2pro && !isV18pro && (pid === "t40" || item.title.includes("T40"));
   const isC32pro = !isE82 && !isR21 && !isCs2pro && !isV18pro && !isT40 && (pid === "c32pro" || item.title.includes("C32PRO"));
   const isFos10 = !isR21 && !isV18pro && !isT40 && !isC32pro && (pid === "fos10" || item.title.includes("FOS10"));
   const isG2 = !isR21 && !isFos10 && !isT40 && !isC32pro && (pid === "g2" || item.title.includes("G2"));
   const isG58 = !isR21 && !isFos10 && !isG2 && !isT40 && !isC32pro && (pid === "g58" || item.title.includes("G58"));
-  const isI228 = !isR21 && !isFos10 && !isG2 && !isG58 && !isT40 && !isC32pro && (pid === "i228" || item.title.includes("I228"));
-  const isE09 = !isR21 && !isFos10 && !isG2 && !isG58 && !isI228 && !isT40 && !isC32pro && (pid === "e09" || item.title.includes("E09"));
-  const isE05 = !isR21 && !isFos10 && !isG2 && !isG58 && !isI228 && !isE09 && !isT40 && !isC32pro && (pid === "e05" || item.title.includes("E05"));
-  const isE12 = !isR21 && !isFos10 && !isG2 && !isG58 && !isI228 && !isE09 && !isE05 && !isT40 && !isC32pro && (pid === "e12" || item.title.includes("E12"));
-  const isKt80 = !isR21 && !isFos10 && !isG2 && !isG58 && !isI228 && !isE09 && !isE05 && !isE12 && !isT40 && !isC32pro && (pid === "kt80" || item.title.includes("KT80"));
-  const isT20 = !isR21 && !isFos10 && !isG2 && !isG58 && !isI228 && !isE09 && !isE05 && !isE12 && !isKt80 && !isT40 && !isC32pro && (pid === "t20" || item.title.includes("T20"));
-  const isQs40 = !isR21 && !isFos10 && !isG2 && !isG58 && !isI228 && !isE09 && !isE05 && !isE12 && !isKt80 && !isT20 && !isT40 && !isC32pro && (pid === "qs40" || item.title.includes("QS40"));
+  const isI109 = !isR21 && !isFos10 && !isG2 && !isG58 && !isT40 && !isC32pro && (pid === "i109" || item.title.includes("I109"));
+  const isI228 = !isR21 && !isFos10 && !isG2 && !isG58 && !isI109 && !isT40 && !isC32pro && (pid === "i228" || item.title.includes("I228"));
+  const isE09 = !isR21 && !isFos10 && !isG2 && !isG58 && !isI109 && !isI228 && !isT40 && !isC32pro && (pid === "e09" || item.title.includes("E09"));
+  const isE05 = !isR21 && !isFos10 && !isG2 && !isG58 && !isI109 && !isI228 && !isE09 && !isT40 && !isC32pro && (pid === "e05" || item.title.includes("E05"));
+  const isE12 = !isR21 && !isFos10 && !isG2 && !isG58 && !isI109 && !isI228 && !isE09 && !isE05 && !isT40 && !isC32pro && (pid === "e12" || item.title.includes("E12"));
+  const isKt80 = !isR21 && !isFos10 && !isG2 && !isG58 && !isI109 && !isI228 && !isE09 && !isE05 && !isE12 && !isT40 && !isC32pro && (pid === "kt80" || item.title.includes("KT80"));
+  const isT20 = !isR21 && !isFos10 && !isG2 && !isG58 && !isI109 && !isI228 && !isE09 && !isE05 && !isE12 && !isKt80 && !isT40 && !isC32pro && (pid === "t20" || item.title.includes("T20"));
+  const isQs40 = !isR21 && !isFos10 && !isG2 && !isG58 && !isI109 && !isI228 && !isE09 && !isE05 && !isE12 && !isKt80 && !isT20 && !isT40 && !isC32pro && (pid === "qs40" || item.title.includes("QS40"));
 
   const handleCopy = () => {
     onCopy(item.title);
@@ -145,6 +147,7 @@ export const TikTokPreviewModal: React.FC<TikTokPreviewModalProps> = ({
   };
 
   const getProductModelTitle = () => {
+    if (isHm10) return "FOSMET HM10 户外双频GPS智能手表";
     if (isS01) return "FOSMET S01 智能助眠监测眼罩";
     if (isE82) return "FOSMET E82 三合一头戴式智能摄像耳机";
     if (isR21) return "FOSMET R21 零月费超轻薄智能戒指";
@@ -155,6 +158,7 @@ export const TikTokPreviewModal: React.FC<TikTokPreviewModalProps> = ({
     if (isFos10) return "FOSMET FOS10 14.9g超轻便携女性智能手表";
     if (isG2) return "FOSMET G2 多功能女性健康智能手表";
     if (isG58) return "FOSMET G58 女性时尚健康智能腕表";
+    if (isI109) return "FOSMET I109 女性时尚健康智能腕表";
     if (isI228) return "FOSMET I228 女性时尚健康智能腕表";
     if (isE09) return "FOSMET E09 SONY高清POV摄像防蓝光眼镜";
     if (isE05) return "FOSMET E05 4档电致变色AI同传智能眼镜";
@@ -373,7 +377,9 @@ export const TikTokPreviewModal: React.FC<TikTokPreviewModalProps> = ({
               <span className="text-xs font-bold text-white">
                 {isS01 || isE82 || isR21 || item.language === "en"
                   ? "@fosmet.us"
-                  : isCs2pro || isKt80 || isI228 || isT40 || isC32pro || isG58
+                  : isHm10
+                  ? "@fosmet.jp"
+                  : isCs2pro || isKt80 || isI228 || isT40 || isC32pro || isG58 || isI109
                   ? item.language === "it"
                     ? "@fosmet.italia"
                     : item.language === "fr"

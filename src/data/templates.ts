@@ -7,6 +7,7 @@ import { generateE05AlgorithmicTitles, E05_FIXED_TAGS } from "./e05Templates";
 import { generateE09AlgorithmicTitles, E09_FIXED_TAGS } from "./e09Templates";
 import { generateE09BAlgorithmicTitles, E09B_FIXED_TAGS } from "./e09bTemplates";
 import { generateG58AlgorithmicTitles, G58_SPANISH_TAGS, G58_GERMAN_TAGS } from "./g58Templates";
+import { generateI109AlgorithmicTitles, I109_SPANISH_TAGS, I109_GERMAN_TAGS } from "./i109Templates";
 import { generateG2AlgorithmicTitles, G2_FIXED_TAGS } from "./g2Templates";
 import { generateFos10AlgorithmicTitles, FOS10_FIXED_TAGS } from "./fos10Templates";
 import { generateI228AlgorithmicTitles, I228_FIXED_TAGS } from "./i228Templates";
@@ -18,6 +19,7 @@ import { generateR21AlgorithmicTitles, R21_ENGLISH_TAGS } from "./r21Templates";
 import { generateE82AlgorithmicTitles, E82_ENGLISH_TAGS } from "./e82Templates";
 import { generateCs2proAlgorithmicTitles, CS2PRO_SPANISH_TAGS } from "./cs2proTemplates";
 import { generateS01AlgorithmicTitles, S01_ENGLISH_TAGS } from "./s01Templates";
+import { generateHm10AlgorithmicTitles, HM10_JAPANESE_TAGS } from "./hm10Templates";
 import { getChineseTranslation } from "../utils/translator";
 import { getHolidayById } from "./holidays";
 
@@ -332,6 +334,38 @@ export const PRODUCTS_CONFIG: Record<ProductId, ProductConfig> = {
       "Bluetooth 5.3 蓝牙高清通话 (100联系人) + 双击唤醒语音助手 + 120+ 运动模式 + IP68 防水",
     ],
   },
+  i109: {
+    id: "i109",
+    brand: "FOSMET",
+    model: "I109",
+    name: "FOSMET I109",
+    japaneseType: "レディース ファッション スマートウォッチ / Reloj Inteligente Elegante para Mujer",
+    shortDesc: "1.27\" 390×390 HD触控屏 ✕ 98%高屏占比 ✕ 女性生理周期管理 ✕ 24/7健康监测 ✕ 120+运动模式 ✕ 蓝牙5.3高清通话 ✕ 米兰尼斯+硅胶双表带",
+    fixedTags: "#FOSMET #I109 #reloj inteligente #Atuendo #Salud de la mujer",
+    defaultLanguage: "es",
+    supportedLanguages: ["es", "de"],
+    badge: "女性时尚智能手表",
+    accentColor: "#EC4899",
+    tiktokFormula: "笨重手表/穿搭难痛点反转 + 1.27\" 390x390高清屏/米兰尼斯与硅胶双表带时尚展示 + 女性经期排卵管理/蓝牙通话/120+运动直给",
+    specs: [
+      { label: "屏幕与显示", value: "1.27 英寸高清触控屏 / 390×390 分辨率 / 约98% 屏占比 / 高硬度玻璃与防指纹涂层" },
+      { label: "外观与双表带", value: "轻盈时尚设计，标配 米兰尼斯金属表带 ＆ 亲肤硅胶表带 自由更换" },
+      { label: "女性专属健康", value: "女性生理周期管理：经期记录、排卵期/安全期预测、经期提醒及孕期记录" },
+      { label: "24/7 全天候健康", value: "全天候心率连续监测、SpO₂血氧饱和度、血压测量、科学睡眠监测(21:30-次日12:00)、压力、情绪与呼吸训练" },
+      { label: "运动追踪", value: "120+ 种运动模式（步数、距离、卡路里，涵盖跑步、瑜伽、健身等场景）" },
+      { label: "蓝牙高清通话", value: "Bluetooth 5.3 蓝牙通话（腕上直接拨号/接听、内置扬声器、100个常用联系人存储、数字拨号盘）" },
+      { label: "语音助手与SOS", value: "双击上按键快速唤醒 AI 语音助手，长按支持一键紧急 SOS 电话" },
+      { label: "实用工具生态", value: "实时天气预报、音乐播放控制、手机拍照遥控(晃动/点击拍摄)、查找手机、闹钟、秒表、小游戏" },
+      { label: "防水与App互联", value: "IP68 专业级防尘防水 / GloryFit App 深度同步数据与表盘切换" },
+      { label: "固定标签(西语)", value: "#FOSMET #I109 #reloj inteligente #Atuendo #Salud de la mujer" },
+      { label: "固定标签(德语)", value: "#FOSMET #I109 #Smartwatch #Outfit #Frauengesundheit" },
+    ],
+    highlights: [
+      "1.27\" 390×390 高清触控屏 (98%屏占比) + 米兰尼斯与硅胶双表带随心切换，百搭任何 OOTD 穿搭",
+      "女性专属生理周期与排卵期管理 + 24/7 心率/血氧/深度睡眠监测 + 呼吸减压，全天候贴心守护",
+      "Bluetooth 5.3 蓝牙高清通话 (100联系人) + 双击唤醒语音助手 + 120+ 运动模式 + IP68 防水",
+    ],
+  },
   g2: {
     id: "g2",
     brand: "FOSMET",
@@ -625,6 +659,36 @@ export const PRODUCTS_CONFIG: Record<ProductId, ProductConfig> = {
       "内置白噪音 + 蓝牙音乐/有声书双模式助眠：躺卧不硌耳，轻松营造沉浸式睡前放松氛围",
       "内侧眉心心率指示灯与睡眠监测传感器：开机蓝牙搜“S01”连接专属 App，随时查看睡眠数据与分析报告",
       "柔软透气亲肤材质 + 可调节松紧绑带 + 正面三枚实体按键躺卧盲操，通过 FCC/CE/RoHS 认证安心整晚佩戴",
+    ],
+  },
+  hm10: {
+    id: "hm10",
+    brand: "FOSMET",
+    model: "HM10",
+    name: "FOSMET HM10",
+    japaneseType: "本格デュアルGPS・オフライン地図アウトドアウォッチ",
+    shortDesc: "日区男士硬核户外智能手表（代号X2Pro）・锖色/银灰金属表圈49.5mm/76g三实体键(SOS)・1.43\" 466×466 AMOLED・ATS3085S+2Gb・L1+L5双频独立GPS/离线区域地图/GPX轨迹导航/气压高度计/电子罗盘・100+运动(VO2max/训练负荷/恢复时间)・活体心率+红光/红外血氧・500mAh最长12天+5ATM游泳防水・本地音乐直连蓝牙耳机+GloryFitPro 28语",
+    fixedTags: HM10_JAPANESE_TAGS,
+    defaultLanguage: "ja",
+    supportedLanguages: ["ja"],
+    badge: "L1+L5离线地图表",
+    accentColor: "#94A3B8",
+    tiktokFormula: "全能户外均衡混排 × 硬核实测神性价比风（L1+L5双频离线地图GPX ✕ 500mAh 12天与5ATM游泳防水 ✕ 100+运动VO2max与活体心率红光血氧 ✕ 1.43\" AMOLED与本地音乐直连耳机）",
+    specs: [
+      { label: "外观尺寸与配件", value: "锖色/银灰色金属质感表圈 + 复合机身，表径 49.5mm / 厚 13.7mm（不含心率凸起）/ 净重 76g（毛重 198.5g，包装 165×95×33mm）；22mm 宽/总长 270.5mm 硅胶表带；含腕表、2PIN 磁吸充电线、多语言说明书" },
+      { label: "三实体按键布局", value: "右上键：开关机/亮屏/返回表盘/长按触发 SOS；右下键：自定义短按 + 长按计时器；左下键：短按运动列表 + 长按秒表" },
+      { label: "AMOLED 屏与表盘", value: "1.43 英寸 AMOLED 高清圆屏（466×466），支持抬手亮屏、亮度/时长调节、息屏时钟与覆盖息屏；内置 10 款表盘 + APP 推送与自定义" },
+      { label: "平台与双频独立导航", value: "ATS3085S 主控 + 2Gb 内存 + BLE5.3/BT5.0；芯宇物 L1+L5 双频独立 GPS（CC0258B），支持离线区域地图、GPX 轨迹导入导航、星历更新；歌尔 SPL07-003 气压高度计 + 美新 MMC5603NJ 地磁电子罗盘" },
+      { label: "运动与专业训练算法", value: "LSM6DS0W 六轴传感器 + 赛维 P08 运动算法；100+ 运动模式（登山/越野/跑步/马拉松/骑行/游泳/高尔夫等）及自动识别；输出 VO2max、有氧/无氧训练效果、训练负荷、恢复时间与个人化心率区间" },
+      { label: "24h 活体健康监测", value: "维客昕源 VC9213A+VP60A5+2*LED 活体心率与红光/红外光血氧传感器；支持 24h 心率趋势、血氧、睡眠分期（深睡/浅睡/清醒次数）、压力、呼吸训练、女性健康与活跃指标" },
+      { label: "续航与 5ATM 防水", value: "500mAh 聚合物锂电池，2PIN 磁吸充电，官方标称典型续航最长可达 12 天；5ATM 防水等级（支持日常防水及游泳，不可用于热水澡、桑拿或潜水）" },
+      { label: "生态与全能实用功能", value: "兼容 iOS 9.0+ / Android 9.0+，配套 GloryFitPro（手表 28 语 / APP 16 语）；1507 防水喇叭 + 敏芯硅唛，支持蓝牙通话、LINE/微信/短信/Instagram 提醒、本地音乐直连蓝牙耳机、录音、语音助手、SOS、离腕锁屏密码及天气/世界时钟/计算器等" },
+      { label: "固定标签 (日语)", value: "#FOSMET #HM10 #スマートウォッチ #アウトドア用品 #アウトドアスポーツ" },
+    ],
+    highlights: [
+      "L1+L5 双频独立 GPS + 离线区域地图 + GPX 轨迹导入 + 气压高度计 + 地磁电子罗盘，无信号深山也能精准导航",
+      "500mAh 最长 12 天续航 + 5ATM 日常/游泳防水 + 49.5mm 锖色金属表圈与三实体按键（含长按 SOS 呼叫）",
+      "1.43\" 466×466 AMOLED + 100+ 运动（VO2max/训练负荷）+ 活体心率/红光血氧 + 本地音乐直连耳机与蓝牙通话/LINE 提醒",
     ],
   },
 };
@@ -1107,6 +1171,8 @@ export function generateAlgorithmicTitles(
     rawResults = generateE09BAlgorithmicTitles(category, customKeyword, customTags, String(batchSeed));
   } else if (productId === "g58") {
     rawResults = generateG58AlgorithmicTitles("FOSMET", "G58", category, customKeyword, customTags, language);
+  } else if (productId === "i109") {
+    rawResults = generateI109AlgorithmicTitles("FOSMET", "I109", category, customKeyword, customTags, language);
   } else if (productId === "g2") {
     rawResults = generateG2AlgorithmicTitles(category, customKeyword, customTags, batchSeed);
   } else if (productId === "fos10") {
@@ -1129,6 +1195,8 @@ export function generateAlgorithmicTitles(
     rawResults = generateCs2proAlgorithmicTitles(category, customKeyword, customTags, batchSeed, language || "es");
   } else if (productId === "s01") {
     rawResults = generateS01AlgorithmicTitles(category, customKeyword, customTags, batchSeed, language || "en");
+  } else if (productId === "hm10") {
+    rawResults = generateHm10AlgorithmicTitles(category, customKeyword, customTags, batchSeed, "ja");
   } else {
     const brand = "FOSMET";
     const model = "REC10";
@@ -1239,7 +1307,7 @@ export function generateAlgorithmicTitles(
     rawResults = generatedList;
   }
 
-  const isJapaneseProduct = ["rec10", "qs40", "t20", "e12", "e05", "e09", "e09b", "g2", "fos10"].includes(productId);
+  const isJapaneseProduct = ["rec10", "qs40", "t20", "e12", "e05", "e09", "e09b", "g2", "fos10", "hm10"].includes(productId);
   const effectiveLang: TargetLanguage = (productId === "r21" || productId === "e82" || productId === "s01") ? "en" : isJapaneseProduct ? "ja" : (language || "es");
   const holidayItem = getHolidayById(holiday, effectiveLang);
 

@@ -102,6 +102,7 @@ export default function App() {
       case "g2":
         return "purple";
       case "g58":
+      case "i109":
       case "i228":
         return "pink";
       case "e09":
@@ -124,6 +125,8 @@ export default function App() {
         return "purple";
       case "s01":
         return "indigo";
+      case "hm10":
+        return "slate";
       default:
         return "blue";
     }
@@ -142,6 +145,7 @@ export default function App() {
       case "g2":
         return "text-purple-300";
       case "g58":
+      case "i109":
       case "i228":
         return "text-pink-300";
       case "e09":
@@ -166,6 +170,8 @@ export default function App() {
         return "text-amber-300";
       case "s01":
         return "text-indigo-300";
+      case "hm10":
+        return "text-slate-300";
       default:
         return "text-blue-300";
     }
@@ -197,7 +203,7 @@ export default function App() {
               ? "意大利语"
               : activeParams.language === "fr"
               ? "法语"
-              : targetProd === "cs2pro" || targetProd === "kt80" || targetProd === "g58" || targetProd === "i228" || targetProd === "t40" || targetProd === "v18pro" || targetProd === "v17max" || targetProd === "c32pro"
+              : targetProd === "cs2pro" || targetProd === "kt80" || targetProd === "g58" || targetProd === "i109" || targetProd === "i228" || targetProd === "t40" || targetProd === "v18pro" || targetProd === "v17max" || targetProd === "c32pro"
               ? activeParams.language === "de"
                 ? "德语"
                 : "西语"
@@ -286,7 +292,7 @@ export default function App() {
             ? "en"
             : productId === "v17max"
             ? "de"
-            : productId === "cs2pro" || productId === "kt80" || productId === "g58" || productId === "i228" || productId === "c32pro" || productId === "v18pro" || productId === "t40"
+            : productId === "cs2pro" || productId === "kt80" || productId === "g58" || productId === "i109" || productId === "i228" || productId === "c32pro" || productId === "v18pro" || productId === "t40"
             ? "es"
             : "ja",
         customTags: undefined,
@@ -355,6 +361,8 @@ export default function App() {
         hookText = "【女性の健康】生理周期も睡眠も自動記録！FOSMET G2の120種運動と高見え文字盤が神すぎる";
       } else if (currentProductId === "g58") {
         hookText = "【FOSMET G58】¡El reloj inteligente femenino con pantalla 1.27\" HD, salud de la mujer y doble correa que revoluciona tu estilo!";
+      } else if (currentProductId === "i109") {
+        hookText = "【FOSMET I109】¡El reloj inteligente femenino con pantalla 1.27\" HD, salud de la mujer y doble correa que revoluciona tu estilo!";
       } else if (currentProductId === "i228") {
         hookText =
           params.language === "it"
@@ -425,6 +433,8 @@ export default function App() {
             : "【FOSMET CS2PRO】Pantalla AMOLED 1.85\" anti-huellas, 423+ esferas DIY, doble correa metal+silicona, llamadas BT 5.3 y 5 ATM.";
       } else if (currentProductId === "s01") {
         hookText = "Can't sleep with bulky earbuds or smartwatches? FOSMET S01 combines built-in white noise, Bluetooth music, forehead HR & sleep tracking, and 3-button blind control in one breathable black eye mask.";
+      } else if (currentProductId === "hm10") {
+        hookText = "【ガチ検証】L1+L5デュアルGPS・オフライン地図・GPXルート導入・気圧高度計・500mAh最大12日・ローカル音楽再生まで全部入り！FOSMET HM10がアウトドア時計の価格破壊レベル";
       }
 
       const fullTitle = currentActiveTags ? `${hookText} ${currentActiveTags}` : hookText;
@@ -584,7 +594,7 @@ export default function App() {
           <div className="flex items-center gap-2">
             <span className="font-bold text-white/90 font-mono">FOSMET Matrix</span>
             <span className="text-white/20">/</span>
-            <span>TikTok 跨境短视频高转化内容工坊 (20 款核心爆款矩阵全覆盖)</span>
+            <span>TikTok 跨境短视频高转化内容工坊 (22 款核心爆款矩阵全覆盖)</span>
           </div>
           <div className={`font-mono text-xs ${getProductColor()} select-all`}>
             {activeTags}
