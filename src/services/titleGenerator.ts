@@ -15,7 +15,7 @@ export async function generateTitles(params: GenerationParams): Promise<{
 }> {
   const prodId: ProductId = params.productId || "rec10";
   const productConfig = PRODUCTS_CONFIG[prodId];
-  const lang = params.language || (prodId === "r21" || prodId === "e82" || prodId === "s01" ? "en" : prodId === "v17max" ? "de" : prodId === "kt80" || prodId === "g58" || prodId === "i109" || prodId === "i228" || prodId === "cs2pro" || prodId === "v18pro" || prodId === "t40" || prodId === "c32pro" ? "es" : "ja");
+  const lang = params.language || (prodId === "r21" || prodId === "e82" || prodId === "s01" ? "en" : prodId === "v17max" ? "de" : prodId === "kt80" || prodId === "g58" || prodId === "i109" || prodId === "g53" || prodId === "i228" || prodId === "cs2pro" || prodId === "v18pro" || prodId === "t40" || prodId === "c32pro" ? "es" : "ja");
   const activeTags = (params.customTags && params.customTags.trim())
     ? params.customTags.trim()
     : getDefaultTagsForProduct(prodId, lang);
@@ -65,7 +65,7 @@ export async function generateTitles(params: GenerationParams): Promise<{
               holiday: (params.holiday && params.holiday !== "none") ? params.holiday : undefined,
               isFavorite: false,
               ctrScore: t.ctrScore || (92 + (idx % 7)),
-              modelUsed: t.modelUsed || data.modelUsed || "gemini-3.8-flash",
+              modelUsed: t.modelUsed || data.modelUsed || "gemini-4-hydrogen",
               createdAt: new Date().toISOString(),
             };
           }
@@ -83,7 +83,7 @@ export async function generateTitles(params: GenerationParams): Promise<{
         return {
           titles: mappedTitles.slice(0, 50),
           source: "gemini_ai",
-          modelUsed: data.modelUsed || "gemini-3.8-flash",
+          modelUsed: data.modelUsed || "gemini-4-hydrogen",
           latencyMs: data.latencyMs || (Date.now() - startTime),
         };
       }

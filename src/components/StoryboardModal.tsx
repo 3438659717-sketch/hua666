@@ -216,7 +216,7 @@ export function StoryboardModal({
             <div className="flex flex-col items-center justify-center py-20 gap-3 text-purple-400">
               <RefreshCw className="w-8 h-8 animate-spin" />
               <p className="text-sm text-slate-300 font-medium">
-                Gemini 3.8 Flash 正在根据爆款公式推演 4 幕分镜与台词...
+                Gemini 4 Hydrogen 正在以高阶推理推演 4 幕分镜与台词...
               </p>
               <p className="text-xs text-slate-500">黄金前3秒抓眼球 → 痛点共鸣 → 硬核功能实测 → 小黄车CTA转化</p>
             </div>

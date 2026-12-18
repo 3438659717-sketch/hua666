@@ -58,7 +58,7 @@ export const ProductCheatsheetModal: React.FC<ProductCheatsheetModalProps> = ({
   if (!isOpen) return null;
 
   const currentProduct = PRODUCTS_CONFIG[selectedProductId] || PRODUCTS_CONFIG.rec10;
-  const isG58 = selectedProductId === "g58" || selectedProductId === "i109";
+  const isG58 = selectedProductId === "g58" || selectedProductId === "i109" || selectedProductId === "g53";
   const isKt80 = selectedProductId === "kt80";
 
   const handleCopyTags = () => {
@@ -89,6 +89,7 @@ export const ProductCheatsheetModal: React.FC<ProductCheatsheetModalProps> = ({
         return <Heart className="w-4 h-4" />;
       case "g58":
       case "i109":
+      case "g53":
         return <Sparkles className="w-4 h-4" />;
       case "e09b":
       case "e09":
@@ -130,6 +131,7 @@ export const ProductCheatsheetModal: React.FC<ProductCheatsheetModalProps> = ({
     "kt80",
     "g58",
     "i109",
+    "g53",
     "i228",
     "g2",
     "fos10",

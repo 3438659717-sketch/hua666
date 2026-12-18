@@ -1,7 +1,7 @@
 import express from "express";
 import path from "path";
 import { createServer as createViteServer } from "vite";
-import { GoogleGenAI, Type } from "@google/genai";
+import { GoogleGenAI } from "@google/genai";
 import dotenv from "dotenv";
 import { generateOfflineKnowledgeReply } from "./server/offlineKnowledge.ts";
 import { getHolidayById } from "./src/data/holidays.ts";
@@ -21,6 +21,8 @@ const G58_SPANISH_HASHTAGS = "#FOSMET #G58 #reloj inteligente #Atuendo #Salud de
 const G58_GERMAN_HASHTAGS = "#FOSMET #G58 #Smartwatch #Outfit #Frauengesundheit";
 const I109_SPANISH_HASHTAGS = "#FOSMET #I109 #reloj inteligente #Atuendo #Salud de la mujer";
 const I109_GERMAN_HASHTAGS = "#FOSMET #I109 #Smartwatch #Outfit #Frauengesundheit";
+const G53_SPANISH_HASHTAGS = "#FOSMET #G53 #reloj inteligente #Atuendo #Salud de la mujer";
+const G53_GERMAN_HASHTAGS = "#FOSMET #G53 #Smartwatch #Outfit #Frauengesundheit";
 const I228_SPANISH_HASHTAGS = "#FOSMET #I228 #Salud de la mujer #Atuendo #reloj inteligente";
 const I228_GERMAN_HASHTAGS = "#FOSMET #I228 #Frauengesundheit #Outfit #Smartwatch";
 const I228_FRENCH_HASHTAGS = "#FOSMET #I228 #santefemme #tenue #montreconnectee";
@@ -53,8 +55,8 @@ const S01_HASHTAGS = "#FOSMET #S01 #Smart Eye Mask #Healthy Living #Sleep";
 const HM10_HASHTAGS = "#FOSMET #HM10 #スマートウォッチ #アウトドア用品 #アウトドアスポーツ";
 
 // Google Search Grounding tool quota circuit breaker to prevent repeated 429 errors
-let isGoogleSearchToolQuotaExceeded = true;
-let googleSearchToolCooldownUntil = Date.now() + 3600000;
+let isGoogleSearchToolQuotaExceeded = false;
+let googleSearchToolCooldownUntil = 0;
 
 interface LiveSearchCitation {
   title: string;
@@ -212,17 +214,18 @@ async function startServer() {
       const isKt80 = productId === "kt80";
       const isG58 = productId === "g58";
       const isI109 = productId === "i109";
+      const isG53 = productId === "g53";
       const isI228 = productId === "i228";
       const isE12 = productId === "e12";
       const isE05 = productId === "e05";
       const isE09 = productId === "e09";
       const isE09B = productId === "e09b";
-      const isGerman = (isCs2pro || isKt80 || isG58 || isI109 || isI228 || isV18pro || isV17max || isT40 || isC32pro) && (language === "de" || (isV17max && language !== "es"));
+      const isGerman = (isCs2pro || isKt80 || isG58 || isI109 || isG53 || isI228 || isV18pro || isV17max || isT40 || isC32pro) && (language === "de" || (isV17max && language !== "es"));
       const isFrench = (isV18pro || isCs2pro || isKt80 || isI228 || isT40 || isC32pro) && language === "fr";
       const isItalian = (isCs2pro || isKt80 || isI228 || isT40 || isC32pro) && language === "it";
 
       const targetBrand = isV18pro || isV17max ? "DyMona" : "FOSMET";
-      const targetModel = isHm10 ? "HM10" : isS01 ? "S01" : isCs2pro ? "CS2PRO" : isE82 ? "E82" : isR21 ? "R21" : isT40 ? "T40" : isC32pro ? "C32PRO" : isV18pro ? "V18 PRO" : isV17max ? "V17 MAX" : isFos10 ? "FOS10" : isG2 ? "G2" : isG58 ? "G58" : isI109 ? "I109" : isI228 ? "I228" : isE09B ? "E09B" : isE09 ? "E09" : isE05 ? "E05" : isE12 ? "E12" : isKt80 ? "KT80" : isT20 ? "T20" : isQs40 ? "QS40" : "REC10";
+      const targetModel = isHm10 ? "HM10" : isS01 ? "S01" : isCs2pro ? "CS2PRO" : isE82 ? "E82" : isR21 ? "R21" : isT40 ? "T40" : isC32pro ? "C32PRO" : isV18pro ? "V18 PRO" : isV17max ? "V17 MAX" : isFos10 ? "FOS10" : isG2 ? "G2" : isG58 ? "G58" : isI109 ? "I109" : isG53 ? "G53" : isI228 ? "I228" : isE09B ? "E09B" : isE09 ? "E09" : isE05 ? "E05" : isE12 ? "E12" : isKt80 ? "KT80" : isT20 ? "T20" : isQs40 ? "QS40" : "REC10";
 
       let defaultHashtags = REC10_HASHTAGS;
       if (isHm10) {
@@ -277,6 +280,8 @@ async function startServer() {
         defaultHashtags = isGerman ? G58_GERMAN_HASHTAGS : G58_SPANISH_HASHTAGS;
       } else if (isI109) {
         defaultHashtags = isGerman ? I109_GERMAN_HASHTAGS : I109_SPANISH_HASHTAGS;
+      } else if (isG53) {
+        defaultHashtags = isGerman ? G53_GERMAN_HASHTAGS : G53_SPANISH_HASHTAGS;
       } else if (isE09 || isE09B) {
         defaultHashtags = E09_HASHTAGS;
       } else if (isE05) {
@@ -844,7 +849,7 @@ ${customKeyword ? `※ Besonderes Keyword zum Einbauen: "${customKeyword}"` : ""
 Tonalität: ${tone}
 Aufgabe: Erstelle 50 packende deutsche TikTok-Titel für DyMona V17 MAX mit den Hashtags: ${targetHashtags}`;
         }
-      } else if (isG58 || isI109) {
+      } else if (isG58 || isI109 || isG53) {
         if (isGerman) {
           categoryPromptMap = {
             all_mixed: "Modisches Damen-Design, 1,27\" 390x390 HD Touchscreen mit 98% Screen-to-Body, Milanaise- und Silikon-Doppelarmband für jedes Outfit, präzises Frauengesundheits- & Zyklus-Tracking, Bluetooth 5.3 HD Telefonie, 120+ Sportmodi und IP68 wasserdicht",
@@ -885,7 +890,7 @@ ${customKeyword ? `※ Besonderes Keyword zum Einbauen: "${customKeyword}"` : ""
 Tonalität: ${tone}
 Aufgabe: Erstelle 50 packende, abwechslungsreiche deutsche TikTok-Titel für FOSMET ${targetModel} mit den Hashtags: ${targetHashtags}`;
         } else {
-          // Spanish (Default for G58 / I109)
+          // Spanish (Default for G58 / I109 / G53)
           categoryPromptMap = {
             all_mixed: "Diseño elegante y femenino, pantalla táctil HD de 1.27\" 390×390 con 98% de ratio, doble correa milanesa y silicona para cualquier atuendo, gestión completa del ciclo menstrual y salud de la mujer, llamadas Bluetooth 5.3, 120+ deportes e impermeabilidad IP68",
             pain_point: "【Dolor y Estilo】Cansada de relojes inteligentes toscos que arruinan tu outfit, olvidos del ciclo menstrual, no escuchar llamadas en el bolso, gastar fortunas en marcas sin funciones",
@@ -1732,7 +1737,7 @@ ${customKeyword ? `※特別強調キーワード: 「${customKeyword}」を一�
 各タイトルは必ず「FOSMET」と「REC10」を含み、末尾は必ず「${targetHashtags}」で終わること。`;
       }
 
-      const currentLang: any = (isR21 || isE82 || isS01) ? "en" : isItalian ? "it" : isFrench ? "fr" : (isCs2pro || isKt80 || isG58 || isI109 || isI228 || isT40 || isV18pro || isV17max || isC32pro) ? (isGerman ? "de" : "es") : "ja";
+      const currentLang: any = (isR21 || isE82 || isS01) ? "en" : isItalian ? "it" : isFrench ? "fr" : (isCs2pro || isKt80 || isG58 || isI109 || isG53 || isI228 || isT40 || isV18pro || isV17max || isC32pro) ? (isGerman ? "de" : "es") : "ja";
       const holidayInfo = getHolidayById(holiday, currentLang);
 
       if (holidayInfo) {
@@ -1749,86 +1754,89 @@ ${customKeyword ? `※特別強調キーワード: 「${customKeyword}」を一�
         userPrompt += `\n\n【重要：节日限定】本批文案必须全部围绕「${holidayInfo.nameLocal} (${holidayInfo.nameZh})」节日专属场景创作！充分体现：${holidayInfo.marketingAngle}！`;
       }
 
-      const generateConfig: any = {
-        systemInstruction,
-        temperature: 0.85,
-        topP: 0.95,
-        responseMimeType: "application/json",
-        responseSchema: {
-          type: Type.OBJECT,
-          properties: {
-            titles: {
-              type: Type.ARRAY,
-              items: {
-                type: Type.OBJECT,
-                properties: {
-                  title: {
-                    type: Type.STRING,
-                    description: `The full TikTok title string including hook and ending tags ${targetHashtags}`,
-                  },
-                  hook: {
-                    type: Type.STRING,
-                    description: "The pure hook part before hashtags",
-                  },
-                  angle: {
-                    type: Type.STRING,
-                    description: "Angle category name",
-                  },
-                  targetAudience: {
-                    type: Type.STRING,
-                    description: "Target viewer",
-                  },
-                  translationZh: {
-                    type: Type.STRING,
-                    description: "Accurate, fluent Chinese translation of the title hook for easy reference by Chinese marketing operators",
-                  },
+      const titleResponseSchema = {
+        type: "object",
+        properties: {
+          titles: {
+            type: "array",
+            items: {
+              type: "object",
+              properties: {
+                title: {
+                  type: "string",
+                  description: `The full TikTok title string including hook and ending tags ${targetHashtags}`,
                 },
-                required: ["title", "hook", "angle"],
+                hook: {
+                  type: "string",
+                  description: "The pure hook part before hashtags",
+                },
+                angle: {
+                  type: "string",
+                  description: "Angle category name",
+                },
+                targetAudience: {
+                  type: "string",
+                  description: "Target viewer",
+                },
+                translationZh: {
+                  type: "string",
+                  description: "Accurate, fluent Chinese translation of the title hook for easy reference by Chinese marketing operators",
+                },
               },
+              required: ["title", "hook", "angle"],
             },
           },
-          required: ["titles"],
         },
+        required: ["titles"],
       };
 
-      // Multi-model candidate list for generation: prioritize user-selected Gemini 3.8 Flash with cascading fallback
+      // Multi-model candidate list: prioritize Gemini 4 Hydrogen (high-depth creative reasoning) with Gemini 3.5 Flash Lite cascading fallback
       const candidateModels = [
-        "gemini-3.8-flash",
-        "gemini-3.7-flash",
-        "gemini-3.6-flash",
-        "gemini-3.1-flash-lite",
-      ];
+        "gemini-4-hydrogen",
+        "gemini-3.5-flash-lite",
+      ] as const;
 
       const startGenTime = Date.now();
-      let response: any = null;
+      let outputText = "";
       let modelUsed = "";
 
       for (const cand of candidateModels) {
         try {
-          response = await withTimeout(
-            ai.models.generateContent({
+          const thinkingLevel = cand === "gemini-4-hydrogen" ? "high" : "medium";
+          const timeoutMs = cand === "gemini-4-hydrogen" ? 28000 : 18000;
+          const interaction = await withTimeout(
+            ai.interactions.create({
               model: cand,
-              contents: userPrompt,
-              config: generateConfig,
+              input: userPrompt,
+              system_instruction: systemInstruction,
+              generation_config: { thinking_level: thinkingLevel },
+              response_format: {
+                type: "text",
+                mime_type: "application/json",
+                schema: titleResponseSchema,
+              },
+              store: false,
             }),
-            16000,
+            timeoutMs,
             `Title generation timed out on model ${cand}`
           );
-          if (response && response.text) {
+          const candidateText = interaction?.output_text?.trim();
+          if (candidateText) {
+            outputText = candidateText;
             modelUsed = cand;
             break;
           }
         } catch (err: any) {
-          console.log(`[标题生成] 模型 ${cand} 响应繁忙或超时，自动无缝降级到下一个备选模型...`);
+          console.log(`[标题生成] 模型 ${cand} 响应繁忙或超时，自动无缝降级到下一个备选模型...`, err?.message || "");
         }
       }
 
       const latencyMs = Date.now() - startGenTime;
 
       let titles: any[] = [];
-      if (response && response.text) {
+      if (outputText) {
         try {
-          const parsedData = JSON.parse(response.text);
+          const parsedData = JSON.parse(outputText);
           titles = parsedData.titles || [];
         } catch (parseErr) {
           console.error("Failed to parse Gemini response JSON:", parseErr);
@@ -1893,8 +1901,8 @@ ${customKeyword ? `※特別強調キーワード: 「${customKeyword}」を一�
           productId,
           title: fullTitle,
           hook: hook || fullTitle.replace(targetHashtags, "").trim(),
-          angle: item.angle || (isE82 || isR21 || isS01 ? "Viral Hook" : isItalian ? "Hook Virale IT" : isFrench ? "Hook Viral FR" : isGerman ? "Highlight" : (isCs2pro || isKt80 || isG58 || isI109 || isI228 || isT40 || isV18pro || isV17max || isC32pro) ? "Destacado" : "AIおすすめ"),
-          targetAudience: item.targetAudience || (isHm10 ? "日本の登山・トレラン・アウトドア好き" : isS01 ? "US SleepTok, Side Sleepers & Wellness Buyers" : isE82 ? "US Creators, Commuters & Travelers" : isR21 ? "Fitness & Wellness Audience" : isItalian ? (isT40 ? "Genitori & Famiglie IT" : isKt80 || isC32pro ? "Outdoor & Sport IT" : isCs2pro || isI228 ? "Moda & Benessere IT" : "Community TikTok IT") : isFrench ? (isV18pro ? "Communauté CleanTok FR" : isT40 ? "Parents & Familles FR" : isKt80 || isC32pro ? "Outdoor & Trail FR" : isCs2pro || isI228 ? "Communauté Mode & Santé FR" : "Communauté TikTok FR") : isGerman ? (isT40 ? "Eltern & Familie" : "Zielgruppe") : (isCs2pro || isKt80 || isG58 || isI109 || isI228 || isT40 || isV18pro || isV17max || isC32pro) ? (isT40 ? "Padres & Niños" : "Comunidad") : "ターゲット層"),
+          angle: item.angle || (isE82 || isR21 || isS01 ? "Viral Hook" : isItalian ? "Hook Virale IT" : isFrench ? "Hook Viral FR" : isGerman ? "Highlight" : (isCs2pro || isKt80 || isG58 || isI109 || isG53 || isI228 || isT40 || isV18pro || isV17max || isC32pro) ? "Destacado" : "AIおすすめ"),
+          targetAudience: item.targetAudience || (isHm10 ? "日本の登山・トレラン・アウトドア好き" : isS01 ? "US SleepTok, Side Sleepers & Wellness Buyers" : isE82 ? "US Creators, Commuters & Travelers" : isR21 ? "Fitness & Wellness Audience" : isItalian ? (isT40 ? "Genitori & Famiglie IT" : isKt80 || isC32pro ? "Outdoor & Sport IT" : isCs2pro || isI228 ? "Moda & Benessere IT" : "Community TikTok IT") : isFrench ? (isV18pro ? "Communauté CleanTok FR" : isT40 ? "Parents & Familles FR" : isKt80 || isC32pro ? "Outdoor & Trail FR" : isCs2pro || isI228 ? "Communauté Mode & Santé FR" : "Communauté TikTok FR") : isGerman ? (isT40 ? "Eltern & Familie" : "Zielgruppe") : (isCs2pro || isKt80 || isG58 || isI109 || isG53 || isI228 || isT40 || isV18pro || isV17max || isC32pro) ? (isT40 ? "Padres & Niños" : "Comunidad") : "ターゲット層"),
           translationZh: item.translationZh || "",
           charCount: fullTitle.length,
           language: currentLang,
@@ -2188,45 +2196,66 @@ ${customKeyword ? `※特別強調キーワード: 「${customKeyword}」を一�
 
 每幕需提供：sceneNumber(1-4), timeRange, stage("hook"|"pain"|"feature"|"cta"), stageTitle, visualPrompt(镜头机位画面), scriptSpoken(当地语言口播台词+中文大意), audioBgm(BGM配乐与音效), textOverlay(屏幕花字文案)。`;
 
-          const aiRes = await withTimeout(
-            ai.models.generateContent({
-              model: "gemini-3.8-flash",
-              contents: storyboardPrompt,
-              config: {
-                responseMimeType: "application/json",
-                responseSchema: {
-                  type: Type.OBJECT,
+          const storyboardSchema = {
+            type: "object",
+            properties: {
+              bgmStyle: { type: "string" },
+              targetAudience: { type: "string" },
+              scenes: {
+                type: "array",
+                items: {
+                  type: "object",
                   properties: {
-                    bgmStyle: { type: Type.STRING },
-                    targetAudience: { type: Type.STRING },
-                    scenes: {
-                      type: Type.ARRAY,
-                      items: {
-                        type: Type.OBJECT,
-                        properties: {
-                          sceneNumber: { type: Type.INTEGER },
-                          timeRange: { type: Type.STRING },
-                          stage: { type: Type.STRING },
-                          stageTitle: { type: Type.STRING },
-                          visualPrompt: { type: Type.STRING },
-                          scriptSpoken: { type: Type.STRING },
-                          audioBgm: { type: Type.STRING },
-                          textOverlay: { type: Type.STRING },
-                        },
-                        required: ["sceneNumber", "timeRange", "stage", "stageTitle", "visualPrompt", "scriptSpoken", "audioBgm", "textOverlay"],
-                      },
-                    },
+                    sceneNumber: { type: "integer" },
+                    timeRange: { type: "string" },
+                    stage: { type: "string" },
+                    stageTitle: { type: "string" },
+                    visualPrompt: { type: "string" },
+                    scriptSpoken: { type: "string" },
+                    audioBgm: { type: "string" },
+                    textOverlay: { type: "string" },
                   },
-                  required: ["scenes"],
+                  required: ["sceneNumber", "timeRange", "stage", "stageTitle", "visualPrompt", "scriptSpoken", "audioBgm", "textOverlay"],
                 },
               },
-            }),
-            12000,
-            "Storyboard generation timed out"
-          );
+            },
+            required: ["scenes"],
+          };
 
-          if (aiRes && aiRes.text) {
-            const parsed = JSON.parse(aiRes.text);
+          const storyboardCandidates = ["gemini-4-hydrogen", "gemini-3.5-flash-lite"] as const;
+          let storyboardText = "";
+
+          for (const cand of storyboardCandidates) {
+            try {
+              const thinkingLevel = cand === "gemini-4-hydrogen" ? "high" : "medium";
+              const timeoutMs = cand === "gemini-4-hydrogen" ? 22000 : 15000;
+              const interaction = await withTimeout(
+                ai.interactions.create({
+                  model: cand,
+                  input: storyboardPrompt,
+                  generation_config: { thinking_level: thinkingLevel },
+                  response_format: {
+                    type: "text",
+                    mime_type: "application/json",
+                    schema: storyboardSchema,
+                  },
+                  store: false,
+                }),
+                timeoutMs,
+                `Storyboard generation timed out on model ${cand}`
+              );
+              const candidateText = interaction?.output_text?.trim();
+              if (candidateText) {
+                storyboardText = candidateText;
+                break;
+              }
+            } catch (sbErr: any) {
+              console.warn(`[分镜生成] 模型 ${cand} 繁忙或超时，尝试降级:`, sbErr?.message || sbErr);
+            }
+          }
+
+          if (storyboardText) {
+            const parsed = JSON.parse(storyboardText);
             if (Array.isArray(parsed.scenes) && parsed.scenes.length >= 4) {
               return res.json({
                 success: true,
@@ -2277,7 +2306,7 @@ ${customKeyword ? `※特別強調キーワード: 「${customKeyword}」を一�
       const {
         messages = [],
         persona = "tiktok_strategist",
-        model = "gemini-3.8-flash",
+        model = "gemini-4-hydrogen",
         enableSearchGrounding = true,
         productContext = {},
       } = req.body;
@@ -2302,6 +2331,7 @@ ${customKeyword ? `※特別強調キーワード: 「${customKeyword}」を一�
         { brand: "FOSMET", model: "E09B", name: "FOSMET E09B 半框AI识物翻译眼镜", regex: /e09b|半框(眼镜)?|45g眼镜/i },
         { brand: "FOSMET", model: "G58", name: "FOSMET G58 女性手表", regex: /g58|女性时尚表/i },
         { brand: "FOSMET", model: "I109", name: "FOSMET I109 女性手表", regex: /i109/i },
+        { brand: "FOSMET", model: "G53", name: "FOSMET G53 女性手表", regex: /g53/i },
         { brand: "FOSMET", model: "G2", name: "FOSMET G2 手表", regex: /\bg2\b/i },
         { brand: "FOSMET", model: "FOS10", name: "FOSMET FOS10 手环", regex: /fos10/i },
         { brand: "FOSMET", model: "I228", name: "FOSMET I228 腕表", regex: /i228/i },
@@ -2498,7 +2528,7 @@ ${customKeyword ? `※特別強調キーワード: 「${customKeyword}」を一�
    - 裸机仅40g超轻 / SONY 800万摄像头1080P 30fps录像 / 透明防蓝光镜片 / 专属物理按键一键拍摄与最高10分钟录像 / 开放式双喇叭。
 11. FOSMET E09B（日本 45g半框极轻AI识物与多语翻译拍摄眼镜）:
    - 经典半框轻奢设计 / 仅重45g超轻 / SONY 800万摄像头1080P录像 / AI拍照识物 / 实时多语同传翻译 / 开放式双扬声器。
-12. FOSMET G58 / FOSMET I109（西语/德语 女性时尚优雅智能手表，I109与G58规格及功能完全一致）:
+12. FOSMET G58 / FOSMET I109 / FOSMET G53（西语/德语 女性时尚优雅智能手表，I109、G53与G58规格及功能完全一致）:
    - 1.27" 390x390高清屏(98%高屏占比) / 米兰尼斯金属+亲肤硅胶双表带 / 女性生理周期与排卵预测管理 / 24/7心率血氧睡眠 / 蓝牙5.3通话。
 13. FOSMET G2（日本 女性健康全能智能手表）:
    - 优雅轻奢曲面 / 女性生理周期追踪 / 120+运动模式 / 蓝牙5.3通话 / FitCloudPro App / IP68防尘防水。
@@ -2569,7 +2599,7 @@ ${liveWebContext || "已成功连接全球实时检索网络，严密对照海�
    - 你是「AI 智能搜索」出海洞察与爆款智库，每一次回答都必须基于客观现实世界（包括 2025-2026 年最新海外市场竞争格局、真实社媒趋势、真实消费者偏好、真实竞品官方售价与规格参数）。
    - 严禁闭门造车或给出脱离物理现实、脱离行业常识的虚假推论。
 2. 【全品类通用与开放搜索（极其重要）】：
-   - 无论用户当前处于哪个产品模块（哪怕正在看吸尘器、录音笔或手表），用户都可以自由询问、对比、搜索【全矩阵其他任何产品】（包括 REC10、QS40、T20、KT80、E12、E05、E09、E09B、G58、I109、G2、FOS10、I228、V17 MAX、V18 PRO、CS2PRO、R21、E82、S01、HM10、T40、C32PRO）或【全球外部竞品与实时行业大盘】！
+   - 无论用户当前处于哪个产品模块（哪怕正在看吸尘器、录音笔或手表），用户都可以自由询问、对比、搜索【全矩阵其他任何产品】（包括 REC10、QS40、T20、KT80、E12、E05、E09、E09B、G58、I109、G53、G2、FOS10、I228、V17 MAX、V18 PRO、CS2PRO、R21、E82、S01、HM10、T40、C32PRO）或【全球外部竞品与实时行业大盘】！
    - 只要用户的提问提到了其他具体产品（例如在吸尘器模块询问 REC10 录音卡，或者在手表模块询问吸尘器/智能眼镜，或者对比两款产品），你必须【完全放开限制，准确调取对应产品的真实参数、卖点、分镜与营销方案】！
    - 绝对严禁拒绝回答！绝对严禁回复“我只能回答当前产品”！
    - 绝对严禁将用户询问的另一个产品强行套用到当前模块的产品中！例如用户在吸尘器模块问“REC10的续航是多久？”，必须准确回答“REC10 具备 35 小时连续录音与 400mAh 电池”，绝不能回答成吸尘器！
@@ -2648,58 +2678,74 @@ ${liveWebContext || "已成功连接全球实时检索网络，严密对照海�
           },
         });
 
-        // Determine candidate models list: prioritize official fast & resilient Gemini models
-        let requestedModel = model || "gemini-3.1-flash-lite";
-        if (requestedModel.includes("2.5") || requestedModel.includes("1.5") || requestedModel.includes("2.0") || requestedModel.includes("3.6") || requestedModel.includes("latest")) {
-          requestedModel = "gemini-3.1-flash-lite";
+        // Determine candidate models list: prioritize Gemini 4 Hydrogen (high-depth creative reasoning) with Gemini 3.5 Flash Lite fallback
+        let requestedModel = typeof model === "string" && model.trim() ? model.trim() : "gemini-4-hydrogen";
+        if (requestedModel !== "gemini-4-hydrogen" && requestedModel !== "gemini-3.5-flash-lite") {
+          requestedModel = requestedModel.includes("lite") ? "gemini-3.5-flash-lite" : "gemini-4-hydrogen";
         }
 
         const candidateModels = Array.from(new Set([
           requestedModel,
-          "gemini-3.1-flash-lite",
-          "gemini-3.8-flash",
+          "gemini-4-hydrogen",
+          "gemini-3.5-flash-lite",
         ]));
 
-        const SEARCH_TIMEOUT_MS = 5000;
-        const MODEL_TIMEOUT_MS = 8000;
+        // Build stateless multi-turn input steps for Interactions API
+        const interactionInput: any[] = formattedContents.map((turn) => ({
+          type: turn.role === "model" ? "model_output" : "user_input",
+          content: [{ type: "text", text: String(turn.parts?.[0]?.text || "") }],
+        }));
 
-        // Multi-tier attempt loop
-        for (const cand of candidateModels) {
-          // Tier A: Try with Google Search Grounding if requested, query is genuinely external market inquiry, and tool quota is not in cooldown
-          const canAttemptSearchTool = enableSearchGrounding && isFactualOrMarketInquiry && (!isGoogleSearchToolQuotaExceeded || Date.now() > googleSearchToolCooldownUntil);
-          if (canAttemptSearchTool) {
-            try {
-              const chatConfigWithSearch: any = {
-                systemInstruction,
-                temperature: 0.35,
-                topP: 0.9,
-                thinkingConfig: { thinkingBudget: 0 },
-                tools: [{ googleSearch: {} }],
-              };
-              const response = await withTimeout(
-                ai.models.generateContent({
-                  model: cand,
-                  contents: formattedContents,
-                  config: chatConfigWithSearch,
-                }),
-                SEARCH_TIMEOUT_MS,
-                `Search grounding timed out on model ${cand}`
-              );
-              if (response && response.text) {
-                responseText = response.text;
-                actualModelUsed = cand;
-                actualSearchUsed = true;
-                const rawGroundingChunks = response.candidates?.[0]?.groundingMetadata?.groundingChunks;
-                if (Array.isArray(rawGroundingChunks)) {
-                  for (const chunk of rawGroundingChunks) {
-                    if (chunk.web && chunk.web.uri) {
+        const SEARCH_TIMEOUT_MS = 16000;
+        const MODEL_TIMEOUT_MS = 20000;
+
+        const extractCitationSources = (interaction: any) => {
+          const seenUris = new Set(groundingSources.map((s) => s.uri));
+          for (const step of interaction?.steps ?? []) {
+            if (step.type === "model_output") {
+              for (const block of step.content ?? []) {
+                if (block.type === "text") {
+                  for (const ann of block.annotations ?? []) {
+                    if (ann.type === "url_citation" && ann.url && !seenUris.has(ann.url)) {
+                      seenUris.add(ann.url);
                       groundingSources.push({
-                        title: chunk.web.title || "Google 实时检索来源",
-                        uri: chunk.web.uri,
+                        title: ann.title || "Google 实时检索来源",
+                        uri: ann.url,
                       });
                     }
                   }
                 }
+              }
+            }
+          }
+        };
+
+        // Multi-tier attempt loop
+        for (const cand of candidateModels) {
+          const thinkingLevel = cand === "gemini-4-hydrogen" ? "high" : "low";
+
+          // Tier A: Try with Google Search Grounding if requested, query is genuinely external market inquiry, and tool quota is not in cooldown
+          const canAttemptSearchTool = enableSearchGrounding && isFactualOrMarketInquiry && (!isGoogleSearchToolQuotaExceeded || Date.now() > googleSearchToolCooldownUntil);
+          if (canAttemptSearchTool) {
+            try {
+              const interaction = await withTimeout(
+                ai.interactions.create({
+                  model: cand,
+                  input: interactionInput,
+                  system_instruction: systemInstruction,
+                  generation_config: { thinking_level: thinkingLevel },
+                  tools: [{ type: "google_search" }],
+                  store: false,
+                }),
+                SEARCH_TIMEOUT_MS,
+                `Search grounding timed out on model ${cand}`
+              );
+              const candidateText = interaction?.output_text?.trim();
+              if (candidateText) {
+                responseText = candidateText;
+                actualModelUsed = cand;
+                actualSearchUsed = true;
+                extractCitationSources(interaction);
                 break;
               }
             } catch (searchErr: any) {
@@ -2715,29 +2761,26 @@ ${liveWebContext || "已成功连接全球实时检索网络，严密对照海�
 
           // Tier B: Standard generation without search tool (uses prompt-injected liveWebContext)
           try {
-            const chatConfigStandard: any = {
-              systemInstruction,
-              temperature: 0.35,
-              topP: 0.9,
-              thinkingConfig: { thinkingBudget: 0 },
-            };
-            const response = await withTimeout(
-              ai.models.generateContent({
+            const interaction = await withTimeout(
+              ai.interactions.create({
                 model: cand,
-                contents: formattedContents,
-                config: chatConfigStandard,
+                input: interactionInput,
+                system_instruction: systemInstruction,
+                generation_config: { thinking_level: thinkingLevel },
+                store: false,
               }),
               MODEL_TIMEOUT_MS,
               `Standard chat timed out on model ${cand}`
             );
-            if (response && response.text) {
-              responseText = response.text;
+            const candidateText = interaction?.output_text?.trim();
+            if (candidateText) {
+              responseText = candidateText;
               actualModelUsed = cand;
               actualSearchUsed = true;
               break;
             }
           } catch (modelErr: any) {
-            console.log(`[AI 搜索] 模型 ${cand} 响应繁忙，自动轮换备选模型...`);
+            console.log(`[AI 搜索] 模型 ${cand} 响应繁忙，自动轮换备选模型...`, modelErr?.message || "");
           }
         }
       }

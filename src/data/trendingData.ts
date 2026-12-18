@@ -840,6 +840,7 @@ export const PRODUCT_RADAR_DATA: Record<ProductId, Partial<Record<TargetLanguage
   e09: generateGenericRadar("e09", "FOSMET E09 超軽量40g撮影グラス"),
   g58: generateGenericRadar("g58", "FOSMET G58 女性向けスマートウォッチ"),
   i109: generateGenericRadar("i109", "FOSMET I109 女性向けスマートウォッチ"),
+  g53: generateGenericRadar("g53", "FOSMET G53 女性向けスマートウォッチ"),
   g2: generateGenericRadar("g2", "FOSMET G2 女性健康スマートウォッチ"),
   fos10: generateGenericRadar("fos10", "FOSMET FOS10 14.9g超軽量スマートウォッチ"),
   i228: {
@@ -1922,7 +1923,7 @@ export const PRODUCT_RADAR_DATA: Record<ProductId, Partial<Record<TargetLanguage
 };
 
 function generateGenericRadar(productId: ProductId, productName: string): Partial<Record<TargetLanguage, CompetitorRadarData>> {
-  const isSpanish = productId === "g58" || productId === "i109" || productId === "i228" || productId === "t40";
+  const isSpanish = productId === "g58" || productId === "i109" || productId === "g53" || productId === "i228" || productId === "t40";
   const isGerman = productId === "t40";
 
   return {

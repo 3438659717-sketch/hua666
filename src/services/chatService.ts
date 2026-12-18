@@ -39,7 +39,7 @@ export const PERSONA_CONFIGS: Record<
     badge: "爆款转化",
     avatarEmoji: "🔥",
     accentColor: "from-amber-500 to-rose-500",
-    recommendedModel: "gemini-3.8-flash",
+    recommendedModel: "gemini-4-hydrogen",
     suggestedPrompts: [
       "为当前产品设计 3 套 15 秒极速完播的 TikTok 短视频分镜与台词",
       "针对核心目标市场，如何做出第一秒抓眼球的视觉打破模式钩子？",
@@ -54,7 +54,7 @@ export const PERSONA_CONFIGS: Record<
     badge: "全网检索",
     avatarEmoji: "🌐",
     accentColor: "from-cyan-500 to-blue-500",
-    recommendedModel: "gemini-3.8-flash",
+    recommendedModel: "gemini-4-hydrogen",
     suggestedPrompts: [
       "搜索并调研当前品类在目标市场近期最火的爆款话题与消费者诉求",
       "检索该品类在海外市场的核心买点与同类竞品差评抱怨痛点",
@@ -69,7 +69,7 @@ export const PERSONA_CONFIGS: Record<
     badge: "母语润色",
     avatarEmoji: "🎌",
     accentColor: "from-purple-500 to-pink-500",
-    recommendedModel: "gemini-3.8-flash",
+    recommendedModel: "gemini-4-hydrogen",
     suggestedPrompts: [
       "把当前产品的核心卖点转化为 3 句极具当地文化共鸣的短视频地道标题",
       "目标市场年轻人最喜欢的口语化表达有哪些？请帮我给文案润色",
@@ -84,7 +84,7 @@ export const PERSONA_CONFIGS: Record<
     badge: "参数拆解",
     avatarEmoji: "⚡",
     accentColor: "from-emerald-500 to-teal-500",
-    recommendedModel: "gemini-3.8-flash",
+    recommendedModel: "gemini-4-hydrogen",
     suggestedPrompts: [
       "用 FABE 法则（特征-优势-利益-证据）拆解当前产品的核心硬件配置",
       "普通用户看不懂专业硬件参数，如何用通俗又震撼的比喻讲清楚？",
@@ -102,32 +102,18 @@ export const MODEL_OPTIONS: Array<{
   badgeColor: string;
 }> = [
   {
-    id: "gemini-3.8-flash",
-    name: "AI 搜索 · 2026 最新旗舰引擎 (Gemini 3.8 Flash)",
-    tag: "最新旗舰 · 超长记忆 & 全网对齐",
-    description: "Google 2026 最新旗舰模型，超长上下文深度记忆与理解，全网事实实时深度对齐，直击核心",
+    id: "gemini-4-hydrogen",
+    name: "Gemini 4 Hydrogen (深度创意主力)",
+    tag: "默认主力 · 高阶推理 & 全网对齐",
+    description: "新一代 Gemini 4 深度创意引擎，启用高阶推理深度打磨爆款钩子、分镜策略与全网客观事实对齐",
     badgeColor: "bg-cyan-500/20 text-cyan-300 border-cyan-500/30",
   },
   {
-    id: "gemini-flash-latest",
-    name: "AI 搜索 · 持续更新最新版 (Gemini Flash Latest)",
-    tag: "持续前沿 · 自动追踪官方最新",
-    description: "始终自动追踪并调用 Google 官方最新发布的 Flash 模型架构，保持能力永远最新",
-    badgeColor: "bg-purple-500/20 text-purple-300 border-purple-500/30",
-  },
-  {
-    id: "gemini-3.1-flash-lite",
-    name: "AI 搜索 · 极速高并发引擎 (Gemini 3.1 Flash Lite)",
-    tag: "毫秒极速 · 充足配额",
-    description: "官方最新轻量高效架构，超低延迟毫秒级流转，高频多轮连续对话超稳不掉线",
+    id: "gemini-3.5-flash-lite",
+    name: "Gemini 3.5 Flash Lite (极速轻量备选)",
+    tag: "极速低延迟 · 智能级联兜底",
+    description: "新一代轻量高并发引擎，超低延迟毫秒级流转，适合高频快速出稿与流畅多轮连续对话",
     badgeColor: "bg-emerald-500/20 text-emerald-300 border-emerald-500/30",
-  },
-  {
-    id: "gemini-flash-lite-latest",
-    name: "AI 搜索 · 稳定轻量最新版 (Flash Lite Latest)",
-    tag: "稳定可靠 · 连贯记忆",
-    description: "官方最新 Flash Lite 持续更新版本，具备出色的多轮对话连续记忆与轻量高吞吐能力",
-    badgeColor: "bg-blue-500/20 text-blue-300 border-blue-500/30",
   },
 ];
 
@@ -144,8 +130,12 @@ export function loadSavedChatHistory(productId?: string): ChatMessage[] {
     if (!Array.isArray(parsed)) return [];
     // Auto-migrate legacy model tags
     return parsed.map((msg: ChatMessage) => {
-      if (msg.modelUsed === ("gemini-3.7-flash" as any) || msg.modelUsed === ("gemini-3.6-flash" as any)) {
-        return { ...msg, modelUsed: "gemini-3.8-flash" };
+      const rawModel = String(msg.modelUsed || "");
+      if (rawModel && rawModel !== "gemini-4-hydrogen" && rawModel !== "gemini-3.5-flash-lite") {
+        const migrated: GeminiModelId = rawModel.includes("lite")
+          ? "gemini-3.5-flash-lite"
+          : "gemini-4-hydrogen";
+        return { ...msg, modelUsed: migrated };
       }
       return msg;
     });
@@ -527,8 +517,8 @@ export function getProductSuggestedPrompts(
     ];
   }
 
-  // 4. Fashion Smartwatch (g58, i109, g2, i228, fos10)
-  if (pId.includes("g58") || pId.includes("i109") || pId.includes("g2") || pId.includes("i228") || pId.includes("fos10")) {
+  // 4. Fashion Smartwatch (g58, i109, g53, g2, i228, fos10)
+  if (pId.includes("g58") || pId.includes("i109") || pId.includes("g53") || pId.includes("g2") || pId.includes("i228") || pId.includes("fos10")) {
     if (persona === "tiktok_strategist") {
       return [
         `为 ${name} 设计 3 套突出女性优雅穿搭与生理周期关怀的 15 秒 TikTok 分镜`,
@@ -623,7 +613,7 @@ export function getProductSuggestedPrompts(
 
 export async function sendChatMessage(options: SendChatOptions): Promise<ChatResponse> {
   const controller = new AbortController();
-  const timeoutTimer = setTimeout(() => controller.abort(), 35000);
+  const timeoutTimer = setTimeout(() => controller.abort(), 45000);
 
   const fallbackToLocalKnowledge = (reason: string): ChatResponse => {
     try {

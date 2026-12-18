@@ -137,6 +137,11 @@ export function getDefaultTagsForProduct(productId: string = "rec10", language: 
       ? "#FOSMET #I109 #Smartwatch #Outfit #Frauengesundheit"
       : "#FOSMET #I109 #RelojInteligente #ModaFemenina #SaludMujer";
   }
+  if (productId === "g53") {
+    return language === "de"
+      ? "#FOSMET #G53 #Smartwatch #Outfit #Frauengesundheit"
+      : "#FOSMET #G53 #RelojInteligente #ModaFemenina #SaludMujer";
+  }
   if (productId === "i228") {
     if (language === "de") return "#FOSMET #I228 #Frauengesundheit #Outfit #Smartwatch";
     if (language === "fr") return "#FOSMET #I228 #santefemme #tenue #montreconnectee";

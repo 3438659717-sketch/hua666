@@ -479,6 +479,7 @@ const TAG_SUGGESTIONS: Record<string, string[]> = {
   c32pro: ["smartwatch", "outdoor", "táctico", "GPS", "senderismo", "FOSMET", "C32PRO"],
   g58: ["smartwatchmujer", "relojfemenino", "saludfemenina", "modamujer", "regalosparamujer", "estiloelegante", "FOSMET"],
   i109: ["smartwatchmujer", "relojfemenino", "saludfemenina", "modamujer", "regalosparamujer", "estiloelegante", "FOSMET"],
+  g53: ["smartwatchmujer", "relojfemenino", "saludfemenina", "modamujer", "regalosparamujer", "estiloelegante", "FOSMET"],
   i228: ["smartwatchmujer", "relojfemenino", "saludfemenina", "modamujer", "regalosparamujer", "estiloelegante", "FOSMET"],
   v18pro: ["aspiradora", "limpiezahogar", "hogarlimpio", "limpiezadecasa", "tiktokshop", "DyMona"],
   v17max: ["staubsauger", "putztipps", "haushaltshelfer", "großraumwohnung", "tiktokshop", "DyMona"],
@@ -525,7 +526,7 @@ export const ControlPanel: React.FC<ControlPanelProps> = ({
 }) => {
   const currentProductId = params.productId || "rec10";
   const currentProduct = PRODUCTS_CONFIG[currentProductId] || PRODUCTS_CONFIG.rec10;
-  const currentLang = params.language || (currentProductId === "r21" || currentProductId === "e82" || currentProductId === "s01" ? "en" : currentProductId === "v17max" ? "de" : currentProductId === "g58" || currentProductId === "i109" || currentProductId === "i228" || currentProductId === "v18pro" || currentProductId === "t40" || currentProductId === "c32pro" || currentProductId === "cs2pro" ? "es" : "ja");
+  const currentLang = params.language || (currentProductId === "r21" || currentProductId === "e82" || currentProductId === "s01" ? "en" : currentProductId === "v17max" ? "de" : currentProductId === "g58" || currentProductId === "i109" || currentProductId === "g53" || currentProductId === "i228" || currentProductId === "v18pro" || currentProductId === "t40" || currentProductId === "c32pro" || currentProductId === "cs2pro" ? "es" : "ja");
 
   const isHm10 = currentProductId === "hm10";
   const isS01 = currentProductId === "s01";
@@ -535,12 +536,13 @@ export const ControlPanel: React.FC<ControlPanelProps> = ({
   const isKt80 = currentProductId === "kt80";
   const isG58 = currentProductId === "g58";
   const isI109 = currentProductId === "i109";
+  const isG53 = currentProductId === "g53";
   const isI228 = currentProductId === "i228";
   const isV18pro = currentProductId === "v18pro";
   const isV17max = currentProductId === "v17max";
   const isT40 = currentProductId === "t40";
   const isC32pro = currentProductId === "c32pro";
-  const isMultilingual = isCs2pro || isKt80 || isG58 || isI109 || isI228 || isV18pro || isV17max || isT40 || isC32pro;
+  const isMultilingual = isCs2pro || isKt80 || isG58 || isI109 || isG53 || isI228 || isV18pro || isV17max || isT40 || isC32pro;
   const isGerman = currentLang === "de";
   const isSpanish = currentLang === "es";
   const isFrench = currentLang === "fr";
@@ -582,7 +584,7 @@ export const ControlPanel: React.FC<ControlPanelProps> = ({
   else if (isE09B) categories = E09B_CATEGORIES;
   else if (isE05) categories = E05_CATEGORIES;
   else if (isE12) categories = E12_CATEGORIES;
-  else if (isG58 || isI109) {
+  else if (isG58 || isI109 || isG53) {
     categories = isGerman ? G58_CATEGORIES_DE : G58_CATEGORIES_ES;
   } else if (isKt80) {
     categories = isItalian ? KT80_CATEGORIES_IT : isFrench ? KT80_CATEGORIES_FR : isGerman ? KT80_CATEGORIES_DE : KT80_CATEGORIES_ES;
@@ -733,7 +735,7 @@ export const ControlPanel: React.FC<ControlPanelProps> = ({
     if (isV17max) return "text-amber-400";
     if (isFos10) return "text-teal-400";
     if (isG2) return "text-purple-400";
-    if (isG58 || isI109 || isI228) return "text-pink-400";
+    if (isG58 || isI109 || isG53 || isI228) return "text-pink-400";
     if (isE09) return "text-sky-400";
     if (isE09B) return "text-cyan-400";
     if (isE05) return "text-rose-400";
@@ -757,7 +759,7 @@ export const ControlPanel: React.FC<ControlPanelProps> = ({
     ? (isSpanish ? V17MAX_SPANISH_SUGGESTIONS : TAG_SUGGESTIONS.v17max)
     : isI228
     ? (isItalian ? I228_ITALIAN_SUGGESTIONS : isFrench ? I228_FRENCH_SUGGESTIONS : isGerman ? I228_GERMAN_SUGGESTIONS : TAG_SUGGESTIONS.i228)
-    : isG58 || isI109
+    : isG58 || isI109 || isG53
     ? (isGerman ? G58_GERMAN_SUGGESTIONS : TAG_SUGGESTIONS.g58)
     : isKt80
     ? (isItalian ? KT80_ITALIAN_SUGGESTIONS : isFrench ? KT80_FRENCH_SUGGESTIONS : isGerman ? KT80_GERMAN_SUGGESTIONS : TAG_SUGGESTIONS.kt80)
@@ -834,6 +836,7 @@ export const ControlPanel: React.FC<ControlPanelProps> = ({
         ];
       case "g58":
       case "i109":
+      case "g53":
         return [
           { label: "DISPLAY RESOLUTION", val: "390", unit: "px", desc: "1.27\"全彩高清触控 · 98%极窄屏占比", color: "liquid-metal-rose", icon: <Sparkles className="w-4 h-4 text-pink-400" /> },
           { label: "WOMEN HEALTH SUITE", val: "24/7", unit: "守护", desc: "生理周期/排卵智能预测 · 经期关怀", color: "liquid-metal-gold", icon: <Heart className="w-4 h-4 text-rose-400" /> },
@@ -946,6 +949,7 @@ export const ControlPanel: React.FC<ControlPanelProps> = ({
         return ["半框轻奢智能镜", "AI看图识物", "多语实时翻译", "极轻45g佩戴", "SONY 800万POV录像"];
       case "g58":
       case "i109":
+      case "g53":
         return ["1.27\"通透高清屏", "女生专属生理期追踪", "米兰尼斯轻奢双表带", "高颜值穿搭神器"];
       case "i228":
         return isItalian
@@ -996,7 +1000,7 @@ export const ControlPanel: React.FC<ControlPanelProps> = ({
               <span>硬件矩阵 (Product Matrix)</span>
             </span>
             <span className="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-white/[0.08] text-white border border-white/[0.12] shadow-xs">
-              22款旗舰设备
+              23款旗舰设备
             </span>
           </div>
           <span className="text-[11.5px] text-white/50">
@@ -1016,6 +1020,7 @@ export const ControlPanel: React.FC<ControlPanelProps> = ({
             { id: "kt80" as ProductId, label: "KT80", desc: "800mAh战术", icon: <Flashlight className="w-3.5 h-3.5" />, tag: "#smartwatch", lang: "es" as TargetLanguage },
             { id: "g58" as ProductId, label: "G58", desc: "女性时尚表", icon: <Sparkles className="w-3.5 h-3.5" />, tag: "#SaludMujer", lang: "es" as TargetLanguage },
             { id: "i109" as ProductId, label: "I109", desc: "女性时尚表", icon: <Sparkles className="w-3.5 h-3.5" />, tag: "#SaludMujer", lang: "es" as TargetLanguage },
+            { id: "g53" as ProductId, label: "G53", desc: "女性时尚表", icon: <Sparkles className="w-3.5 h-3.5" />, tag: "#SaludMujer", lang: "es" as TargetLanguage },
             { id: "i228" as ProductId, label: "I228", desc: "女性便携表", icon: <Heart className="w-3.5 h-3.5" />, tag: "#I228", lang: "es" as TargetLanguage },
             { id: "e12" as ProductId, label: "E12", desc: "POV相机耳机", icon: <Headphones className="w-3.5 h-3.5" />, tag: "#POV動画", lang: "ja" as TargetLanguage },
             { id: "e05" as ProductId, label: "E05", desc: "4档调光镜", icon: <Glasses className="w-3.5 h-3.5" />, tag: "#スマートグラス", lang: "ja" as TargetLanguage },
@@ -1174,7 +1179,7 @@ export const ControlPanel: React.FC<ControlPanelProps> = ({
               }`}
             >
               <Bot className="w-3.5 h-3.5" />
-              <span>Gemini 3.8 Flash (智能降级兜底)</span>
+              <span>Gemini 4 Hydrogen (深度创意主力)</span>
             </button>
           </div>
         </div>

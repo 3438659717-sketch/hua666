@@ -147,6 +147,14 @@ export const Header: React.FC<HeaderProps> = ({
       themeColor: "text-pink-400",
     },
     {
+      id: "g53",
+      label: "G53",
+      subLabel: "时尚腕表",
+      icon: <Sparkles className="w-3.5 h-3.5" />,
+      activeClass: "bg-pink-500 text-white shadow-[0_4px_20px_rgba(244,114,182,0.5)] border-pink-300/50",
+      themeColor: "text-pink-400",
+    },
+    {
       id: "i228",
       label: "I228",
       subLabel: "女性便携",
@@ -242,7 +250,7 @@ export const Header: React.FC<HeaderProps> = ({
     if (currentProductId === "r21" || currentProductId === "e82" || currentProductId === "s01" || currentLanguage === "en") {
       return "TikTok 美区英文营销";
     }
-    if (currentProductId === "cs2pro" || currentProductId === "t40" || currentProductId === "v18pro" || currentProductId === "v17max" || currentProductId === "kt80" || currentProductId === "g58" || currentProductId === "i109" || currentProductId === "i228" || currentProductId === "c32pro") {
+    if (currentProductId === "cs2pro" || currentProductId === "t40" || currentProductId === "v18pro" || currentProductId === "v17max" || currentProductId === "kt80" || currentProductId === "g58" || currentProductId === "i109" || currentProductId === "g53" || currentProductId === "i228" || currentProductId === "c32pro") {
       if (currentLanguage === "it") return "TikTok 意大利语区营销";
       if (currentLanguage === "fr") return "TikTok 法语区营销";
       return currentLanguage === "de" ? "TikTok 德语区营销" : "TikTok 西语区营销";

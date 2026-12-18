@@ -41,7 +41,7 @@ export default function App() {
 
   const [titles, setTitles] = useState<GeneratedTitle[]>([]);
   const [generationSource, setGenerationSource] = useState<"algorithm" | "gemini_ai">("algorithm");
-  const [modelUsed, setModelUsed] = useState<string>("gemini-3.8-flash");
+  const [modelUsed, setModelUsed] = useState<string>("gemini-4-hydrogen");
   const [latencyMs, setLatencyMs] = useState<number | undefined>(undefined);
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const [favorites, setFavorites] = useState<GeneratedTitle[]>([]);
@@ -103,6 +103,7 @@ export default function App() {
         return "purple";
       case "g58":
       case "i109":
+      case "g53":
       case "i228":
         return "pink";
       case "e09":
@@ -146,6 +147,7 @@ export default function App() {
         return "text-purple-300";
       case "g58":
       case "i109":
+      case "g53":
       case "i228":
         return "text-pink-300";
       case "e09":
@@ -203,18 +205,18 @@ export default function App() {
               ? "意大利语"
               : activeParams.language === "fr"
               ? "法语"
-              : targetProd === "cs2pro" || targetProd === "kt80" || targetProd === "g58" || targetProd === "i109" || targetProd === "i228" || targetProd === "t40" || targetProd === "v18pro" || targetProd === "v17max" || targetProd === "c32pro"
+              : targetProd === "cs2pro" || targetProd === "kt80" || targetProd === "g58" || targetProd === "i109" || targetProd === "g53" || targetProd === "i228" || targetProd === "t40" || targetProd === "v18pro" || targetProd === "v17max" || targetProd === "c32pro"
               ? activeParams.language === "de"
                 ? "德语"
                 : "西语"
               : "日语";
           const activeEngineLabel =
             result.source === "gemini_ai"
-              ? result.modelUsed?.includes("3.8")
-                ? "Gemini 3.8 Flash 旗舰"
-                : result.modelUsed?.includes("3.7")
-                ? "Gemini 3.7 Flash"
-                : "Gemini Flash AI"
+              ? result.modelUsed?.includes("hydrogen")
+                ? "Gemini 4 Hydrogen 深度旗舰"
+                : result.modelUsed?.includes("3.5-flash-lite") || result.modelUsed?.includes("lite")
+                ? "Gemini 3.5 Flash Lite 极速备选"
+                : "Gemini 4 AI"
               : "高速矩阵算法";
           addToast(
             `已为 ${targetProdConfig.name} 生成 50 组精选 ${langLabel} 爆款文案 (${activeEngineLabel}${
@@ -292,7 +294,7 @@ export default function App() {
             ? "en"
             : productId === "v17max"
             ? "de"
-            : productId === "cs2pro" || productId === "kt80" || productId === "g58" || productId === "i109" || productId === "i228" || productId === "c32pro" || productId === "v18pro" || productId === "t40"
+            : productId === "cs2pro" || productId === "kt80" || productId === "g58" || productId === "i109" || productId === "g53" || productId === "i228" || productId === "c32pro" || productId === "v18pro" || productId === "t40"
             ? "es"
             : "ja",
         customTags: undefined,
@@ -363,6 +365,8 @@ export default function App() {
         hookText = "【FOSMET G58】¡El reloj inteligente femenino con pantalla 1.27\" HD, salud de la mujer y doble correa que revoluciona tu estilo!";
       } else if (currentProductId === "i109") {
         hookText = "【FOSMET I109】¡El reloj inteligente femenino con pantalla 1.27\" HD, salud de la mujer y doble correa que revoluciona tu estilo!";
+      } else if (currentProductId === "g53") {
+        hookText = "【FOSMET G53】¡El reloj inteligente femenino con pantalla 1.27\" HD, salud de la mujer y doble correa que revoluciona tu estilo!";
       } else if (currentProductId === "i228") {
         hookText =
           params.language === "it"

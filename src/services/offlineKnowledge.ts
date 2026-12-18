@@ -124,7 +124,7 @@ export function detectQueryCategory(
   const hasS01 = /\bs01\b/.test(q) || q.includes("智能眼罩") || q.includes("睡眠眼罩") || q.includes("助眠眼罩") || q.includes("sleep eye mask") || q.includes("白噪音眼罩");
   const hasHm10 = /\bhm10\b/.test(q) || q.includes("x2pro") || q.includes("离线地图") || q.includes("gloryfitpro") || q.includes("l1+l5") || q.includes("本地音乐手表");
   const hasGlasses = q.includes("e05") || q.includes("e09") || q.includes("e09b") || q.includes("半框") || q.includes("半框眼镜") || q.includes("电致变色") || q.includes("变色眼镜") || q.includes("拍摄眼镜");
-  const hasFashion = q.includes("g58") || q.includes("i109") || q.includes("g2") || q.includes("fos10") || q.includes("i228") || q.includes("女表") || q.includes("女性手表");
+  const hasFashion = q.includes("g58") || q.includes("i109") || q.includes("g53") || q.includes("g2") || q.includes("fos10") || q.includes("i228") || q.includes("女表") || q.includes("女性手表");
 
   // 3. Competitor inquiries
   if (
@@ -202,7 +202,7 @@ export function detectQueryCategory(
     if (cid.includes("e12")) return "camera_earphone";
     if (cid.includes("v18")) return "vacuum_v18";
     if (cid.includes("v17")) return "vacuum_v17";
-    if (cid.includes("g58") || cid.includes("i109") || cid.includes("g2") || cid.includes("fos10") || cid.includes("i228")) return "smartwatch_fashion";
+    if (cid.includes("g58") || cid.includes("i109") || cid.includes("g53") || cid.includes("g2") || cid.includes("fos10") || cid.includes("i228")) return "smartwatch_fashion";
   }
 
   // 7. General Marketing / TikTok Content / Operation strategy (no specific product named)
@@ -266,7 +266,7 @@ export function detectQueryCategory(
       if (histText.includes("cs2pro") || histText.includes("gloryfit")) return "smartwatch_cs2pro";
       if (/\bs01\b/.test(histText) || histText.includes("睡眠眼罩") || histText.includes("助眠眼罩") || histText.includes("智能眼罩")) return "sleep_mask_s01";
       if (histText.includes("r21") || histText.includes("智能戒指") || histText.includes("smart ring")) return "smart_ring_r21";
-      if (histText.includes("g58") || histText.includes("i109") || histText.includes("g2") || histText.includes("女表")) return "smartwatch_fashion";
+      if (histText.includes("g58") || histText.includes("i109") || histText.includes("g53") || histText.includes("g2") || histText.includes("女表")) return "smartwatch_fashion";
     }
   }
 
@@ -286,7 +286,7 @@ export function detectQueryCategory(
     if (c.includes("kt80")) return "smartwatch_kt80";
     if (c.includes("e12")) return "camera_earphone";
     if (c.includes("e05") || c.includes("e09") || c.includes("e09b")) return "smart_glasses";
-    if (c.includes("g58") || c.includes("i109") || c.includes("g2") || c.includes("fos10") || c.includes("i228")) return "smartwatch_fashion";
+    if (c.includes("g58") || c.includes("i109") || c.includes("g53") || c.includes("g2") || c.includes("fos10") || c.includes("i228")) return "smartwatch_fashion";
   }
 
   return "general_help";
@@ -648,7 +648,7 @@ TikTok 算法的核心生命线在于**前 3 秒留存率与完播率**。针对
 5. **FOSMET QS40 (Series III)（次世代 AI 金属智能表）**：9.8mm 超薄洗练银色金属 / 1400nit AMOLED 视网膜屏 / 对腕发声唤醒 ChatGPT / 30分钟快充 55% / 24h 全天候午休小憩睡眠监测。
 6. **FOSMET T20 (C32 Pro)（本格派专业户外探索腕表）**：独立多星 GNSS 脱机轨迹 / 智能物理高频震动排水 / 电子指南针与气压高度计 / 5ATM 潜水防水。
 7. **FOSMET KT80（户外长续航战术工具表）**：1.46" 大屏 / 坚固合金 / **800mAh 超大电池** (20-30天续航) / 侧边高亮 LED 强光手电筒 / 5ATM。
-8. **FOSMET G58 / I109 & G2（女性时尚优雅健康手表）**：高清屏 / 米兰尼斯+硅胶双表带 / 女性生理周期排卵预测 / 24/7 心率血氧。
+8. **FOSMET G58 / I109 / G53 & G2（女性时尚优雅健康手表）**：高清屏 / 米兰尼斯+硅胶双表带 / 女性生理周期排卵预测 / 24/7 心率血氧。
 9. **FOSMET FOS10 & I228（极薄便携与经典商务腕表）**：10.66mm 极薄 14.9g / 100+ 表盘 / 蓝牙高清通话。
 
 ---
@@ -977,14 +977,14 @@ TikTok 算法的核心生命线在于**前 3 秒留存率与完播率**。针对
     return { text, groundingSources };
   }
 
-  // 15B. SPECIFIC PRODUCT: FOSMET G58 / I109 / G2 / FOS10
+  // 15B. SPECIFIC PRODUCT: FOSMET G58 / I109 / G53 / G2 / FOS10
   if (targetCategory === "smartwatch_fashion") {
     const text = `### ⌚ FOSMET 时尚女性与轻薄智能穿戴系列方案
 
 针对你的问题：**「${userQuery}」**：
 
 - **FOSMET CS2PRO**：欧区四语旗舰（西/德/法/意），1.85" AMOLED 防指纹高清屏 + 423+ DIY 表盘 + 金属/硅胶双表带 + 女性周期/情绪/四阶段睡眠(GloryFit) + 113+运动 + 5 ATM + 300mAh。
-- **FOSMET G58 / I109 / G2**：高屏占比曲面高清屏，米兰尼斯金属+亲肤硅胶双表带，深度集成女性生理周期与排卵期精准预测管理，24/7 心率血氧监测。
+- **FOSMET G58 / I109 / G53 / G2**：高屏占比曲面高清屏，米兰尼斯金属+亲肤硅胶双表带，深度集成女性生理周期与排卵期精准预测管理，24/7 心率血氧监测。
 - **FOSMET FOS10**：10.66mm 极薄机身仅重 14.9g，百款个性表盘与运动健康管理，轻盈无感佩戴。`;
     return { text, groundingSources };
   }

@@ -520,7 +520,7 @@ export function getChineseTranslation(item: GeneratedTitle): string {
 
   // Final check: if text still has heavy untranslated Spanish / German / Japanese words, format by product archetype
   const hasUntranslatedForeign = /[a-zA-Z]{4,}/.test(
-    transformed.replace(/(FOSMET|DyMona|V18|V17|PRO|MAX|KT80|G58|I109|I228|CS2PRO|REC10|QS40|T20|C32PRO|R21|E82|S01|HM10|X2Pro|E12|E05|E09B|E09|G2|FOS10|ChatGPT|Gemini|Bluetooth|800mAh|500mAh|300mAh|5ATM|5 ATM|IP68|AMOLED|GloryFitPro|GloryFit|LED|SpO2|GNSS|GPS|GPX|VO2max|ATS3085S|LINE|Instagram|AOD|SOS|HD|Sony|IMX219|TR90|kPa|650W|60dB|40mm|8MP|POV|FCC|RoHS)/gi, "")
+    transformed.replace(/(FOSMET|DyMona|V18|V17|PRO|MAX|KT80|G58|I109|G53|I228|CS2PRO|REC10|QS40|T20|C32PRO|R21|E82|S01|HM10|X2Pro|E12|E05|E09B|E09|G2|FOS10|ChatGPT|Gemini|Bluetooth|800mAh|500mAh|300mAh|5ATM|5 ATM|IP68|AMOLED|GloryFitPro|GloryFit|LED|SpO2|GNSS|GPS|GPX|VO2max|ATS3085S|LINE|Instagram|AOD|SOS|HD|Sony|IMX219|TR90|kPa|650W|60dB|40mm|8MP|POV|FCC|RoHS)/gi, "")
   ) || /[\u3040-\u30ff\u3400-\u4dbf]/.test(transformed.replace(/(スマート|ウォッチ|レコーダー|グラス|イヤホン)/g, ""));
 
   if (hasUntranslatedForeign || transformed.length < 5) {
@@ -538,7 +538,7 @@ export function getChineseTranslation(item: GeneratedTitle): string {
     if (prod === "kt80") {
       return `【FOSMET KT80 户外战术硬汉表】800mAh长续航大电池、侧边超亮强光LED手电筒与5ATM潜水级抗造防水`;
     }
-    if (prod === "g58" || prod === "i109" || prod === "i228") {
+    if (prod === "g58" || prod === "i109" || prod === "g53" || prod === "i228") {
       return `【FOSMET ${model} 轻奢女性腕表】1.27"超清触控大屏、女性生理周期智能管理，标配米兰尼斯与硅胶双表带`;
     }
     if (prod === "e12") {

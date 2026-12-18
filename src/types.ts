@@ -1,4 +1,4 @@
-export type ProductId = "rec10" | "qs40" | "t20" | "kt80" | "e12" | "e05" | "e09" | "e09b" | "g58" | "i109" | "g2" | "fos10" | "i228" | "v18pro" | "v17max" | "t40" | "c32pro" | "r21" | "e82" | "cs2pro" | "s01" | "hm10";
+export type ProductId = "rec10" | "qs40" | "t20" | "kt80" | "e12" | "e05" | "e09" | "e09b" | "g58" | "i109" | "g53" | "g2" | "fos10" | "i228" | "v18pro" | "v17max" | "t40" | "c32pro" | "r21" | "e82" | "cs2pro" | "s01" | "hm10";
 
 export type TargetLanguage = "ja" | "es" | "de" | "en" | "fr" | "it";
 
@@ -28,7 +28,7 @@ export interface GeneratedTitle {
   holiday?: string;
   isFavorite?: boolean;
   ctrScore?: number; // Estimated viral CTR score (e.g. 96%)
-  modelUsed?: string; // e.g. "gemini-3.8-flash"
+  modelUsed?: string; // e.g. "gemini-4-hydrogen"
   createdAt: string;
 }
 
@@ -78,13 +78,8 @@ export type ChatbotPersona =
   | "specs_engineer";
 
 export type GeminiModelId =
-  | "gemini-3.8-flash"
-  | "gemini-3.7-flash"
-  | "gemini-3.6-flash"
-  | "gemini-3.1-flash-lite"
-  | "gemini-flash-lite-latest"
-  | "gemini-3.1-pro-preview"
-  | "gemini-flash-latest";
+  | "gemini-4-hydrogen"
+  | "gemini-3.5-flash-lite";
 
 export interface GroundingSource {
   title: string;

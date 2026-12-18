@@ -63,13 +63,14 @@ export const TikTokPreviewModal: React.FC<TikTokPreviewModalProps> = ({
   const isG2 = !isR21 && !isFos10 && !isT40 && !isC32pro && (pid === "g2" || item.title.includes("G2"));
   const isG58 = !isR21 && !isFos10 && !isG2 && !isT40 && !isC32pro && (pid === "g58" || item.title.includes("G58"));
   const isI109 = !isR21 && !isFos10 && !isG2 && !isG58 && !isT40 && !isC32pro && (pid === "i109" || item.title.includes("I109"));
-  const isI228 = !isR21 && !isFos10 && !isG2 && !isG58 && !isI109 && !isT40 && !isC32pro && (pid === "i228" || item.title.includes("I228"));
-  const isE09 = !isR21 && !isFos10 && !isG2 && !isG58 && !isI109 && !isI228 && !isT40 && !isC32pro && (pid === "e09" || item.title.includes("E09"));
-  const isE05 = !isR21 && !isFos10 && !isG2 && !isG58 && !isI109 && !isI228 && !isE09 && !isT40 && !isC32pro && (pid === "e05" || item.title.includes("E05"));
-  const isE12 = !isR21 && !isFos10 && !isG2 && !isG58 && !isI109 && !isI228 && !isE09 && !isE05 && !isT40 && !isC32pro && (pid === "e12" || item.title.includes("E12"));
-  const isKt80 = !isR21 && !isFos10 && !isG2 && !isG58 && !isI109 && !isI228 && !isE09 && !isE05 && !isE12 && !isT40 && !isC32pro && (pid === "kt80" || item.title.includes("KT80"));
-  const isT20 = !isR21 && !isFos10 && !isG2 && !isG58 && !isI109 && !isI228 && !isE09 && !isE05 && !isE12 && !isKt80 && !isT40 && !isC32pro && (pid === "t20" || item.title.includes("T20"));
-  const isQs40 = !isR21 && !isFos10 && !isG2 && !isG58 && !isI109 && !isI228 && !isE09 && !isE05 && !isE12 && !isKt80 && !isT20 && !isT40 && !isC32pro && (pid === "qs40" || item.title.includes("QS40"));
+  const isG53 = !isR21 && !isFos10 && !isG2 && !isG58 && !isI109 && !isT40 && !isC32pro && (pid === "g53" || item.title.includes("G53"));
+  const isI228 = !isR21 && !isFos10 && !isG2 && !isG58 && !isI109 && !isG53 && !isT40 && !isC32pro && (pid === "i228" || item.title.includes("I228"));
+  const isE09 = !isR21 && !isFos10 && !isG2 && !isG58 && !isI109 && !isG53 && !isI228 && !isT40 && !isC32pro && (pid === "e09" || item.title.includes("E09"));
+  const isE05 = !isR21 && !isFos10 && !isG2 && !isG58 && !isI109 && !isG53 && !isI228 && !isE09 && !isT40 && !isC32pro && (pid === "e05" || item.title.includes("E05"));
+  const isE12 = !isR21 && !isFos10 && !isG2 && !isG58 && !isI109 && !isG53 && !isI228 && !isE09 && !isE05 && !isT40 && !isC32pro && (pid === "e12" || item.title.includes("E12"));
+  const isKt80 = !isR21 && !isFos10 && !isG2 && !isG58 && !isI109 && !isG53 && !isI228 && !isE09 && !isE05 && !isE12 && !isT40 && !isC32pro && (pid === "kt80" || item.title.includes("KT80"));
+  const isT20 = !isR21 && !isFos10 && !isG2 && !isG58 && !isI109 && !isG53 && !isI228 && !isE09 && !isE05 && !isE12 && !isKt80 && !isT40 && !isC32pro && (pid === "t20" || item.title.includes("T20"));
+  const isQs40 = !isR21 && !isFos10 && !isG2 && !isG58 && !isI109 && !isG53 && !isI228 && !isE09 && !isE05 && !isE12 && !isKt80 && !isT20 && !isT40 && !isC32pro && (pid === "qs40" || item.title.includes("QS40"));
 
   const handleCopy = () => {
     onCopy(item.title);
@@ -159,6 +160,7 @@ export const TikTokPreviewModal: React.FC<TikTokPreviewModalProps> = ({
     if (isG2) return "FOSMET G2 多功能女性健康智能手表";
     if (isG58) return "FOSMET G58 女性时尚健康智能腕表";
     if (isI109) return "FOSMET I109 女性时尚健康智能腕表";
+    if (isG53) return "FOSMET G53 女性时尚健康智能腕表";
     if (isI228) return "FOSMET I228 女性时尚健康智能腕表";
     if (isE09) return "FOSMET E09 SONY高清POV摄像防蓝光眼镜";
     if (isE05) return "FOSMET E05 4档电致变色AI同传智能眼镜";
@@ -379,7 +381,7 @@ export const TikTokPreviewModal: React.FC<TikTokPreviewModalProps> = ({
                   ? "@fosmet.us"
                   : isHm10
                   ? "@fosmet.jp"
-                  : isCs2pro || isKt80 || isI228 || isT40 || isC32pro || isG58 || isI109
+                  : isCs2pro || isKt80 || isI228 || isT40 || isC32pro || isG58 || isI109 || isG53
                   ? item.language === "it"
                     ? "@fosmet.italia"
                     : item.language === "fr"

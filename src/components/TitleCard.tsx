@@ -20,7 +20,7 @@ interface TitleCardProps {
   isFavorite: boolean;
 }
 
-const HIGHLIGHT_REGEX = /(FOSMET|DyMona|V18 PRO|V17 MAX|REC10|QS40|T20|C32PRO|CS2PRO|KT80|HM10|X2Pro|R21|E82|S01|E12|E05|E09B|E09|G58|I109|I228|G2|FOS10|50 kPa|58 kPa|650W|65cm|65 cm|60 dB|800mAh|500mAh|300mAh|300 mAh|5ATM|5 ATM|1\.85"|1,85"|1\.43インチ|1\.43"|466×466|49\.5mm|L1\+L5|オフライン地図|GPX|VO2max|12日間|GloryFitPro|気圧高度計|電子コンパス|ローカル音楽|ガチ検証|価格破壊|AMOLED|423\+|113\+|GloryFit|Bluetooth 5\.3|BT 5\.3|AI Sleep Eye Mask|White Noise|white noise|3-Button|3 physical|FCC\/CE\/RoHS|FCC|RoHS|Heart Rate|heart rate|SleepTok|1080P|SONY|45g|40g|14\.9g|10\.66mm|390×390|120\+|160\+|40mm|8MP|POV|Cloud-Soft|cloud-soft|Dual-Mic|dual-mic|FitCloudPro|Smart Ring|Zero Subscription|\$0\/mo|\$0|5\+ Days|SpO₂|AI搭載|AI識物|AI翻訳|神コスパ|神機能|ヤバい|爆売れ|限定|話題|圧倒的|衝撃|必須|プロ級|禁断|驚愕|linterna LED|supervivencia|4K|16mm|TR90|64GB|30h|GNSS|GPS|SOS|1\.85インチ|1\.27インチ)/g;
+const HIGHLIGHT_REGEX = /(FOSMET|DyMona|V18 PRO|V17 MAX|REC10|QS40|T20|C32PRO|CS2PRO|KT80|HM10|X2Pro|R21|E82|S01|E12|E05|E09B|E09|G58|I109|G53|I228|G2|FOS10|50 kPa|58 kPa|650W|65cm|65 cm|60 dB|800mAh|500mAh|300mAh|300 mAh|5ATM|5 ATM|1\.85"|1,85"|1\.43インチ|1\.43"|466×466|49\.5mm|L1\+L5|オフライン地図|GPX|VO2max|12日間|GloryFitPro|気圧高度計|電子コンパス|ローカル音楽|ガチ検証|価格破壊|AMOLED|423\+|113\+|GloryFit|Bluetooth 5\.3|BT 5\.3|AI Sleep Eye Mask|White Noise|white noise|3-Button|3 physical|FCC\/CE\/RoHS|FCC|RoHS|Heart Rate|heart rate|SleepTok|1080P|SONY|45g|40g|14\.9g|10\.66mm|390×390|120\+|160\+|40mm|8MP|POV|Cloud-Soft|cloud-soft|Dual-Mic|dual-mic|FitCloudPro|Smart Ring|Zero Subscription|\$0\/mo|\$0|5\+ Days|SpO₂|AI搭載|AI識物|AI翻訳|神コスパ|神機能|ヤバい|爆売れ|限定|話題|圧倒的|衝撃|必須|プロ級|禁断|驚愕|linterna LED|supervivencia|4K|16mm|TR90|64GB|30h|GNSS|GPS|SOS|1\.85インチ|1\.27インチ)/g;
 
 const TitleCardComponent: React.FC<TitleCardProps> = ({
   item,
@@ -116,6 +116,7 @@ const TitleCardComponent: React.FC<TitleCardProps> = ({
         return "sky";
       case "g58":
       case "i109":
+      case "g53":
       case "i228":
         return "pink";
       case "g2":
@@ -190,7 +191,7 @@ const TitleCardComponent: React.FC<TitleCardProps> = ({
           </span>
         );
       }
-      if (["CS2PRO", "E82", "S01", "HM10", "X2Pro", "E12", "E09", "E09B", "E05", "KT80", "REC10", "QS40", "G58", "I109", "I228", "G2", "T20", "C32PRO", "FOS10", "R21", "V18 PRO", "V17 MAX"].includes(part)) {
+      if (["CS2PRO", "E82", "S01", "HM10", "X2Pro", "E12", "E09", "E09B", "E05", "KT80", "REC10", "QS40", "G58", "I109", "G53", "I228", "G2", "T20", "C32PRO", "FOS10", "R21", "V18 PRO", "V17 MAX"].includes(part)) {
         return (
           <span
             key={i}

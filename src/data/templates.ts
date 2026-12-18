@@ -8,6 +8,7 @@ import { generateE09AlgorithmicTitles, E09_FIXED_TAGS } from "./e09Templates";
 import { generateE09BAlgorithmicTitles, E09B_FIXED_TAGS } from "./e09bTemplates";
 import { generateG58AlgorithmicTitles, G58_SPANISH_TAGS, G58_GERMAN_TAGS } from "./g58Templates";
 import { generateI109AlgorithmicTitles, I109_SPANISH_TAGS, I109_GERMAN_TAGS } from "./i109Templates";
+import { generateG53AlgorithmicTitles, G53_SPANISH_TAGS, G53_GERMAN_TAGS } from "./g53Templates";
 import { generateG2AlgorithmicTitles, G2_FIXED_TAGS } from "./g2Templates";
 import { generateFos10AlgorithmicTitles, FOS10_FIXED_TAGS } from "./fos10Templates";
 import { generateI228AlgorithmicTitles, I228_FIXED_TAGS } from "./i228Templates";
@@ -359,6 +360,38 @@ export const PRODUCTS_CONFIG: Record<ProductId, ProductConfig> = {
       { label: "防水与App互联", value: "IP68 专业级防尘防水 / GloryFit App 深度同步数据与表盘切换" },
       { label: "固定标签(西语)", value: "#FOSMET #I109 #reloj inteligente #Atuendo #Salud de la mujer" },
       { label: "固定标签(德语)", value: "#FOSMET #I109 #Smartwatch #Outfit #Frauengesundheit" },
+    ],
+    highlights: [
+      "1.27\" 390×390 高清触控屏 (98%屏占比) + 米兰尼斯与硅胶双表带随心切换，百搭任何 OOTD 穿搭",
+      "女性专属生理周期与排卵期管理 + 24/7 心率/血氧/深度睡眠监测 + 呼吸减压，全天候贴心守护",
+      "Bluetooth 5.3 蓝牙高清通话 (100联系人) + 双击唤醒语音助手 + 120+ 运动模式 + IP68 防水",
+    ],
+  },
+  g53: {
+    id: "g53",
+    brand: "FOSMET",
+    model: "G53",
+    name: "FOSMET G53",
+    japaneseType: "レディース ファッション スマートウォッチ / Reloj Inteligente Elegante para Mujer",
+    shortDesc: "1.27\" 390×390 HD触控屏 ✕ 98%高屏占比 ✕ 女性生理周期管理 ✕ 24/7健康监测 ✕ 120+运动模式 ✕ 蓝牙5.3高清通话 ✕ 米兰尼斯+硅胶双表带",
+    fixedTags: "#FOSMET #G53 #reloj inteligente #Atuendo #Salud de la mujer",
+    defaultLanguage: "es",
+    supportedLanguages: ["es", "de"],
+    badge: "女性时尚智能手表",
+    accentColor: "#EC4899",
+    tiktokFormula: "笨重手表/穿搭难痛点反转 + 1.27\" 390x390高清屏/米兰尼斯与硅胶双表带时尚展示 + 女性经期排卵管理/蓝牙通话/120+运动直给",
+    specs: [
+      { label: "屏幕与显示", value: "1.27 英寸高清触控屏 / 390×390 分辨率 / 约98% 屏占比 / 高硬度玻璃与防指纹涂层" },
+      { label: "外观与双表带", value: "轻盈时尚设计，标配 米兰尼斯金属表带 ＆ 亲肤硅胶表带 自由更换" },
+      { label: "女性专属健康", value: "女性生理周期管理：经期记录、排卵期/安全期预测、经期提醒及孕期记录" },
+      { label: "24/7 全天候健康", value: "全天候心率连续监测、SpO₂血氧饱和度、血压测量、科学睡眠监测(21:30-次日12:00)、压力、情绪与呼吸训练" },
+      { label: "运动追踪", value: "120+ 种运动模式（步数、距离、卡路里，涵盖跑步、瑜伽、健身等场景）" },
+      { label: "蓝牙高清通话", value: "Bluetooth 5.3 蓝牙通话（腕上直接拨号/接听、内置扬声器、100个常用联系人存储、数字拨号盘）" },
+      { label: "语音助手与SOS", value: "双击上按键快速唤醒 AI 语音助手，长按支持一键紧急 SOS 电话" },
+      { label: "实用工具生态", value: "实时天气预报、音乐播放控制、手机拍照遥控(晃动/点击拍摄)、查找手机、闹钟、秒表、小游戏" },
+      { label: "防水与App互联", value: "IP68 专业级防尘防水 / GloryFit App 深度同步数据与表盘切换" },
+      { label: "固定标签(西语)", value: "#FOSMET #G53 #reloj inteligente #Atuendo #Salud de la mujer" },
+      { label: "固定标签(德语)", value: "#FOSMET #G53 #Smartwatch #Outfit #Frauengesundheit" },
     ],
     highlights: [
       "1.27\" 390×390 高清触控屏 (98%屏占比) + 米兰尼斯与硅胶双表带随心切换，百搭任何 OOTD 穿搭",
@@ -1173,6 +1206,8 @@ export function generateAlgorithmicTitles(
     rawResults = generateG58AlgorithmicTitles("FOSMET", "G58", category, customKeyword, customTags, language);
   } else if (productId === "i109") {
     rawResults = generateI109AlgorithmicTitles("FOSMET", "I109", category, customKeyword, customTags, language);
+  } else if (productId === "g53") {
+    rawResults = generateG53AlgorithmicTitles("FOSMET", "G53", category, customKeyword, customTags, language);
   } else if (productId === "g2") {
     rawResults = generateG2AlgorithmicTitles(category, customKeyword, customTags, batchSeed);
   } else if (productId === "fos10") {

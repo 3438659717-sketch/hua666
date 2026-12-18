@@ -135,6 +135,18 @@ export const INSPIRATION_CARDS_POOL: InspirationCard[] = [
     keywords: "ローズゴールド レディース ジュエリー 生理周期",
   },
   {
+    id: "gacha_g53_1",
+    productId: "g53",
+    productName: "G53 奢华玫瑰金时尚表",
+    category: "gadget",
+    theme: "千元质感百元价格的穿搭顶流",
+    hookIdea: "【高級ブランドに見えて実は高機能スマートウォッチ？】",
+    targetPainPoint: "常规智能手表塑料感重，搭配职业装或晚礼服显得突兀掉档次",
+    sceneDescription: "精工雕刻钻石表圈与米兰尼斯玫瑰金钢带，抬腕亮屏瞬间展现健康心率监测",
+    sampleCopy: "【アクセ感覚で身につける】上品なローズゴールドと輝くベゼルで女子力UP！FOSMET G53は生理周期管理も通知もバッチリ対応。自分へのご褒美やプレゼントにも最適！ #G53 #FOSMET #大人女子 #オフィスカジュアル",
+    keywords: "ローズゴールド レディース ジュエリー 生理周期",
+  },
+  {
     id: "gacha_t40_1",
     productId: "t40",
     productName: "FOSMET T40 4G儿童安全手表",

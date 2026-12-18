@@ -9,21 +9,20 @@ interface ModelStatusBadgeProps {
 }
 
 export function ModelStatusBadge({
-  modelUsed = "gemini-3.8-flash",
+  modelUsed = "gemini-4-hydrogen",
   latencyMs,
   source = "gemini_ai",
   isGenerating = false,
 }: ModelStatusBadgeProps) {
-  const isPrimary = modelUsed.includes("3.8") || modelUsed.includes("gemini");
   const isAlgo = source === "algorithm" || modelUsed.includes("matrix") || modelUsed.includes("algorithm");
 
   const displayModelName = isAlgo
     ? "高速矩阵算法引擎"
-    : modelUsed.includes("3.8")
-    ? "Gemini 3.8 Flash (主力)"
-    : modelUsed.includes("3.7")
-    ? "Gemini 3.7 Flash (降级级联)"
-    : "Gemini Flash 智能引擎";
+    : modelUsed.includes("hydrogen")
+    ? "Gemini 4 Hydrogen (深度创意主力)"
+    : modelUsed.includes("3.5-flash-lite") || modelUsed.includes("lite")
+    ? "Gemini 3.5 Flash Lite (极速兜底)"
+    : "Gemini 4 智能引擎";
 
   return (
     <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#090d19]/80 backdrop-blur-md border border-cyan-500/25 shadow-[0_0_20px_rgba(6,182,212,0.12)] text-xs font-mono">
